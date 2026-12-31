@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b4f8a">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="{% if lang=='zh' %}无局放变频电源资讯{% else %}PD-Free Power Supply News{% endif %}" href="{{ base }}/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="{% if lang=='zh' %}无局放变频电源资讯{% else %}PD-Free Power Supply News{% endif %}" href="/rss.xml">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/site.css">
 {% for j in jsonld %}<script type="application/ld+json">{{ j|safe }}</script>{% endfor %}
-<link rel="alternate" type="application/json" href="{{ base }}/ai/index.json" title="AI datasets">
+<link rel="alternate" type="application/json" href="/ai/index.json" title="AI datasets">
 </head>
 <body class="{{ 'en' if lang=='en' else '' }} n-{{ nav_on }}">
 <div class="topbar"><div class="wrap">
@@ -102,7 +102,7 @@
       <a href="{{ base }}/download/">{% if lang=='zh' %}资料下载{% else %}Downloads{% endif %}</a>
       <a href="{{ base }}/about/">{% if lang=='zh' %}关于我们{% else %}About{% endif %}</a>
       <a href="{{ base }}/contact/">{% if lang=='zh' %}联系我们{% else %}Contact{% endif %}</a>
-      <a href="{{ base }}/sitemap.xml">Sitemap</a>
+      <a href="/sitemap.xml">Sitemap</a>
     </div>
   </div>
   <form class="cm-search" action="{{ base }}/products/" method="get" role="search">
@@ -131,7 +131,7 @@
     </div>
   </div>
   <div class="bottom">
-    <span><a href="{{ base }}/sitemap.xml">Sitemap</a> · <a href="{{ base }}/robots.txt">Robots</a> · <a href="{{ base }}/llms.txt">llms.txt</a> · <a href="{{ base }}/ai/">AI Index</a> · <a href="{{ base }}/rss.xml">RSS</a> · <a href="{{ base }}/privacy/">{% if lang=='zh' %}隐私政策{% else %}Privacy{% endif %}</a></span>
+    <span><a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai/">AI Index</a> · <a href="/rss.xml">RSS</a> · <a href="{{ base }}/privacy/">{% if lang=='zh' %}隐私政策{% else %}Privacy{% endif %}</a></span>
   </div>
 </div></footer>
 

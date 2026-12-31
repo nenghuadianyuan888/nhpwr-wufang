@@ -77,9 +77,13 @@ def out_file(lang, path):
     return p
 
 
+WRITTEN = set()
+
+
 def write(rel, text, dry=False):
     if dry:
         return
+    WRITTEN.add(rel.replace(os.sep, "/"))
     fp = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     with io.open(fp, "w", encoding="utf-8", newline="\n") as f:
@@ -127,7 +131,8 @@ def prod_card(p, lang):
 
 
 def hot_news_list(lang, n=5):
-    return [{"slug": a["slug"], "title": a["title"] if lang == "zh" else EN_ARTICLES.get(a["slug"], (a["title"],))[0]} for a in ART_LIST[:n]]
+    src = ART_LIST if lang == "zh" else [a for a in ART_LIST if a["slug"] in EN_ARTICLES]
+    return [{"slug": a["slug"], "title": a["title"] if lang == "zh" else EN_ARTICLES[a["slug"]][0]} for a in src[:n]]
 
 
 # ------------------------------------------------------------------ HOME
@@ -138,7 +143,8 @@ def build_home():
         sols = [{"slug": s["slug"], "name": s["name"] if z else s["name_en"], "brief": s["brief"] if z else s["brief_en"], "img": s["img"]} for s in SOLUTIONS]
         cases = [{"slug": c["slug"], "title": c["title"] if z else c["title_en"] if "title_en" in c else c["title"], "model": c["model"], "power": c["power"], "brief": c["brief"]} for c in CASES]
         news = [{"slug": n["slug"], "date": n["date"].isoformat(), "title": n["title"] if z else n["title_en"], "cat_name": "资讯" if z else "News"} for n in NEWS_DESC[:6]]
-        tech = [{"slug": a["slug"], "title": a["title"] if z else EN_ARTICLES.get(a["slug"], (a["title"],))[0], "cat_name": CAT_NAME[a["cat"]] if z else CAT_NAME_EN[a["cat"]]} for a in ART_LIST[:6]]
+        techsrc = ART_LIST if z else [a for a in ART_LIST if a["slug"] in EN_ARTICLES]
+        tech = [{"slug": a["slug"], "title": a["title"] if z else EN_ARTICLES[a["slug"]][0], "cat_name": CAT_NAME[a["cat"]] if z else CAT_NAME_EN[a["cat"]]} for a in techsrc[:6]]
         faqs = ZH_FAQ[:6] if z else EN_FAQ[:6]
         title = ("无局放变频电源_无局放变频电源厂家_10-300kW感应耐压局放试验电源 - 济南能华机电" if z
                  else "Partial Discharge Free VFD Power Supply 10–300 kW | Nenghua Power")
@@ -243,7 +249,7 @@ def build_products():
                     ("Dimensions", "Standard 19-inch cabinets (by rating)", "per technical agreement"),
                 ]
             faqs = product_faqs(p, lang)
-            related_tech = [a for a in ART_LIST if p["slug"] in a["related"]][:4] or [a for a in ART_LIST if a["cat"] == "test"][:4]
+            related_tech = [a for a in ART_LIST if p["slug"] in a["related"] and (z or a["slug"] in EN_ARTICLES)][:4] or [a for a in ART_LIST if a["cat"] == "test" and (z or a["slug"] in EN_ARTICLES)][:4]
             rel_prod = [q for q in PRODUCTS if q["slug"] != p["slug"]][:4]
             ld = [org_jsonld(lang), bc_jsonld(lang, cr),
                   {"@context": "https://schema.org", "@type": add_schema("Product"), "name": "%s %dkW %s" % (p["model"], p["power"], "无局放变频电源" if z else "PD-free VFD power supply"),
@@ -411,7 +417,7 @@ def build_solutions():
                             {"h": "Procedure", "p": [], "ol": e["steps"]}, {"h": "Capacity calculation", "p": s["calc"]}, {"h": "Notes", "p": [], "list": s["notes"]}]
                 faqs = EN_FAQ[6:9]
                 name = s["name_en"]; brief = s["brief_en"]
-                related = [ART_BY_SLUG[x] for x in s["related"] if x in ART_BY_SLUG]
+                related = [ART_BY_SLUG[x] for x in s["related"] if x in ART_BY_SLUG and x in EN_ARTICLES]
             s_products = [PROD_BY_SLUG[q["slug"]] for q in PRODUCTS if q["slug"] in s["model"].lower().replace("nhjf3-", "nhjf3-")] or [PROD_BY_SLUG["nhjf3-100k"]]
             # 依据方案推荐机型数量取 3 个
             rec = {
@@ -437,7 +443,7 @@ def build_cases():
     for lang in ("zh", "en"):
         z = lang == "zh"
         path = "/cases/"
-        cards = [{"url": "/cases/%s/" % c["slug"], "img": c["img"], "title": c["title"], "desc": c["brief"], "tag": c["industry"], "meta": c["model"]} for c in CASES]
+        cards = [{"url": "/cases/%s/" % c["slug"], "img": "p/" + c["img"], "title": c["title"], "desc": c["brief"], "tag": c["industry"], "meta": c["model"]} for c in CASES]
         cr = [{"name": "首页" if z else "Home", "url": "/"}, {"name": "工程案例" if z else "Cases", "url": path}]
         sub = "变压器、电缆、GIS、互感器、开关柜与实验室成套项目的真实配置与运行数据" if z else "Real configurations and results from transformer, cable, GIS and laboratory projects"
         h = render("list.html", lang, path, "cases", "无局放变频电源工程案例_工程配置与运行效果 - 能华机电" if z else "PD-Free VFD Project Cases | Nenghua", sub,
@@ -452,7 +458,7 @@ def build_cases():
             others = [{"slug": o["slug"], "title": o["title"]} for o in CASES if o["slug"] != c["slug"]]
             cr = [{"name": "首页" if z else "Home", "url": "/"}, {"name": "工程案例" if z else "Cases", "url": "/cases/"}, {"name": c["title"], "url": path}]
             ld = [org_jsonld(lang), bc_jsonld(lang, cr), {"@context": "https://schema.org", "@type": add_schema("Article"), "headline": c["title"], "description": c["brief"], "datePublished": c["date"] + "-01", "author": {"@type": "Organization", "name": CO["name"]}, "image": SITE_URL + "/assets/img/p/%s.webp" % c["img"]}]
-            rel = [a for a in ART_LIST if a["cat"] in ("test", "selection")][:4]
+            rel = [a for a in ART_LIST if a["cat"] in ("test", "selection") and (z or a["slug"] in EN_ARTICLES)][:4]
             h = render("case.html", lang, path, "cases", "%s - 无局放变频电源工程案例 - 能华机电" % c["title"] if z else "%s | Nenghua" % c["title"], c["brief"], "%s,%s" % (c["model"], c["industry"]), ld, og_image="/assets/img/p/%s.webp" % c["img"], extra={
                 "c": c, "others": others, "related": [{"slug": a["slug"], "title": a["title"] if z else EN_ARTICLES.get(a["slug"], (a["title"],))[0]} for a in rel]})
             write(out_file(lang, path), h); record(lang, path, "0.7", "monthly")
@@ -472,15 +478,15 @@ def build_tech():
         # list all
         for cat in (None,) + tuple(TCATS):
             if cat is None:
-                path = "/tech/"; items = ART_LIST; cname = "技术中心" if z else "Tech center"
+                path = "/tech/"; items = ART_LIST if z else [a for a in ART_LIST if a["slug"] in EN_ARTICLES]; cname = "技术中心" if z else "Tech center"
                 title = "无局放变频电源技术中心_选型/原理/试验方法/故障处理 - 能华机电" if z else "PD-Free VFD Tech Center | Nenghua"
-                sub = "选型计算、工作原理、试验方法与故障处理，共 %d 篇技术文章" % len(ART_LIST) if z else "%d technical articles on sizing, principles, test methods and troubleshooting" % len(ART_LIST)
+                sub = "选型计算、工作原理、试验方法与故障处理，共 %d 篇技术文章" % len(items) if z else "%d technical articles on sizing, principles, test methods and troubleshooting" % len(items)
                 banner_cut = "prod-100k"
             else:
                 slug, cn, en = cat
                 items = [a for a in ART_LIST if a["cat"] == slug]
-                if en == "Principles" and not z:
-                    items = [a for a in ART_LIST if a["slug"] in EN_ARTICLES]
+                if not z:
+                    items = [a for a in items if a["slug"] in EN_ARTICLES]
                 path = "/tech/%s/" % slug; cname = cn if z else en
                 title = "%s_无局放变频电源技术文章 - 能华机电" % cname if z else "%s Articles | Nenghua" % cname
                 sub = "共 %d 篇" % len(items) if z else "%d articles" % len(items)
@@ -529,11 +535,12 @@ def build_tech():
                 title = "%s | Nenghua" % t_en
                 desc = d_en
                 kw = t_en
-            rel = [art_show(x, lang) for x in ART_LIST if x["cat"] == a["cat"] and x["slug"] != a["slug"]][:5]
+            rel = [art_show(x, lang) for x in ART_LIST if x["cat"] == a["cat"] and x["slug"] != a["slug"] and (z or x["slug"] in EN_ARTICLES)][:5]
             cat_counts = []
             for (slug, cn, en) in TCATS:
                 n = len([x for x in ART_LIST if x["cat"] == slug]) if z else len([x for x in ART_LIST if x["cat"] == slug and x["slug"] in EN_ARTICLES])
-                cat_counts.append({"slug": slug, "name": cn if z else en, "count": n})
+                if n:
+                    cat_counts.append({"slug": slug, "name": cn if z else en, "count": n})
             ld = [org_jsonld(lang), bc_jsonld(lang, cr), {"@context": "https://schema.org", "@type": add_schema("TechArticle") if z else add_schema("TechArticle"),
                   "headline": a["title"] if z else EN_ARTICLES[a["slug"]][0], "description": desc, "datePublished": ART_DATE, "dateModified": TODAY_S,
                   "author": {"@type": "Organization", "name": CO["name"]}, "publisher": {"@type": "Organization", "name": CO["name"], "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}},
@@ -860,10 +867,32 @@ def build(dry=False):
     STAT["pages"] = npages; STAT["sitemap_files"] = nshad; STAT["schema_types"] = len(SCHEMA_TYPES)
     for k in ("pages", "sitemap_files", "schema_types"):
         pass
+    if not dry:
+        cleanup_stale()
     meta = {"updated": TODAY_S, "pages": npages, "sitemap_files": nshad, "schema_types": len(SCHEMA_TYPES), "news": len(NEWS_ALL), "tech": len(ART_LIST), "products": len(PRODUCTS)}
     if not dry:
         write("_src/build_meta.json", J(meta))
     return meta
+
+
+def cleanup_stale(dry=False):
+    """删除上一次构建遗留、本次未生成的 html 页面（如已删除的栏目）。"""
+    keep_prefix = ("_src/", "_site/", ".git/", ".github/")
+    removed = 0
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        rel_dir = os.path.relpath(dirpath, ROOT).replace(os.sep, "/")
+        if rel_dir == ".":
+            rel_dir = ""
+        if any((rel_dir + "/").startswith(p) for p in keep_prefix):
+            continue
+        for fn in filenames:
+            if not fn.endswith(".html"):
+                continue
+            rel = (rel_dir + "/" + fn).lstrip("/")
+            if rel not in WRITTEN:
+                os.remove(os.path.join(dirpath, fn))
+                removed += 1
+    print("stale html removed:", removed)
 
 
 if __name__ == "__main__":
