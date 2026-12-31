@@ -17,6 +17,7 @@ from cases_data import CASES
 from faq_data import FAQS
 from tech_data import CATS as TCATS, ARTICLES, EN_ARTICLES
 from extra_products import EXTRA_PRODUCTS
+from mass_articles import MASS_ARTICLES, MASS_INDEX
 import daily_news
 
 env = Environment(loader=FileSystemLoader(TPL), autoescape=False, trim_blocks=True, lstrip_blocks=True)
@@ -25,9 +26,11 @@ TODAY = daily_news.datetime.date.today()
 TODAY_S = TODAY.isoformat()
 BASELINE = "2026-12-31"  # 非新闻页面的固定更新日（改版时手动更新），避免每日 IndexNow 重复推送全部旧页
 SCHEMA_TYPES = set()
+_MASS_RENDERED = False
 PAGES = []          # (lang, path, priority, changefreq, lastmod)
 
 PROD_BY_SLUG = {p["slug"]: p for p in PRODUCTS}
+PSLUG_MAP = {p["power"]: p["slug"] for p in PRODUCTS}
 SOL_BY_SLUG = {s["slug"]: s for s in SOLUTIONS}
 
 CASE_IMG = {c["slug"]: c["img"] for c in CASES}
@@ -568,7 +571,7 @@ def build_tech():
             ld = [org_jsonld(lang), bc_jsonld(lang, cr), {"@context": "https://schema.org", "@type": add_schema("CollectionPage"), "name": title, "url": SITE_URL + url_of(lang, path)}]
             h = render("list.html", lang, path, "tech", title, sub, "无局放变频电源技术文章,变频电源选型,局放试验方法" if z else "PD-free VFD technical articles", ld, extra={
                 "crumb": cr, "banner_title": cname, "banner_sub": sub, "rows": rows, "total": len(rows), "tabs": tabs, "banner_cut": banner_cut,
-                "intro": "<h2>%s</h2><p>%s</p>" % (("关于本栏目", "本栏目文章由能华机电技术部编写，围绕无局放变频电源的原理、选型计算、试验方法与现场故障处理，内容可直接用于方案编制与操作培训。") if z else ("About this section", "Articles are written by Nenghua engineers covering principles, sizing, test methods and field troubleshooting.")),
+                "intro": "<h2>%s</h2><p>%s</p>%s" % (("关于本栏目", "本栏目文章由能华机电技术部编写，围绕无局放变频电源的原理、选型计算、试验方法与现场故障处理，内容可直接用于方案编制与操作培训。", "<p><a href='/articles/'>进入无局放变频电源技术文库（%d 篇） →</a></p>" % len(MASS_ARTICLES)) if z else ("About this section", "Articles are written by Nenghua engineers covering principles, sizing, test methods and field troubleshooting.", "")),
                 "hot_news": hot_news_list(lang)})
             write(out_file(lang, path), h); record(lang, path, "0.8", "weekly")
 
@@ -612,6 +615,89 @@ def build_tech():
                 "a": aa, "related": [{"url": "/tech/%s/" % x["slug"], "title": x["title"]} for x in rel], "side_products": [PROD_BY_SLUG["nhjf3-50k"], PROD_BY_SLUG["nhjf3-100k"], PROD_BY_SLUG["nhjf3-200k"]],
                 "hot_news": hot_news_list(lang), "cats": cat_counts})
             write(out_file(lang, path), h); record(lang, path, "0.7", "monthly")
+
+
+# ------------------------------------------------------------------ MASS LONG-TAIL ARTICLES
+MASS_PAGE_SIZE = 100
+
+
+def _mass_pager(pg, total_pages):
+    nums = sorted(set([1] + list(range(max(2, pg - 2), min(total_pages, pg + 2) + 1)) + [total_pages]))
+    pages = []
+    last = 0
+    for n in nums:
+        if n - last > 1:
+            pages.append({"n": "…", "cur": False, "url": "#"})
+        pages.append({"n": n, "cur": n == pg, "url": url_of("zh", "/articles/" if n == 1 else "/articles/page/%d/" % n)})
+        last = n
+    return {"prev": (url_of("zh", "/articles/") if pg == 2 else url_of("zh", "/articles/page/%d/" % (pg - 1))) if pg > 1 else None,
+            "next": (url_of("zh", "/articles/page/%d/" % (pg + 1))) if pg < total_pages else None,
+            "pages": pages}
+
+
+def build_mass():
+    global _MASS_RENDERED
+    first = not _MASS_RENDERED
+    per = MASS_PAGE_SIZE
+    total = len(MASS_ARTICLES)
+    total_pages = (total + per - 1) // per
+    sideline = [PROD_BY_SLUG["nhjf3-50k"], PROD_BY_SLUG["nhjf3-100k"], PROD_BY_SLUG["nhjf3-200k"]]
+    for a in MASS_ARTICLES:
+        path = "/articles/%s/" % a["slug"]
+        if first:
+            cr = [{"name": "首页", "url": "/"}, {"name": "技术文库", "url": "/articles/"}, {"name": a["cat"], "url": "/articles/"}]
+            body = "<p class='lead'>%s</p>" % a["desc"]
+            for h2, paras in a["secs"]:
+                body += "<h2>%s</h2>" % h2 + "".join("<p>%s</p>" % x for x in paras)
+            body += "<h2>常见问题</h2><div class='faq'>%s</div>" % "".join(
+                "<details><summary>%s</summary><div class='ans'>%s</div></details>" % (q, ans) for q, ans in a["faqs"])
+            body += "<p>对应机型：<a href='/products/%s/'>%s %dkW 无局放变频电源</a>；也可查看<a href='/products/selection/'>选型参数对照表</a>或<a href='/solutions/%s/'>%s试验方案</a>。</p>" % (
+                PSLUG_MAP[a["p"]], a["model"], a["p"], a["solution"], a["sp"])
+            # related: power product, solution, same specimen/voltage mass articles, editorial tech
+            related = [{"url": "/products/%s/" % PSLUG_MAP[a["p"]], "title": "%s %dkW 无局放变频电源" % (a["model"], a["p"])},
+                       {"url": "/solutions/%s/" % a["solution"], "title": "%s试验方案" % a["sp"]}]
+            grp = MASS_INDEX.get((a["sp_key"], a["v"]), [])
+            used = {a["slug"]}
+            k = 1
+            while len(related) < 6 and grp and k < 60:
+                cand = grp[(a["idx"] * 7 + k * 17) % len(grp)]
+                if cand["slug"] not in used:
+                    used.add(cand["slug"])
+                    related.append({"url": "/articles/%s/" % cand["slug"], "title": cand["title"]})
+                k += 1
+            for ts in a["tech"]:
+                if ts in ART_BY_SLUG:
+                    related.append({"url": "/tech/%s/" % ts, "title": ART_BY_SLUG[ts]["title"]})
+            title = "%s - 能华机电" % a["title"]
+            ld = [org_jsonld("zh"), bc_jsonld("zh", cr),
+                  {"@context": "https://schema.org", "@type": add_schema("TechArticle"), "headline": a["title"], "description": a["desc"],
+                   "datePublished": ART_DATE, "dateModified": TODAY_S, "author": {"@type": "Organization", "name": CO["name"]},
+                   "publisher": {"@type": "Organization", "name": CO["name"], "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}},
+                   "mainEntityOfPage": SITE_URL + path, "image": SITE_URL + "/assets/img/prod-100k.webp", "inLanguage": "zh-CN"}]
+            aa = {"title": a["title"], "desc": a["desc"], "date": ART_DATE, "read": 4, "cat_name": a["cat"], "cat_url": "articles",
+                  "body": body, "img": "prod-100k.webp"}
+            h = render("article.html", "zh", path, "tech", title, a["desc"], a["kw"], ld, og_type="article", extra={
+                "a": aa, "related": related, "side_products": sideline, "hot_news": hot_news_list("zh"), "cats": []})
+            write(out_file("zh", path), h)
+        record("zh", path, "0.6" if a["idx"] % 10 else "0.5", "monthly")
+
+    # paginated index /articles/
+    for pg in range(1, total_pages + 1):
+        path = "/articles/" if pg == 1 else "/articles/page/%d/" % pg
+        chunk = MASS_ARTICLES[(pg - 1) * per: pg * per]
+        rows = [{"url": "/articles/%s/" % a["slug"], "title": a["title"], "date": ART_DATE, "cat_name": a["cat"]} for a in chunk]
+        cr = [{"name": "首页", "url": "/"}, {"name": "技术文库", "url": "/articles/"}]
+        title = "无局放变频电源技术文库_10000篇选型与试验文章 - 能华机电" if pg == 1 else "无局放变频电源技术文库 第 %d 页 - 能华机电" % pg
+        sub = "围绕试品、电压等级、功率段与 17 个技术角度生成 %d 篇长尾文章，按页浏览" % total
+        ld = [org_jsonld("zh"), bc_jsonld("zh", cr), {"@context": "https://schema.org", "@type": add_schema("CollectionPage"), "name": title, "url": SITE_URL + path}]
+        intro = "<h2>关于技术文库</h2><p>本栏目按“试品类型 × 电压等级 × 标准功率段 × 内容角度”组织 %d 篇无局放变频电源技术文章，覆盖选型、容量核算、感应耐压、局放试验、接线、价格、故障排查、串联谐振、现场供电与维护校准等主题。每篇均给出示例电容量、试验电压、估算容量与所选功率段的匹配结论，可作为方案编制前的快速参考；正式试验请以试品实测参数和现行标准为准。更多专题文章见<a href='/tech/'>技术中心</a>，产品参数见<a href='/products/'>产品中心</a>。</p>" % total
+        if first:
+            h = render("list.html", "zh", path, "tech", title, sub, "无局放变频电源文章,无局放变频电源选型,无局放变频电源技术文库", ld, extra={
+                "crumb": cr, "banner_title": "无局放变频电源技术文库", "banner_sub": sub, "rows": rows, "total": total,
+                "pager": _mass_pager(pg, total_pages), "tabs": [], "intro": intro, "hot_news": hot_news_list("zh"), "banner_cut": "prod-100k"})
+            write(out_file("zh", path), h)
+        record("zh", path, "0.8" if pg == 1 else "0.3", "weekly")
+    _MASS_RENDERED = True
 
 
 # ------------------------------------------------------------------ NEWS
@@ -782,6 +868,7 @@ def build_pages():
             {"name": "解决方案" if z else "Solutions", "items": [{"url": "/solutions/", "name": "全部方案" if z else "All"}] + [{"url": "/solutions/%s/" % s["slug"], "name": s["name"] if z else s["name_en"]} for s in SOLUTIONS]},
             {"name": "工程案例" if z else "Cases", "items": [{"url": "/cases/", "name": "全部案例" if z else "All"}] + [{"url": "/cases/%s/" % c["slug"], "name": c["title"]} for c in CASES]},
             {"name": "技术中心" if z else "Tech", "items": [{"url": "/tech/", "name": "全部" if z else "All"}] + [{"url": "/tech/%s/" % c[0], "name": c[1] if z else c[2]} for c in TCATS if z or any(a["cat"] == c[0] and a["slug"] in EN_ARTICLES for a in ART_LIST)] + [{"url": "/tech/%s/" % a["slug"], "name": a["title"] if z else EN_ARTICLES.get(a["slug"], (a["title"],))[0]} for a in ART_LIST if z or a["slug"] in EN_ARTICLES]},
+            {"name": "技术文库" if z else "Article library", "items": [{"url": "/articles/", "name": "全部 %d 篇" % len(MASS_ARTICLES) if z else "%d articles" % len(MASS_ARTICLES)}] + [{"url": "/articles/page/%d/" % i, "name": "第 %d 页" % i if z else "Page %d" % i} for i in range(2, (len(MASS_ARTICLES) + MASS_PAGE_SIZE - 1) // MASS_PAGE_SIZE + 1)]},
             {"name": "新闻中心" if z else "News", "items": [{"url": "/news/", "name": "全部新闻" if z else "All news"}]},
             {"name": "其他页面" if z else "Other pages", "items": [{"url": x, "name": n} for x, n in [("/faq/", "常见问题" if z else "FAQ"), ("/download/", "资料下载" if z else "Downloads"), ("/about/", "关于我们" if z else "About"), ("/contact/", "联系我们" if z else "Contact"), ("/contact/inquiry/", "在线询价" if z else "Inquiry"), ("/ai/", "AI 数据索引" if z else "AI index"), ("/privacy/", "隐私政策" if z else "Privacy")]]},
         ]
@@ -808,6 +895,9 @@ def build_index_files():
         all_items.append({"type": "tech", "title": a["title"], "url": SITE_URL + "/tech/%s/" % a["slug"], "summary": a["desc"], "updated": TODAY_S, "keywords": a["kw"]})
         if a["slug"] in EN_ARTICLES:
             all_items.append({"type": "tech", "title": EN_ARTICLES[a["slug"]][0], "url": SITE_URL + "/en/tech/%s/" % a["slug"], "summary": EN_ARTICLES[a["slug"]][1], "updated": TODAY_S})
+    for a in MASS_ARTICLES:
+        all_items.append({"type": "article", "title": a["title"], "url": SITE_URL + "/articles/%s/" % a["slug"],
+                          "summary": a["desc"], "updated": TODAY_S, "keywords": a["kw"]})
     for n in NEWS_DESC[:600]:
         all_items.append({"type": "news", "title": n["title"], "url": SITE_URL + "/news/%s/%s/" % (n["date"].strftime("%Y/%m/%d"), n["slug"]), "title_en": n["title_en"], "url_en": SITE_URL + "/en/news/%s/%s/" % (n["date"].strftime("%Y/%m/%d"), n["slug"]), "summary": n["desc"], "updated": n["date"].isoformat()})
     for _c, q, a, qe, ae in FAQS:
@@ -862,6 +952,10 @@ def build_index_files():
     lines += ["", "## 配套产品", ""]
     for x in EXTRA_PRODUCTS:
         lines.append("- [%s](%s/products/%s/) — %s" % (x["name"], SITE_URL, x["slug"], x["brief"]))
+    lines += ["", "## 技术文库（%d 篇长尾文章）" % len(MASS_ARTICLES), "",
+              "- [无局放变频电源技术文库](%s/articles/) — 按试品×电压×功率×技术角度组织的 %d 篇文章" % (SITE_URL, len(MASS_ARTICLES))]
+    for a in MASS_ARTICLES[:5]:
+        lines.append("- [%s](%s/articles/%s/)" % (a["title"], SITE_URL, a["slug"]))
     lines += ["", "## 解决方案", ""]
     for s in SOLUTIONS:
         lines.append("- [%s](%s/solutions/%s/) — %s" % (s["name"], SITE_URL, s["slug"], s["brief"]))
@@ -926,14 +1020,14 @@ def build_sitemaps():
 
 def build(dry=False):
     PAGES.clear(); SCHEMA_TYPES.clear()
-    build_home(); build_products(); build_special(); build_accessories(); build_solutions(); build_cases(); build_tech(); build_news(); build_pages(); build_index_files()
+    build_home(); build_products(); build_special(); build_accessories(); build_solutions(); build_cases(); build_tech(); build_mass(); build_news(); build_pages(); build_index_files()
     # 统计并回填（再渲染一次让页脚数字一致）
     nshad, npages = build_sitemaps() if not dry else (1, len(PAGES))
     STAT["pages"] = npages
     STAT["sitemap_files"] = nshad
     STAT["schema_types"] = len(SCHEMA_TYPES)
     PAGES.clear(); SCHEMA_TYPES.clear()
-    build_home(); build_products(); build_special(); build_accessories(); build_solutions(); build_cases(); build_tech(); build_news(); build_pages(); build_index_files()
+    build_home(); build_products(); build_special(); build_accessories(); build_solutions(); build_cases(); build_tech(); build_mass(); build_news(); build_pages(); build_index_files()
     nshad, npages = build_sitemaps() if not dry else (1, len(PAGES))
     STAT["pages"] = npages; STAT["sitemap_files"] = nshad; STAT["schema_types"] = len(SCHEMA_TYPES)
     for k in ("pages", "sitemap_files", "schema_types"):
