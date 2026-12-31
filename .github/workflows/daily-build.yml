@@ -9,7 +9,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -35,15 +35,26 @@ jobs:
       - name: Daily backlinks
         continue-on-error: true
         run: python3 _src/scripts/daily_backlinks.py
-      - name: Prepare pages artifact
+      - name: Prepare site folder
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_src' --exclude '_site' ./ _site/
-          ls _site | head -30
-      - name: Configure Pages (auto-enable)
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude '_src' --exclude '_site' ./ _site/
+          echo "files: $(find _site -type f | wc -l)"
+      - name: Publish to gh-pages branch (branch deploy fallback)
+        run: |
+          cd _site
+          git init -q
+          git checkout -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "deploy: $(TZ=Asia/Shanghai date +%F) daily build"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
