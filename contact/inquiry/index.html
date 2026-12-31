@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>在线询价_无局放变频电源选型报价 - 济南能华机电</title>
-<meta name="description" content="填写试品参数，在线询价自动发送邮件到 18766446695@163.com，48 小时内回复容量核算与报价。">
+<meta name="description" content="填写试品参数并在线提交，48 小时内回复容量核算、机型建议与报价。">
 <meta name="keywords" content="无局放变频电源在线询价,选型报价"><link rel="canonical" href="https://wufang.nhpwr.com/contact/inquiry/">
 <link rel="alternate" hreflang="zh-CN" href="https://wufang.nhpwr.com/contact/inquiry/">
 <link rel="alternate" hreflang="en" href="https://wufang.nhpwr.com/en/contact/inquiry/"><link rel="alternate" hreflang="x-default" href="https://wufang.nhpwr.com/contact/inquiry/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="无局放变频电源 - 能华机电">
 <meta property="og:title" content="在线询价_无局放变频电源选型报价 - 济南能华机电">
-<meta property="og:description" content="填写试品参数，在线询价自动发送邮件到 18766446695@163.com，48 小时内回复容量核算与报价。">
+<meta property="og:description" content="填写试品参数并在线提交，48 小时内回复容量核算、机型建议与报价。">
 <meta property="og:url" content="https://wufang.nhpwr.com/contact/inquiry/">
 <meta property="og:image" content="https://wufang.nhpwr.comNone">
 <meta name="twitter:card" content="summary_large_image">
@@ -90,7 +90,7 @@
     <div>
       <div class="crumb"><a href="/">首页</a><span>/</span><span>在线询价</span></div>
       <h1>在线询价</h1>
-      <p class="b-sub">填写参数 · 自动发送邮件 · 48 小时回复</p>
+      <p class="b-sub">填写参数 · 自动送达我司 · 48 小时回复</p>
     </div>
     <div class="b-cut"><img src="/assets/img/prod-100k.webp" alt="在线询价" width="900" height="900" loading="lazy"></div>
   </div>
@@ -99,11 +99,12 @@
   <main>
     <div class="prose">
       <h2>在线询价 / 获取选型方案</h2>
-      <p>填写以下信息提交，询盘会自动发送到 18766446695@163.com，工程师 48 小时内回复容量核算、机型建议与报价。带 * 为必填。</p>
-      <form class="inq-form" id="inqForm" method="post" action="https://formsubmit.co/ajax/18766446695@163.com">
-        <input type="hidden" name="_subject" value="【官网询盘】无局放变频电源 - wufang.nhpwr.com">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+      <p>填写以下信息提交，询盘将自动发送至我司询价邮箱，工程师 48 小时内回复容量核算、机型建议与报价。带 * 为必填；也可直接发邮件至 18766446695@163.com。</p>
+      <form class="inq-form" id="inqForm" method="post" action="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="37cb830f-1d96-4158-8d3c-15d62df77272">
+        <input type="hidden" name="subject" value="【官网询盘】无局放变频电源 - wufang.nhpwr.com">
+        <input type="hidden" name="from_name" value="无局放变频电源官网">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
         <input type="hidden" name="来源页面" id="fPage" value="https://wufang.nhpwr.com/contact/inquiry/">
         <div class="row">
           <div><label>您的姓名 *</label><input name="name" required placeholder="张工"></div>
@@ -262,7 +263,7 @@
         else { throw new Error('fail'); }
       })
       .catch(function(){
-        var sub=encodeURIComponent(data._subject||'官网询价'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
+        var sub=encodeURIComponent(data.subject||'官网询价'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
         location.href='mailto:18766446695@163.com?subject='+sub+'&body='+body;
       })
       .finally(function(){ btn.disabled=false; btn.textContent='提交询价'; });

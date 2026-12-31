@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact Nenghua — PD-Free VFD Inquiry & Sizing</title>
-<meta name="description" content="Contact Nenghua for PD-free VFD sizing and quotes; online inquiry is emailed directly to 18766446695@163.com.">
+<meta name="description" content="Contact Nenghua for PD-free VFD sizing and quotes; send your inquiry through the online form.">
 <meta name="keywords" content="PD-free VFD quote, contact Nenghua"><link rel="canonical" href="https://wufang.nhpwr.com/en/contact/">
 <link rel="alternate" hreflang="zh-CN" href="https://wufang.nhpwr.com/contact/">
 <link rel="alternate" hreflang="en" href="https://wufang.nhpwr.com/en/contact/"><link rel="alternate" hreflang="x-default" href="https://wufang.nhpwr.com/contact/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PD-Free VFD Power Supply - Nenghua">
 <meta property="og:title" content="Contact Nenghua — PD-Free VFD Inquiry & Sizing">
-<meta property="og:description" content="Contact Nenghua for PD-free VFD sizing and quotes; online inquiry is emailed directly to 18766446695@163.com.">
+<meta property="og:description" content="Contact Nenghua for PD-free VFD sizing and quotes; send your inquiry through the online form.">
 <meta property="og:url" content="https://wufang.nhpwr.com/en/contact/">
 <meta property="og:image" content="https://wufang.nhpwr.comNone">
 <meta name="twitter:card" content="summary_large_image">
@@ -90,7 +90,7 @@
     <div>
       <div class="crumb"><a href="/en/">Home</a><span>/</span><span>Contact us</span></div>
       <h1>Contact us</h1>
-      <p class="b-sub">Online inquiry · emailed instantly · 48 h sizing response</p>
+      <p class="b-sub">Online inquiry · delivered to our team · 48 h sizing response</p>
     </div>
     <div class="b-cut"><img src="/assets/img/prod-100k.webp" alt="Contact us" width="900" height="900" loading="lazy"></div>
   </div>
@@ -99,11 +99,12 @@
   <main>
     <div class="prose">
       <h2>Online inquiry / request sizing</h2>
-      <p>Submit the form and your inquiry is emailed to 18766446695@163.com; we reply within 48 h with sizing, model and quote. Fields marked * are required.</p>
-      <form class="inq-form" id="inqForm" method="post" action="https://formsubmit.co/ajax/18766446695@163.com">
-        <input type="hidden" name="_subject" value="【官网询盘】无局放变频电源 - wufang.nhpwr.com">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+      <p>Submit the form and your inquiry is delivered to our sales mailbox; we reply within 48 h with sizing, model and quote. Fields marked * are required. You can also email 18766446695@163.com directly.</p>
+      <form class="inq-form" id="inqForm" method="post" action="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value="37cb830f-1d96-4158-8d3c-15d62df77272">
+        <input type="hidden" name="subject" value="【官网询盘】无局放变频电源 - wufang.nhpwr.com">
+        <input type="hidden" name="from_name" value="无局放变频电源官网">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
         <input type="hidden" name="来源页面" id="fPage" value="https://wufang.nhpwr.com/en/contact/">
         <div class="row">
           <div><label>Name *</label><input name="name" required placeholder="Your name"></div>
@@ -262,7 +263,7 @@
         else { throw new Error('fail'); }
       })
       .catch(function(){
-        var sub=encodeURIComponent(data._subject||'官网询价'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
+        var sub=encodeURIComponent(data.subject||'官网询价'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
         location.href='mailto:18766446695@163.com?subject='+sub+'&body='+body;
       })
       .finally(function(){ btn.disabled=false; btn.textContent='Submit inquiry'; });
