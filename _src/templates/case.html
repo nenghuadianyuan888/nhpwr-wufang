@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span><a href="{{ base }}/cases/">{% if lang=='zh' %}工程案例{% else %}Cases{% endif %}</a><span>/</span><span>{{ c.industry }}</span></div>
+      <h1>{{ c.title }}</h1>
+      <p class="b-sub">{{ c.brief }}</p>
+      <div class="b-meta"><span>{% if lang=='zh' %}机型{% else %}Model{% endif %} <b>{{ c.model }}</b></span><span>{{ c.power }}</span></div>
+    </div>
+    <div class="b-cut"><img src="/assets/img/prod-{{ c.img }}.webp" alt="{{ c.model }}" width="900" height="900" loading="lazy"></div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="prose">
+      <div class="keybox"><div class="kb-h">{% if lang=='zh' %}项目速览{% else %}PROJECT SNAPSHOT{% endif %}</div>
+        <ul>
+          <li><b>{% if lang=='zh' %}客户类型：{% else %}Customer:{% endif %}</b>{{ c.industry }}</li>
+          <li><b>{% if lang=='zh' %}配置：{% else %}Configuration:{% endif %}</b>{{ c.config_short }}</li>
+          <li><b>{% if lang=='zh' %}试品：{% else %}Specimen:{% endif %}</b>{{ c.specimen }}</li>
+          <li><b>{% if lang=='zh' %}交付时间：{% else %}Delivered:{% endif %}</b>{{ c.date }}</li>
+        </ul>
+      </div>
+      <h2>{% if lang=='zh' %}项目背景与试验要求{% else %}Background{% endif %}</h2>
+      {% for p in c.background %}<p>{{ p }}</p>{% endfor %}
+      <h2>{% if lang=='zh' %}方案与配置{% else %}Solution & configuration{% endif %}</h2>
+      {% for p in c.solution %}<p>{{ p }}</p>{% endfor %}
+      <ul>{% for x in c.config %}<li>{{ x }}</li>{% endfor %}</ul>
+      <h2>{% if lang=='zh' %}实施过程{% else %}Implementation{% endif %}</h2>
+      <ol>{% for x in c.steps %}<li>{{ x }}</li>{% endfor %}</ol>
+      <h2>{% if lang=='zh' %}运行效果{% else %}Results{% endif %}</h2>
+      <ul>{% for x in c.result %}<li>{{ x }}</li>{% endfor %}</ul>
+      <div class="keybox"><div class="kb-h">{% if lang=='zh' %}客户评价{% else %}FEEDBACK{% endif %}</div><p>“{{ c.quote }}”</p></div>
+      <h2>{% if lang=='zh' %}相关文章{% else %}Related{% endif %}</h2>
+      <ul>{% for n in related %}<li><a href="{{ base }}/tech/{{ n.slug }}/">{{ n.title }}</a></li>{% endfor %}</ul>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}类似项目咨询{% else %}Similar project{% endif %}</span></div>
+      <div class="ac-b">
+        <p>{% if lang=='zh' %}说明试品与试验参数，获取同类配置与报价。{% else %}Send specimen and test data for a similar configuration.{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（{% if lang=='zh' %}微信同号{% else %}WeChat{% endif %}）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/inquiry/?model={{ c.model }}">{% if lang=='zh' %}咨询同类方案{% else %}Ask about this{% endif %}</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}其他案例{% else %}Other cases{% endif %}</span></div>
+      <div class="ac-b aside-list">{% for o in others %}<a href="{{ base }}/cases/{{ o.slug }}/"><span>{{ o.title }}</span></a>{% endfor %}</div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

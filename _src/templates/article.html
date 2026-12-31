@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span><a href="{{ base }}/{{ a.cat_url }}/">{{ a.cat_name }}</a><span>/</span><span>{% if lang=='zh' %}正文{% else %}Article{% endif %}</span></div>
+      <h1>{{ a.title }}</h1>
+      <p class="b-sub">{{ a.desc }}</p>
+      <div class="b-meta"><span>{{ a.date }}</span><span>{{ a.cat_name }}</span><span>{% if lang=='zh' %}阅读{% else %}Read{% endif %} <b>{{ a.read }}</b> min</span></div>
+    </div>
+    <div class="b-cut"><img src="/assets/img/{{ a.img }}" alt="{{ a.cat_name }}" width="900" height="900" loading="lazy"></div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="prose">
+      {{ a.body|safe }}
+      <h2>{% if lang=='zh' %}相关阅读{% else %}Related{% endif %}</h2>
+      <ul>{% for r in related %}<li><a href="{{ base }}{{ r.url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+      <div class="keybox">
+        <div class="kb-h">{% if lang=='zh' %}需要选型支持？{% else %}Need sizing support?{% endif %}</div>
+        <p>{% if lang=='zh' %}提供试品类型、电容量、试验电压与目标局放量，{{ co.short }}工程师 48 小时内给出容量核算、机型建议与报价。电话 {{ co.tel }}，手机/微信 {{ co.mobile }}。{% else %}Send specimen type, capacitance, test voltage and PD target; Nenghua engineers reply within 48 h with sizing and quote. Tel {{ co.tel }}, WeChat {{ co.mobile }}.{% endif %}</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/inquiry/">{% if lang=='zh' %}提交选型需求{% else %}Submit inquiry{% endif %}</a>
+      </div>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}产品推荐{% else %}Recommended{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        {% for p in side_products %}<a href="{{ base }}/products/{{ p.slug }}/"><span>{{ p.model }}</span><span>{{ p.power }}kW</span></a>{% endfor %}
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}热门文章{% else %}Popular{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        {% for n in hot_news %}<a href="{{ base }}/tech/{{ n.slug }}/"><span>{{ n.title }}</span></a>{% endfor %}
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}栏目导航{% else %}Sections{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        {% for c in cats %}<a href="{{ base }}/{{ a.cat_url }}/{{ c.slug }}/"><span>{{ c.name }}</span><span>{{ c.count }}</span></a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

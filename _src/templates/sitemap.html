@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span><span>Sitemap</span></div>
+      <h1>{% if lang=='zh' %}网站地图{% else %}Sitemap{% endif %}</h1>
+      <p class="b-sub">{% if lang=='zh' %}全站栏目与内容页索引，共 {{ stat.pages }} 个页面{% else %}All sections and content pages, {{ stat.pages }} URLs in total{% endif %}</p>
+    </div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="prose">
+      {% for g in groups %}
+      <h2>{{ g.name }} <small style="color:#8798ad;font-weight:400">（{{ g['items']|length }}）</small></h2>
+      <ul style="columns:2;column-gap:30px">
+        {% for it in g['items'] %}<li><a href="{{ base }}{{ it.url }}">{{ it.name }}</a></li>{% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}数据索引{% else %}Data index{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        <a href="{{ base }}/sitemap.xml"><span>sitemap.xml</span></a>
+        <a href="{{ base }}/llms.txt"><span>llms.txt</span></a>
+        <a href="{{ base }}/ai/"><span>{% if lang=='zh' %}AI 数据索引{% else %}AI index{% endif %}</span></a>
+        <a href="{{ base }}/ai/index.json"><span>ai/index.json</span></a>
+        <a href="{{ base }}/rss.xml"><span>rss.xml</span></a>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

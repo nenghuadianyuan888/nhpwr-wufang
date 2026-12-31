@@ -1,0 +1,6 @@
+{
+  "host": "wufang.nhpwr.com",
+  "indexnow_key": "8f3c1d9a7b2e4f60a1c5d3e7b9f20468",
+  "indexnow_endpoints": ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"],
+  "baidu_token": ""
+}

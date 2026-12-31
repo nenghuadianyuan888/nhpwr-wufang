@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span><span>{{ banner_title }}</span></div>
+      <h1>{{ banner_title }}</h1>
+      <p class="b-sub">{{ banner_sub }}</p>
+    </div>
+    <div class="b-cut"><img src="/assets/img/prod-100k.webp" alt="{{ banner_title }}" width="900" height="900" loading="lazy"></div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="prose">
+      <h2>{% if lang=='zh' %}在线询价 / 获取选型方案{% else %}Online inquiry / request sizing{% endif %}</h2>
+      <p>{% if lang=='zh' %}填写以下信息提交，询盘会自动发送到 {{ co.email }}，工程师 48 小时内回复容量核算、机型建议与报价。带 * 为必填。{% else %}Submit the form and your inquiry is emailed to {{ co.email }}; we reply within 48 h with sizing, model and quote. Fields marked * are required.{% endif %}</p>
+      <form class="inq-form" id="inqForm" method="post" action="https://formsubmit.co/ajax/{{ co.email }}">
+        <input type="hidden" name="_subject" value="【官网询盘】无局放变频电源 - wufang.nhpwr.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="来源页面" id="fPage" value="{{ canonical }}">
+        <div class="row">
+          <div><label>{% if lang=='zh' %}您的姓名 *{% else %}Name *{% endif %}</label><input name="name" required placeholder="{% if lang=='zh' %}张工{% else %}Your name{% endif %}"></div>
+          <div><label>{% if lang=='zh' %}手机 / 微信 *{% else %}Phone / WeChat *{% endif %}</label><input name="phone" required placeholder="138xxxx0000"></div>
+        </div>
+        <div class="row">
+          <div><label>{% if lang=='zh' %}公司名称{% else %}Company{% endif %}</label><input name="company" placeholder="{% if lang=='zh' %}单位全称{% else %}Company name{% endif %}"></div>
+          <div><label>{% if lang=='zh' %}邮箱{% else %}Email{% endif %}</label><input type="email" name="email" placeholder="name@company.com"></div>
+        </div>
+        <div class="row">
+          <div><label>{% if lang=='zh' %}感兴趣型号{% else %}Model{% endif %}</label>
+            <select name="model"><option value="">{% if lang=='zh' %}不确定，请推荐{% else %}Not sure — recommend{% endif %}</option>{% for p in products %}<option value="{{ p.model }}"{% if pre_model==p.model %} selected{% endif %}>{{ p.model }} · {{ p.power }}kW</option>{% endfor %}<option value="非标定制">{% if lang=='zh' %}非标定制{% else %}Custom design{% endif %}</option></select></div>
+          <div><label>{% if lang=='zh' %}试品类型{% else %}Specimen{% endif %}</label>
+            <select name="specimen"><option value="">{% if lang=='zh' %}请选择{% else %}Select{% endif %}</option>{% for s in sol_options %}<option value="{{ s }}">{{ s }}</option>{% endfor %}<option value="其他">{% if lang=='zh' %}其他{% else %}Other{% endif %}</option></select></div>
+        </div>
+        <div><label>{% if lang=='zh' %}需求描述（电容量/电感量、试验电压、频率、目标局放量、数量）*{% else %}Requirements (capacitance, test voltage, frequency, PD target, quantity) *{% endif %}</label><textarea name="message" required placeholder="{% if lang=='zh' %}例：10kV 干式变压器，电容量 0.02µF，感应耐压 20kV/150Hz，局放要求 ≤10pC，1 套。{% else %}e.g. 10 kV dry transformer, 0.02 µF, induced withstand 20 kV at 150 Hz, PD ≤10 pC, 1 set.{% endif %}"></textarea></div>
+        <div><button class="btn btn-pri" type="submit" id="inqBtn">{% if lang=='zh' %}提交询价{% else %}Submit inquiry{% endif %}</button> <span class="form-tip">{% if lang=='zh' %}提交后自动发送邮件，无需跳转{% else %}Sends by email instantly{% endif %}</span></div>
+        <div class="form-ok" id="inqOk">{% if lang=='zh' %}✓ 询价已提交，我们已收到您的需求，工程师将尽快与您联系。{% else %}✓ Received. Our engineers will contact you shortly.{% endif %}</div>
+        <p class="form-tip">{% if lang=='zh' %}若提交失败，请直接致电 {{ co.tel }} 或发邮件至 {{ co.email }}。{% else %}If submission fails, call {{ co.tel }} or email {{ co.email }}.{% endif %}</p>
+      </form>
+
+      <h2>{% if lang=='zh' %}联系方式{% else %}Contact details{% endif %}</h2>
+      <div class="table-wrap"><table class="spec-table">
+        <tr><th>{% if lang=='zh' %}公司{% else %}Company{% endif %}</th><td>{% if lang=='zh' %}{{ co.name }}{% else %}{{ co.en }}{% endif %}</td></tr>
+        <tr><th>{% if lang=='zh' %}地址{% else %}Address{% endif %}</th><td>{% if lang=='zh' %}{{ co.addr }}{% else %}{{ co.addr_en }}{% endif %}</td></tr>
+        <tr><th>{% if lang=='zh' %}电话{% else %}Tel{% endif %}</th><td><a href="tel:{{ co.tel }}">{{ co.tel }}</a></td></tr>
+        <tr><th>{% if lang=='zh' %}手机 / 微信{% else %}Mobile / WeChat{% endif %}</th><td>{{ co.mobile }}</td></tr>
+        <tr><th>WhatsApp</th><td>{{ co.whatsapp }}</td></tr>
+        <tr><th>Email</th><td>{{ co.email }}</td></tr>
+        <tr><th>{% if lang=='zh' %}工作时间{% else %}Hours{% endif %}</th><td>{% if lang=='zh' %}{{ co.hours }}{% else %}{{ co.hours_en }}{% endif %}</td></tr>
+      </table></div>
+      <p>{% if lang=='zh' %}微信扫码添加客服，直接发送试品铭牌照片或试验方案即可获得选型建议。{% else %}Scan the WeChat QR code to send a specimen nameplate photo or test plan.{% endif %}</p>
+      <p style="text-align:center"><img src="/assets/img/wechat-qr.png" alt="{% if lang=='zh' %}能华客服微信二维码{% else %}WeChat QR{% endif %}" width="220" height="220" loading="lazy"></p>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}联系与选型{% else %}Contact{% endif %}</span></div>
+      <div class="ac-b">
+        <p>{% if lang=='zh' %}{{ co.addr }}{% else %}{{ co.addr_en }}{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（{% if lang=='zh' %}微信同号{% else %}WeChat{% endif %}）<br>WhatsApp {{ co.whatsapp }}<br>{{ co.email }}</p>
+        <a class="btn btn-pri" href="tel:{{ co.tel }}">{% if lang=='zh' %}拨打电话{% else %}Call now{% endif %}</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}产品功率段{% else %}Ratings{% endif %}</span></div>
+      <div class="ac-b aside-list">{% for p in products %}<a href="{{ base }}/products/{{ p.slug }}/"><span>{{ p.model }}</span><span>{{ p.power }}kW</span></a>{% endfor %}</div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var f=document.getElementById('inqForm'); if(!f) return;
+  var btn=document.getElementById('inqBtn'), ok=document.getElementById('inqOk'), pg=document.getElementById('fPage');
+  if(pg) pg.value=location.href;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
+    btn.disabled=true; btn.textContent='{% if lang=='zh' %}正在提交…{% else %}Sending…{% endif %}';
+    fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j && (j.success==='true' || j.success===true)){ ok.style.display='block'; f.reset(); }
+        else { throw new Error('fail'); }
+      })
+      .catch(function(){
+        var sub=encodeURIComponent(data._subject||'官网询价'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
+        location.href='mailto:{{ co.email }}?subject='+sub+'&body='+body;
+      })
+      .finally(function(){ btn.disabled=false; btn.textContent='{% if lang=='zh' %}提交询价{% else %}Submit inquiry{% endif %}'; });
+  });
+})();
+</script>
+{% endblock %}

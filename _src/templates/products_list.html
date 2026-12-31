@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span><span>{% if lang=='zh' %}产品中心{% else %}Products{% endif %}</span></div>
+      <h1>{{ banner_title }}</h1>
+      <p class="b-sub">{{ banner_sub }}</p>
+      <div class="b-meta"><span>{% if lang=='zh' %}共{% else %}Total{% endif %} <b>{{ items|length }}</b> {% if lang=='zh' %}个功率段{% else %}ratings{% endif %}</span><span>{% if lang=='zh' %}更新{% else %}Updated{% endif %} <b>{{ stat.content_date }}</b></span></div>
+    </div>
+    <div class="b-cut"><img src="/assets/img/prod-{{ items[4].img if items|length > 4 else items[0].img }}.webp" alt="{% if lang=='zh' %}无局放变频电源{% else %}PD-free VFD{% endif %}" width="900" height="900"></div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="grid-3">
+      {% for p in items %}
+      <article class="prod-card">
+        <a class="pc-media" href="{{ base }}/products/{{ p.slug }}/"><img src="/assets/img/p/{{ p.img }}.webp" alt="{{ p.model }} {% if lang=='zh' %}无局放变频电源{% else %}PD-free VFD{% endif %}" loading="lazy" width="900" height="675"><span class="pc-tag">{{ p.tag }}</span></a>
+        <div class="pc-body">
+          <a class="pc-title" href="{{ base }}/products/{{ p.slug }}/">{{ p.model }} · {{ p.power }}kW</a>
+          <div class="pc-specs">
+            <div><span>{% if lang=='zh' %}容量{% else %}Power{% endif %}</span><b>{{ p.power }} kW</b></div>
+            <div><span>{% if lang=='zh' %}输出{% else %}Output{% endif %}</span><b>0–800 V</b></div>
+            <div><span>{% if lang=='zh' %}频率{% else %}Freq.{% endif %}</span><b>45–500Hz</b></div>
+            <div><span>{% if lang=='zh' %}局放{% else %}PD{% endif %}</span><b>≤10 pC</b></div>
+          </div>
+          <p class="pc-desc">{{ p.apps }}</p>
+          <div class="pc-foot"><span>{{ p.price_hint }}</span><a class="go" href="{{ base }}/products/{{ p.slug }}/">{% if lang=='zh' %}参数 →{% else %}Specs →{% endif %}</a></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <h2>{{ banner_title }} — {% if lang=='zh' %}选型说明{% else %}Selection notes{% endif %}</h2>
+      <p>{% if lang=='zh' %}NHJF3 系列无局放变频电源按额定容量分为 10 / 20 / 30 / 50 / 100 / 150 / 200 / 300kW 八个功率段，电气制式一致：输入三相三线 380V±10% 50/60Hz，输出三相四线+地线全隔离 0–800V（L-N），频率 45–500Hz（可定制 20–300Hz）0.1Hz 步进，额定局放量 ≤10pC，波形失真度 ≤3%，效率 ≥85%。{% else %}The NHJF3 series is offered in eight ratings (10/20/30/50/100/150/200/300 kW) with identical electrical format: 380 V ±10% 50/60 Hz three-phase input, isolated 0–800 V (L-N) three-phase four-wire output, 45–500 Hz (optional 20–300 Hz) in 0.1 Hz steps, PD ≤10 pC, THD ≤3%, efficiency ≥85%.{% endif %}</p>
+      <p>{% if lang=='zh' %}功率段的选择取决于试品电容量、试验电压与试验频率：试验容量 S ≈ 2πfCU²，再考虑 1.2–1.3 倍余量与励磁变压器变比。详细计算见<a href="{{ base }}/products/selection/">选型参数对照表</a>，特殊需求见<a href="{{ base }}/products/custom/">非标定制</a>。{% else %}Rating depends on specimen capacitance, test voltage and frequency: S ≈ 2πfCU², plus a 1.2–1.3 margin and excitation transformer ratio. See the <a href="{{ base }}/products/selection/">selection table</a> or <a href="{{ base }}/products/custom/">custom design</a>.{% endif %}</p>
+
+      <h2>{% if lang=='zh' %}配套设备{% else %}Accessories{% endif %}</h2>
+      <div class="table-wrap"><table class="spec-table">
+        <tr><th>{% if lang=='zh' %}配套设备{% else %}Accessory{% endif %}</th><th>{% if lang=='zh' %}作用{% else %}Function{% endif %}</th><th>{% if lang=='zh' %}规格说明{% else %}Specification{% endif %}</th></tr>
+        {% for k in accessories %}<tr><td>{{ k.name }}</td><td>{{ k.role }}</td><td>{{ k.spec }}</td></tr>{% endfor %}
+      </table></div>
+      <p>{% if lang=='zh' %}配套设备可与电源整柜同批供货并完成联调，也可按用户现有设备单独选配。{% else %}Accessories can be supplied with the power supply as a matched set or selected separately.{% endif %}</p>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}选型与报价{% else %}Sizing & quote{% endif %}</span><span style="font-size:12px;color:#8fe3ee">24H</span></div>
+      <div class="ac-b">
+        <p>{% if lang=='zh' %}提供试品参数，工程师给出容量核算、型号建议与报价区间。{% else %}Send specimen data for capacity calculation and a quote.{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（{% if lang=='zh' %}微信同号{% else %}WeChat{% endif %}）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/inquiry/">{% if lang=='zh' %}在线询价{% else %}Ask for a quote{% endif %}</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}选型工具{% else %}Tools{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        <a href="{{ base }}/products/selection/"><span>{% if lang=='zh' %}选型参数对照表{% else %}Selection table{% endif %}</span></a>
+        <a href="{{ base }}/products/custom/"><span>{% if lang=='zh' %}非标定制{% else %}Custom design{% endif %}</span></a>
+        <a href="{{ base }}/products/series-resonance-system/"><span>{% if lang=='zh' %}串联谐振成套系统{% else %}Resonance systems{% endif %}</span></a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}热门技术文章{% else %}Popular notes{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        {% for n in hot_news %}<a href="{{ base }}/tech/{{ n.slug }}/"><span>{{ n.title }}</span></a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

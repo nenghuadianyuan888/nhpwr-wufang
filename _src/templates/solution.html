@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span><a href="{{ base }}/solutions/">{% if lang=='zh' %}解决方案{% else %}Solutions{% endif %}</a><span>/</span><span>{{ s.name }}</span></div>
+      <h1>{{ s.name }}</h1>
+      <p class="b-sub">{{ s.brief }}</p>
+      <div class="b-meta"><span>{% if lang=='zh' %}推荐机型{% else %}Model{% endif %} <b>{{ s.model }}</b></span><span>{{ s.range }}</span></div>
+    </div>
+    <div class="b-cut"><img src="/assets/img/{{ s.cut }}.webp" alt="{{ s.name }}" width="900" height="900" loading="lazy"></div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="prose">
+      {% for sec in sections %}
+      <h2>{{ sec.h }}</h2>
+      {% for p in sec.p %}<p>{{ p }}</p>{% endfor %}
+      {% if sec.list %}<ul>{% for x in sec.list %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+      {% if sec.ol %}<ol>{% for x in sec.ol %}<li>{{ x }}</li>{% endfor %}</ol>{% endif %}
+      {% if sec.table %}<div class="table-wrap"><table class="spec-table">{% for a,b in sec.table %}<tr><th>{{ a }}</th><td>{{ b }}</td></tr>{% endfor %}</table></div>{% endif %}
+      {% endfor %}
+
+      <h2>{% if lang=='zh' %}推荐配置{% else %}Recommended configuration{% endif %}</h2>
+      <div class="grid-3" style="margin-top:16px">
+        {% for p in s_products %}
+        <article class="prod-card">
+          <a class="pc-media" href="{{ base }}/products/{{ p.slug }}/"><img src="/assets/img/p/{{ p.img }}.webp" alt="{{ p.model }}" loading="lazy" width="900" height="675"><span class="pc-tag">{{ p.tag }}</span></a>
+          <div class="pc-body"><a class="pc-title" href="{{ base }}/products/{{ p.slug }}/">{{ p.model }} · {{ p.power }}kW</a>
+          <div class="pc-foot"><span>{{ p.apps }}</span><a class="go" href="{{ base }}/products/{{ p.slug }}/">{% if lang=='zh' %}参数 →{% else %}Specs →{% endif %}</a></div></div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <h2>{% if lang=='zh' %}常见问题{% else %}FAQ{% endif %}</h2>
+      <div class="faq">{% for q,a in faqs %}<details><summary>{{ q }}</summary><div class="ans">{{ a }}</div></details>{% endfor %}</div>
+
+      <h2>{% if lang=='zh' %}相关文章{% else %}Related articles{% endif %}</h2>
+      <ul>{% for n in related %}<li><a href="{{ base }}/tech/{{ n.slug }}/">{{ n.title }}</a></li>{% endfor %}</ul>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}方案咨询{% else %}Solution support{% endif %}</span></div>
+      <div class="ac-b">
+        <p>{% if lang=='zh' %}告知试品型号与试验参数，获取本方案的容量核算表与配置清单。{% else %}Send specimen data for the sizing sheet and BOM of this solution.{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（{% if lang=='zh' %}微信同号{% else %}WeChat{% endif %}）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/inquiry/?model={{ s.model }}">{% if lang=='zh' %}提交方案需求{% else %}Request this solution{% endif %}</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}其他方案{% else %}Other solutions{% endif %}</span></div>
+      <div class="ac-b aside-list">{% for o in others %}<a href="{{ base }}/solutions/{{ o.slug }}/"><span>{{ o.name }}</span></a>{% endfor %}</div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

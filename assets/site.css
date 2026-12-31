@@ -1,0 +1,36 @@
+/* 无局放变频电源站：主题微调 + 透明产品图 banner + 表单 */
+:root{--acc:#1a86d9;--acc2:#0d5fa8;--ink:#08192e;--ink2:#0d2744}
+.topbar{background:#07182c}
+.logo .mark{background:linear-gradient(135deg,#1a86d9,#0b4f8a)}
+.banner{background:linear-gradient(115deg,#06172c 0%,#0b3566 55%,#0d4d8c 100%)}
+.banner::before{background:radial-gradient(700px 320px at 78% 30%,rgba(34,170,230,.30),transparent 65%),radial-gradient(500px 320px at 12% 95%,rgba(20,80,150,.45),transparent 70%)}
+.banner .b-meta{color:#9fe0f5}
+.banner .b-cut{display:flex;align-items:center;justify-content:center;min-height:230px}
+.banner .b-cut img{max-height:300px;width:auto;max-width:100%;filter:drop-shadow(0 24px 30px rgba(0,10,25,.55))}
+.banner .wrap.bp{grid-template-columns:1fr 420px}
+@media(max-width:900px){.banner .wrap.bp{grid-template-columns:1fr}.banner .b-cut{display:none}}
+.banner .crumb a{color:#9fd6f2}
+.banner .crumb span{color:#7fa8ca}
+.cm-banner .cap h1{font-size:40px}
+.cm-banner .badge{background:rgba(26,134,217,.9)}
+.btn-pri{background:linear-gradient(135deg,#1a86d9,#0b4f8a)}
+.nav>li>a.on::after{background:#1a86d9}
+.inq-form{display:grid;gap:14px;max-width:640px;margin-top:18px}
+.inq-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.inq-form .row{grid-template-columns:1fr}}
+.inq-form label{display:block;font-size:13px;color:#5d7088;margin-bottom:4px}
+.inq-form input,.inq-form select,.inq-form textarea{width:100%;border:1px solid #d7e0ec;border-radius:4px;padding:10px 12px;font:inherit;background:#fff}
+.inq-form textarea{min-height:110px}
+.inq-form button{cursor:pointer}
+.form-tip{font-size:12px;color:#8798ad}
+.form-ok{background:#e8f7ee;border:1px solid #b6e3c8;color:#1c6b3a;padding:10px 14px;border-radius:4px;display:none;margin-top:10px}
+.spec-table th{width:180px}
+.kv-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.kv-list div{border:1px solid #e3e9f1;border-radius:4px;padding:10px 12px;background:#f8fafd}
+.kv-list b{display:block;color:#0d5fa8;font-size:18px}
+.kv-list span{font-size:12px;color:#5d7088}
+.news-row time{white-space:nowrap}
+.lang-sw{margin-right:6px}
+
+.cm-banner .cap-in{max-width:540px;background:rgba(1,34,68,.66)}
+.cm-banner .cap-in p{font-size:14.5px}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span><a href="{{ base }}/products/">{% if lang=='zh' %}产品中心{% else %}Products{% endif %}</a><span>/</span><span>{{ p.model }}</span></div>
+      <h1>{% if lang=='zh' %}{{ p.model }} 无局放变频电源{% else %}{{ p.model }} {{ p.power }} kW PD-free VFD Power Supply{% endif %}</h1>
+      <p class="b-sub">{% if lang=='zh' %}{{ p.desc }}{% else %}{{ p.desc_en }}{% endif %}</p>
+      <div class="b-meta">
+        <span>{% if lang=='zh' %}型号{% else %}Model{% endif %} <b>{{ p.model }}</b></span>
+        <span><b>{{ p.power }} kW</b></span>
+        <span>0–800V</span><span>45–500Hz</span><span>≤10pC</span>
+      </div>
+    </div>
+    <div class="b-cut"><img src="/assets/img/prod-{{ p.img }}.webp" alt="{{ p.model }} {% if lang=='zh' %}无局放变频电源{% else %}PD-free VFD{% endif %}" width="900" height="900"></div>
+  </div>
+</section>
+
+<div class="layout">
+  <main>
+    <div class="prose">
+      <h2>{% if lang=='zh' %}产品概述{% else %}Overview{% endif %}</h2>
+      {% for para in overview %}<p class="lead">{{ para }}</p>{% endfor %}
+      <div class="keybox">
+        <div class="kb-h">AI {% if lang=='zh' %}摘要 / KEY FACTS{% else %}SUMMARY / KEY FACTS{% endif %}</div>
+        <p>{% if lang=='zh' %}{{ p.model }} 是{{ co.short }} NHJF3 系列 {{ p.power }}kW 无局放变频电源，输入三相三线 380V±10% 50/60Hz，输出三相四线+地线隔离 0–800V（L-N）、{{ p.freq }} 连续可调，额定局放量 ≤10pC，波形失真度 ≤3%，效率 ≥85%，适用于{{ p.apps }}。{% else %}{{ p.model }} is a {{ p.power }} kW partial-discharge-free variable frequency power supply of the NHJF3 series: 380 V ±10% three-phase input, isolated three-phase four-wire 0–800 V (L-N) output, {{ p.freq_en }}, PD ≤10 pC, THD ≤3%, efficiency ≥85%, for {{ p.apps_en }}.{% endif %}</p>
+        <ul>
+          <li><b>{% if lang=='zh' %}额定容量：{% else %}Rating:{% endif %}</b>{{ p.power }} kW / {{ p.power }} kVA</li>
+          <li><b>{% if lang=='zh' %}输出：{% else %}Output:{% endif %}</b>0–800 V (L-N) · {{ p.freq_en }} · {% if lang=='zh' %}三相四线+地线 隔离{% else %}isolated, 3P4W + PE{% endif %}</li>
+          <li><b>{% if lang=='zh' %}局放量 / 失真：{% else %}PD / THD:{% endif %}</b>≤10 pC · ≤3%</li>
+          <li><b>{% if lang=='zh' %}控制：{% else %}Control:{% endif %}</b>10 {% if lang=='zh' %}寸触摸屏，手动/自动调谐{% else %}-inch touch screen, manual/auto tuning{% endif %}</li>
+        </ul>
+      </div>
+
+      <h2>{% if lang=='zh' %}技术参数{% else %}Specifications{% endif %}</h2>
+      <div class="table-wrap"><table class="spec-table">
+        {% for k,v,r in params %}
+        <tr><th>{{ k }}</th><td>{{ v }}{% if r != 'ok' %} <span class="note">（{{ r }}）</span>{% endif %}</td></tr>
+        {% endfor %}
+      </table></div>
+      <p>{% if lang=='zh' %}表中带“*”项为该功率段的推荐配置，最终以订货技术协议与出厂试验报告为准；{{ p.model }} 的额定输出电流按容量与试验电压核算，特殊电压/频率可定制。{% else %}Items marked * are recommended configurations for this rating and are confirmed in the order specification and factory test report; rated output current is derived from capacity and test voltage. Custom voltage and frequency available.{% endif %}</p>
+
+      <h2>{% if lang=='zh' %}工作原理{% else %}Working principle{% endif %}</h2>
+      {% for para in principle %}<p>{{ para }}</p>{% endfor %}
+      <ol>{% for x in principle_steps %}<li>{{ x }}</li>{% endfor %}</ol>
+
+      <h2>{% if lang=='zh' %}结构与关键设计{% else %}Design features{% endif %}</h2>
+      <ul>{% for x in design %}<li>{{ x }}</li>{% endfor %}</ul>
+
+      <h2>{% if lang=='zh' %}适用试品与试验项目{% else %}Applications{% endif %}</h2>
+      <div class="table-wrap"><table class="spec-table">
+        <tr><th>{% if lang=='zh' %}试品{% else %}Specimen{% endif %}</th><th>{% if lang=='zh' %}试验项目{% else %}Test item{% endif %}</th><th>{% if lang=='zh' %}参考方案{% else %}Solution{% endif %}</th></tr>
+        {% for a in app_rows %}<tr><td>{{ a[0] }}</td><td>{{ a[1] }}</td><td><a href="{{ base }}/solutions/{{ a[2] }}/">{{ a[3] }}</a></td></tr>{% endfor %}
+      </table></div>
+
+      <h2>{% if lang=='zh' %}选型要点{% else %}Selection notes{% endif %}</h2>
+      <ol>{% for x in select %}<li>{{ x }}</li>{% endfor %}</ol>
+
+      <h2>{% if lang=='zh' %}安装、调试与维护{% else %}Installation &amp; maintenance{% endif %}</h2>
+      <ol>{% for x in install %}<li>{{ x }}</li>{% endfor %}</ol>
+
+      <h2>{% if lang=='zh' %}常见问题{% else %}FAQ{% endif %}</h2>
+      <div class="faq">
+        {% for q,a in faqs %}<details><summary>{{ q }}</summary><div class="ans">{{ a }}</div></details>{% endfor %}
+      </div>
+
+      <h2>{% if lang=='zh' %}相关文章{% else %}Related articles{% endif %}</h2>
+      <ul>{% for n in related_tech %}<li><a href="{{ base }}/tech/{{ n.slug }}/">{{ n.title }}</a></li>{% endfor %}</ul>
+
+      <h2>{% if lang=='zh' %}其他功率段{% else %}Other ratings{% endif %}</h2>
+      <div class="grid-3" style="margin-top:16px">
+        {% for r in related_products %}
+        <article class="prod-card">
+          <a class="pc-media" href="{{ base }}/products/{{ r.slug }}/"><img src="/assets/img/p/{{ r.img }}.webp" alt="{{ r.model }}" loading="lazy" width="900" height="675"><span class="pc-tag">{{ r.tag }}</span></a>
+          <div class="pc-body">
+            <a class="pc-title" href="{{ base }}/products/{{ r.slug }}/">{{ r.model }} · {{ r.power }}kW</a>
+            <div class="pc-foot"><span>{{ r.apps }}</span><a class="go" href="{{ base }}/products/{{ r.slug }}/">{% if lang=='zh' %}参数 →{% else %}Specs →{% endif %}</a></div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}该型号询价{% else %}Quote{% endif %}</span><span style="font-size:12px;color:#8fe3ee">{{ p.model }}</span></div>
+      <div class="ac-b">
+        <p>{% if lang=='zh' %}报型号即可获取含税单价、交期与配套清单。{% else %}Send the model for price, lead time and options.{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（{% if lang=='zh' %}微信同号{% else %}WeChat{% endif %}）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/inquiry/?model={{ p.model }}">{% if lang=='zh' %}提交询价{% else %}Request quote{% endif %}</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}参数速览{% else %}Key data{% endif %}</span></div>
+      <div class="ac-b"><table class="spec-table">
+        <tr><th>{% if lang=='zh' %}额定功率{% else %}Power{% endif %}</th><td>{{ p.power }} kW</td></tr>
+        <tr><th>{% if lang=='zh' %}输出电压{% else %}Output{% endif %}</th><td>0–800 V</td></tr>
+        <tr><th>{% if lang=='zh' %}频率范围{% else %}Frequency{% endif %}</th><td>{{ p.freq_en }}</td></tr>
+        <tr><th>{% if lang=='zh' %}局放量{% else %}PD level{% endif %}</th><td>≤10 pC</td></tr>
+        <tr><th>{% if lang=='zh' %}冷却{% else %}Cooling{% endif %}</th><td>{{ p.cooling }}</td></tr>
+      </table></div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}同系列型号{% else %}Same series{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        {% for r in related_products %}<a href="{{ base }}/products/{{ r.slug }}/"><span>{{ r.model }}</span><span>{{ r.power }}kW</span></a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

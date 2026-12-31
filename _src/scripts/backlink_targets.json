@@ -1,0 +1,10 @@
+{
+  "_note": "免登录目录站清单。endpoint 为空=仅登记不外发（需人工确认该站提交入口后再填 endpoint/method/fields）。",
+  "targets": [
+    {"name": "TerraLink (rjcwild.xyz)", "endpoint": "", "method": "POST"},
+    {"name": "MeWebLink", "endpoint": "", "method": "POST"},
+    {"name": "Zearches", "endpoint": "", "method": "POST"},
+    {"name": "ChipJourney", "endpoint": "", "method": "POST"},
+    {"name": "DevElif (/api/submit)", "endpoint": "", "method": "POST", "daily_limit": 1}
+  ]
+}

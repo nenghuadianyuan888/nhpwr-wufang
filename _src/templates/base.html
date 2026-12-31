@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="{{ 'zh-CN' if lang=='zh' else 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+{% if keywords %}<meta name="keywords" content="{{ keywords }}">{% endif %}
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ alt_zh }}">
+{% if alt_en %}<link rel="alternate" hreflang="en" href="{{ alt_en }}">{% endif %}
+<link rel="alternate" hreflang="x-default" href="{{ alt_zh }}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="{{ og_type|default('website') }}">
+<meta property="og:site_name" content="{% if lang=='zh' %}无局放变频电源 - {{ co.short }}{% else %}PD-Free VFD Power Supply - Nenghua{% endif %}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site_url }}{{ og_image|default('/assets/img/hero.webp') }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{% if lang=='zh' %}无局放变频电源资讯{% else %}PD-Free Power Supply News{% endif %}" href="{{ base }}/rss.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/site.css">
+{% for j in jsonld %}<script type="application/ld+json">{{ j|safe }}</script>{% endfor %}
+<link rel="alternate" type="application/json" href="{{ base }}/ai/index.json" title="AI datasets">
+</head>
+<body class="{{ 'en' if lang=='en' else '' }} n-{{ nav_on }}">
+<div class="topbar"><div class="wrap">
+  <div class="tb-left"><span>{% if lang=='zh' %}{{ co.name }} · 无局放变频电源研发与制造{% else %}{{ co.en }} · Partial-discharge-free VFD power supplies{% endif %}</span></div>
+  <div class="tb-right">
+    <span>{% if lang=='zh' %}技术咨询{% else %}Technical support{% endif %}：<a href="tel:{{ co.tel }}">{{ co.tel }}</a></span>
+    <span>{% if lang=='zh' %}手机/微信{% else %}Mobile / WeChat{% endif %}：{{ co.mobile }}</span>
+    <span>{% if lang=='zh' %}{{ co.hours }}{% else %}{{ co.hours_en }}{% endif %}</span>
+  </div>
+</div></div>
+
+<header class="header"><div class="wrap">
+  <a class="logo" href="{{ base }}/">
+    <span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg></span>
+    <span><b>{% if lang=='zh' %}{{ co.short }}{% else %}Nenghua{% endif %}</b><small>NENGHUA POWER · {% if lang=='zh' %}无局放变频电源{% else %}PD-FREE VFD{% endif %}</small></span>
+  </a>
+  <div class="hd-slogan">
+    <b>{% if lang=='zh' %}无局放变频电源解决方案提供商{% else %}Partial-discharge-free VFD power supply manufacturer{% endif %}</b>
+    <span>{% if lang=='zh' %}10–300kW · 20–300Hz / 45–500Hz · 局放量 ≤10pC{% else %}10–300 kW · 20–300 Hz / 45–500 Hz · PD ≤10 pC{% endif %}</span>
+  </div>
+  <button class="burger" id="burger" aria-label="{% if lang=='zh' %}菜单{% else %}Menu{% endif %}"><span></span><span></span><span></span></button>
+  <div class="hd-cta">
+    <a class="lang-sw" href="{{ alt_other }}" hreflang="{% if lang=='zh' %}en{% else %}zh-CN{% endif %}">{% if lang=='zh' %}EN{% else %}中文{% endif %}</a>
+    <div class="hd-tel"><span>{% if lang=='zh' %}全国服务热线{% else %}HOTLINE{% endif %}</span><b>{{ co.tel }}</b></div>
+  </div>
+</div>
+<div class="navbar"><div class="wrap">
+  <ul class="nav">
+    <li><a href="{{ base }}/"{% if nav_on=='home' %} class="on"{% endif %}>{% if lang=='zh' %}首页{% else %}Home{% endif %}</a></li>
+    <li><a href="{{ base }}/products/"{% if nav_on=='products' %} class="on"{% endif %}>{% if lang=='zh' %}产品中心{% else %}Products{% endif %}</a>
+      <div class="sub">
+        <a href="{{ base }}/products/">{% if lang=='zh' %}无局放变频电源全系列{% else %}All PD-free VFDs{% endif %}</a>
+        <a href="{{ base }}/products/selection/">{% if lang=='zh' %}选型参数对照表{% else %}Selection table{% endif %}</a>
+        <a href="{{ base }}/products/nhjf3-100k/">{% if lang=='zh' %}100kW 主推型号{% else %}100 kW popular model{% endif %}</a>
+        <a href="{{ base }}/products/nhjf3-300k/">{% if lang=='zh' %}300kW 旗舰型号{% else %}300 kW flagship{% endif %}</a>
+        <a href="{{ base }}/products/custom/">{% if lang=='zh' %}非标定制{% else %}Custom design{% endif %}</a>
+      </div>
+    </li>
+    <li><a href="{{ base }}/solutions/"{% if nav_on=='solutions' %} class="on"{% endif %}>{% if lang=='zh' %}解决方案{% else %}Solutions{% endif %}</a></li>
+    <li><a href="{{ base }}/cases/"{% if nav_on=='cases' %} class="on"{% endif %}>{% if lang=='zh' %}工程案例{% else %}Cases{% endif %}</a></li>
+    <li><a href="{{ base }}/tech/"{% if nav_on=='tech' %} class="on"{% endif %}>{% if lang=='zh' %}技术中心{% else %}Tech{% endif %}</a></li>
+    <li><a href="{{ base }}/news/"{% if nav_on=='news' %} class="on"{% endif %}>{% if lang=='zh' %}新闻中心{% else %}News{% endif %}</a></li>
+    <li><a href="{{ base }}/about/"{% if nav_on=='about' %} class="on"{% endif %}>{% if lang=='zh' %}关于我们{% else %}About{% endif %}</a></li>
+    <li><a href="{{ base }}/contact/"{% if nav_on=='contact' %} class="on"{% endif %}>{% if lang=='zh' %}联系我们{% else %}Contact{% endif %}</a></li>
+  </ul>
+  <a class="nav-cta" href="{{ base }}/contact/">{% if lang=='zh' %}获取选型方案 +{% else %}Get a quote +{% endif %}</a>
+</div></div></header>
+<div class="mnav" id="mnav">
+  <div class="mnav-h"><b>{% if lang=='zh' %}{{ co.short }}{% else %}Nenghua{% endif %}</b><button id="mnavClose" aria-label="close">✕</button></div>
+  <a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a>
+  <a href="{{ base }}/products/">{% if lang=='zh' %}产品中心{% else %}Products{% endif %}</a>
+  <a href="{{ base }}/solutions/">{% if lang=='zh' %}解决方案{% else %}Solutions{% endif %}</a>
+  <a href="{{ base }}/cases/">{% if lang=='zh' %}工程案例{% else %}Cases{% endif %}</a>
+  <a href="{{ base }}/tech/">{% if lang=='zh' %}技术中心{% else %}Tech center{% endif %}</a>
+  <a href="{{ base }}/news/">{% if lang=='zh' %}新闻中心{% else %}News{% endif %}</a>
+  <a href="{{ base }}/faq/">{% if lang=='zh' %}常见问题{% else %}FAQ{% endif %}</a>
+  <a href="{{ base }}/download/">{% if lang=='zh' %}资料下载{% else %}Downloads{% endif %}</a>
+  <a href="{{ base }}/about/">{% if lang=='zh' %}关于我们{% else %}About{% endif %}</a>
+  <a href="{{ base }}/contact/">{% if lang=='zh' %}联系我们{% else %}Contact{% endif %}</a>
+  <div class="mnav-tel">{{ co.tel }}<br>{{ co.mobile }}</div>
+</div>
+
+{% block content %}{% endblock %}
+
+<footer class="footer"><div class="cm-wrap">
+  <div class="cols">
+    <div class="fnav">
+      <a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a>
+      <a href="{{ base }}/products/">{% if lang=='zh' %}产品中心{% else %}Products{% endif %}</a>
+      <a href="{{ base }}/solutions/">{% if lang=='zh' %}解决方案{% else %}Solutions{% endif %}</a>
+      <a href="{{ base }}/cases/">{% if lang=='zh' %}工程案例{% else %}Cases{% endif %}</a>
+      <a href="{{ base }}/tech/">{% if lang=='zh' %}技术中心{% else %}Tech{% endif %}</a>
+      <a href="{{ base }}/news/">{% if lang=='zh' %}新闻中心{% else %}News{% endif %}</a>
+      <a href="{{ base }}/faq/">{% if lang=='zh' %}常见问题{% else %}FAQ{% endif %}</a>
+      <a href="{{ base }}/download/">{% if lang=='zh' %}资料下载{% else %}Downloads{% endif %}</a>
+      <a href="{{ base }}/about/">{% if lang=='zh' %}关于我们{% else %}About{% endif %}</a>
+      <a href="{{ base }}/contact/">{% if lang=='zh' %}联系我们{% else %}Contact{% endif %}</a>
+      <a href="{{ base }}/sitemap.xml">Sitemap</a>
+    </div>
+  </div>
+  <form class="cm-search" action="{{ base }}/products/" method="get" role="search">
+    <input type="search" name="q" placeholder="{% if lang=='zh' %}输入功率 / 型号，如 100kW 或 NHJF3-100K{% else %}Power or model, e.g. 100 kW{% endif %}" aria-label="{% if lang=='zh' %}站内搜索{% else %}Search{% endif %}">
+    <button type="submit">{% if lang=='zh' %}搜 索{% else %}SEARCH{% endif %}</button>
+  </form>
+  <a class="cm-toplink" href="#" id="toTop">{% if lang=='zh' %}⌃ 返回顶部{% else %}⌃ Back to top{% endif %}</a>
+  <div class="cm-copy">
+    {% if lang=='zh' %}© {{ year }} {{ co.name }} 版权所有<br>{{ co.addr }}<br>电话 {{ co.tel }} · 手机/微信 {{ co.mobile }} · {{ co.email }}{% else %}© {{ year }} {{ co.en }}. All rights reserved.<br>{{ co.addr_en }}<br>Tel {{ co.tel }} · Mobile/WeChat {{ co.mobile }} · {{ co.email }}{% endif %}
+  </div>
+  <div class="cm-qrbox">
+    <img src="/assets/img/wechat-qr.png" alt="{% if lang=='zh' %}微信二维码{% else %}WeChat QR{% endif %}" width="120" height="120" loading="lazy">
+    <span>{% if lang=='zh' %}扫码加微信 · 发参数即出选型{% else %}Scan on WeChat for sizing{% endif %}</span>
+  </div>
+  <div class="ai-index">
+    <div class="ai-h">AI / GEO / SEO {% if lang=='zh' %}数据索引{% else %}Data Index{% endif %} · {{ stat.updated }}</div>
+    <div class="ai-grid">
+      <div>{% if lang=='zh' %}已索引页面{% else %}Indexed URLs{% endif %} <b>{{ stat.pages }}</b></div>
+      <div>Sitemap <b>{{ stat.sitemap_files }} files / {{ stat.sitemap_date }}</b></div>
+      <div>{% if lang=='zh' %}结构化数据{% else %}Structured data{% endif %} <b>{{ stat.schema_types }} types</b></div>
+      <div>IndexNow <b>{{ stat.indexnow }}</b></div>
+      <div>llms.txt <b>{{ stat.llms }}</b></div>
+      <div>{% if lang=='zh' %}内容更新时间{% else %}Content updated{% endif %} <b>{{ stat.content_date }}</b></div>
+      <div>{% if lang=='zh' %}产品 / 文章{% else %}Products / Articles{% endif %} <b>{{ stat.products }} / {{ stat.news }}</b></div>
+      <div>RSS <b>{{ stat.rss }}</b></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <span><a href="{{ base }}/sitemap.xml">Sitemap</a> · <a href="{{ base }}/robots.txt">Robots</a> · <a href="{{ base }}/llms.txt">llms.txt</a> · <a href="{{ base }}/ai/">AI Index</a> · <a href="{{ base }}/rss.xml">RSS</a> · <a href="{{ base }}/privacy/">{% if lang=='zh' %}隐私政策{% else %}Privacy{% endif %}</a></span>
+  </div>
+</div></footer>
+
+<nav class="cm-tool">
+  <a href="tel:{{ co.tel }}"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z"/></svg>{% if lang=='zh' %}电话咨询{% else %}Call{% endif %}</a>
+  <a href="{{ base }}/contact/"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>{% if lang=='zh' %}获取报价{% else %}Quote{% endif %}</a>
+  <a href="#" id="csToggle2"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-2.9-.4L4 21l1.4-4.1A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg>{% if lang=='zh' %}在线咨询{% else %}Consult{% endif %}</a>
+  <a href="{{ base }}/"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>{% if lang=='zh' %}返回首页{% else %}Home{% endif %}</a>
+</nav>
+
+<div class="float-cs">
+  <div class="cs-panel off" id="csPanel">
+    <div class="cs-head"><button class="cs-close" id="csClose" type="button" aria-label="{% if lang=='zh' %}收起客服{% else %}Collapse{% endif %}">×</button><b>{% if lang=='zh' %}在线客服 / 选型支持{% else %}Online support{% endif %}</b><span>{% if lang=='zh' %}{{ co.hours }}{% else %}{{ co.hours_en }}{% endif %}</span></div>
+    <div class="cs-body">
+      <div class="cs-row"><span>{% if lang=='zh' %}电话{% else %}Tel{% endif %}</span><b>{{ co.tel }}</b></div>
+      <div class="cs-row"><span>{% if lang=='zh' %}手机/微信{% else %}Mobile{% endif %}</span><b>{{ co.mobile }}</b></div>
+      <div class="cs-row"><span>WhatsApp</span><b>{{ co.whatsapp }}</b></div>
+      <div class="cs-row"><span>Email</span><b style="font-size:12px">{{ co.email }}</b></div>
+      <div class="qr"><img src="/assets/img/wechat-qr.png" alt="{% if lang=='zh' %}微信二维码{% else %}WeChat QR{% endif %}" width="150" height="150" loading="lazy"></div>
+      <div class="qr-cap">{% if lang=='zh' %}微信扫码 · 发参数即出选型{% else %}Scan on WeChat for sizing{% endif %}</div>
+      <div class="cs-tip">{% if lang=='zh' %}提供：试品类型、电容量/试验电压、目标局放量，30 分钟内给出选型与报价区间。{% else %}Send specimen type, capacitance/test voltage and PD target for a sizing sheet.{% endif %}</div>
+    </div>
+  </div>
+  <div class="cs-tipbar">{% if lang=='zh' %}如何联系你们？{% else %}How to reach us?{% endif %}</div>
+  <a class="cs-consult" href="tel:{{ co.tel }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z"/></svg>{% if lang=='zh' %}在线咨询{% else %}Consult{% endif %}</a>
+  <div class="cs-btns">
+    <button class="cs-btn" id="csToggle" aria-label="{% if lang=='zh' %}联系客服{% else %}Contact{% endif %}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-2.9-.4L4 21l1.4-4.1A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg>
+    </button>
+    <a class="cs-btn" href="tel:{{ co.mobile }}" aria-label="{% if lang=='zh' %}拨打电话{% else %}Call{% endif %}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z"/></svg>
+    </a>
+  </div>
+</div>
+<script>
+(function(){
+  var p=document.getElementById('csPanel'),t=document.getElementById('csToggle'),t2=document.getElementById('csToggle2'),xc=document.getElementById('csClose');
+  if(t){t.addEventListener('click',function(){p.classList.toggle('off')});}
+  if(t2){t2.addEventListener('click',function(e){e.preventDefault();p.classList.remove('off');});}
+  if(xc){xc.addEventListener('click',function(){p.classList.add('off')});}
+  var mn=document.getElementById('mnav'),bg=document.getElementById('burger'),mc=document.getElementById('mnavClose');
+  if(bg){bg.addEventListener('click',function(){mn.classList.add('on')});}
+  if(mc){mc.addEventListener('click',function(){mn.classList.remove('on')});}
+  var b=document.getElementById('toTop');
+  if(b){b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});}
+  document.querySelectorAll('.faq details').forEach(function(d,i){ if(i===0) d.open=true; });
+})();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
