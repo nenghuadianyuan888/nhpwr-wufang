@@ -33,6 +33,22 @@
       {% endfor %}
     </div>
 
+    {% if extra_products %}
+    <h2 style="margin:34px 0 16px">{% if lang=='zh' %}配套设备产品{% else %}Test accessories{% endif %}</h2>
+    <div class="grid-3">
+      {% for x in extra_products %}
+      <article class="prod-card">
+        <a class="pc-media" href="{{ base }}/products/{{ x.slug }}/"><img src="/assets/img/{{ x.img }}.webp" alt="{{ x.name }}" loading="lazy" width="900" height="675"><span class="pc-tag">{{ x.tag }}</span></a>
+        <div class="pc-body">
+          <a class="pc-title" href="{{ base }}/products/{{ x.slug }}/">{{ x.name }}</a>
+          <p class="pc-desc">{{ x.brief }}</p>
+          <div class="pc-foot"><span>{{ x.spec_short }}</span><a class="go" href="{{ base }}/products/{{ x.slug }}/">{% if lang=='zh' %}详情 →{% else %}Details →{% endif %}</a></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     <div class="prose" style="margin-top:36px">
       <h2>{{ banner_title }} — {% if lang=='zh' %}选型说明{% else %}Selection notes{% endif %}</h2>
       <p>{% if lang=='zh' %}NHJF3 系列无局放变频电源按额定容量分为 10 / 20 / 30 / 50 / 100 / 150 / 200 / 300kW 八个功率段，电气制式一致：输入三相三线 380V±10% 50/60Hz，输出三相四线+地线全隔离 0–800V（L-N），频率 45–500Hz（可定制 20–300Hz）0.1Hz 步进，额定局放量 ≤10pC，波形失真度 ≤3%，效率 ≥85%。{% else %}The NHJF3 series is offered in eight ratings (10/20/30/50/100/150/200/300 kW) with identical electrical format: 380 V ±10% 50/60 Hz three-phase input, isolated 0–800 V (L-N) three-phase four-wire output, 45–500 Hz (optional 20–300 Hz) in 0.1 Hz steps, PD ≤10 pC, THD ≤3%, efficiency ≥85%.{% endif %}</p>

@@ -16,6 +16,7 @@ from sol_data import SOLUTIONS
 from cases_data import CASES
 from faq_data import FAQS
 from tech_data import CATS as TCATS, ARTICLES, EN_ARTICLES
+from extra_products import EXTRA_PRODUCTS
 import daily_news
 
 env = Environment(loader=FileSystemLoader(TPL), autoescape=False, trim_blocks=True, lstrip_blocks=True)
@@ -190,6 +191,7 @@ def build_products():
         h = render("products_list.html", lang, "/products/", "products", title, desc, "无局放变频电源型号,NHJF3,10kW无局放变频电源,100kW无局放变频电源" if z else "PD-free VFD models",
                    ld, extra={"banner_title": "无局放变频电源产品中心" if z else "PD-Free VFD Power Supplies", "banner_sub": ("NHJF3 系列涵盖 10 / 20 / 30 / 50 / 100 / 150 / 200 / 300kW，同一电气制式，按试品容量对号入座" if z else "NHJF3 series in 10 / 20 / 30 / 50 / 100 / 150 / 200 / 300 kW with identical electrical format"),
                                 "items": PRODUCTS, "accessories": [{"name": a["name"] if z else a["name_en"], "role": a["role"] if z else a["role"], "spec": a["spec"]} for a in ACCESSORIES],
+                                "extra_products": [{"slug": x["slug"], "name": x["name"] if z else x["name_en"], "tag": x["tag"] if z else x["tag_en"], "brief": x["brief"] if z else x["brief_en"], "spec_short": x["spec_short"], "img": x["img"]} for x in EXTRA_PRODUCTS],
                                 "hot_news": hot_news_list(lang)})
         write(out_file(lang, "/products/"), h)
         record(lang, "/products/", "0.9", "weekly")
@@ -379,6 +381,66 @@ def build_special():
             "crumb": cr, "banner_title": "串联谐振成套系统" if z else "Series resonance systems", "banner_sub": sub, "body": b, "banner_cut": cut,
             "side_products": PRODUCTS, "hot_news": hot_news_list(lang)})
         write(out_file(lang, path), h); record(lang, path, "0.7", "monthly")
+
+
+# ------------------------------------------------------------------ EXTRA PRODUCTS (accessories)
+def build_accessories():
+    for lang in ("zh", "en"):
+        z = lang == "zh"
+        for x in EXTRA_PRODUCTS:
+            path = "/products/%s/" % x["slug"]
+            nm = x["name"] if z else x["name_en"]
+            cr = [{"name": "首页" if z else "Home", "url": "/"}, {"name": "产品中心" if z else "Products", "url": "/products/"},
+                  {"name": nm, "url": path}]
+            title = x["title"] if z else x["title_en"]
+            desc = x["desc"] if z else x["desc_en"]
+            kw = x["kw"]
+            intro = x["intro"] if z else x["intro_en"]
+            facts = x["facts"] if z else x["facts_en"]
+            specs = x["specs"] if z else x["specs_en"]
+            sections = x["sections"] if z else x["sections_en"]
+            select = x["select"] if z else x["select_en"]
+            faqs = x["faqs"] if z else x["faqs_en"]
+            body = "<p class='lead'>%s</p>" % intro[0]
+            for para in intro[1:]:
+                body += "<p>%s</p>" % para
+            body += "<div class='keybox'><div class='kb-h'>%s</div><ul>%s</ul></div>" % (
+                "关键参数 / KEY FACTS" if z else "KEY FACTS",
+                "".join("<li><b>%s：</b>%s</li>" % (k, v) if z else "<li><b>%s: </b>%s</li>" % (k, v) for k, v in facts))
+            spec_rows = ""
+            for sp in specs:
+                k, v = sp[0], sp[1]
+                r = sp[2] if len(sp) > 2 else ""
+                spec_rows += "<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % (k, v, r)
+            body += "<h2>%s</h2><div class='table-wrap'><table class='spec-table'><tr><th>%s</th><th>%s</th><th>%s</th></tr>%s</table></div>" % (
+                "技术参数" if z else "Specifications", "项目" if z else "Item", "参数" if z else "Value", "说明" if z else "Remarks", spec_rows)
+            for h2, paras in sections:
+                body += "<h2>%s</h2>" % h2 + "".join("<p>%s</p>" % p for p in paras)
+            body += "<h2>%s</h2><ol>%s</ol>" % ("选型要点" if z else "Selection notes", "".join("<li>%s</li>" % t for t in select))
+            body += "<h2>%s</h2><div class='faq'>%s</div>" % ("常见问题" if z else "FAQ", "".join("<details><summary>%s</summary><div class='ans'>%s</div></details>" % (q, a) for q, a in faqs))
+            relp = [PROD_BY_SLUG[s_] for s_ in x["related_products"] if s_ in PROD_BY_SLUG]
+            body += "<h2>%s</h2><ul>%s</ul>" % ("推荐配套的变频电源" if z else "Matching VFD sources",
+                "".join("<li><a href='%s'>%s %dkW 无局放变频电源</a></li>" % (url_of(lang, "/products/%s/" % p_["slug"]), p_["model"], p_["power"]) if z else
+                        "<li><a href='%s'>%s %d kW PD-free VFD</a></li>" % (url_of(lang, "/products/%s/" % p_["slug"]), p_["model"], p_["power"]) for p_ in relp))
+            relt = [ART_BY_SLUG[s_] for s_ in x["related_tech"] if s_ in ART_BY_SLUG]
+            if relt:
+                body += "<h2>%s</h2><ul>%s</ul>" % ("相关技术文章" if z else "Related articles",
+                    "".join("<li><a href='%s'>%s</a></li>" % (url_of(lang, "/tech/%s/" % a_["slug"]), a_["title"] if z else EN_ARTICLES.get(a_["slug"], (a_["title"],))[0]) for a_ in relt if z or a_["slug"] in EN_ARTICLES))
+            body += "<div class='keybox'><div class='kb-h'>%s</div><p>%s</p><a class='btn btn-pri' href='%s'>%s</a></div>" % (
+                "需要配套选型？" if z else "Need a matching accessory?",
+                ("提供试品类型、电容量、试验电压与目标局放量，%s工程师 48 小时内给出配套清单与报价。电话 %s，手机/微信 %s。" % (CO["short"], CO["tel"], CO["mobile"]) if z else
+                 "Send specimen type, capacitance, test voltage and PD target; we reply with a configuration and quote within 48 h."),
+                url_of(lang, "/contact/inquiry/"), "提交选型需求" if z else "Send inquiry")
+            ld = [org_jsonld(lang), bc_jsonld(lang, cr),
+                  {"@context": "https://schema.org", "@type": add_schema("Product"), "name": nm, "sku": x["slug"],
+                   "brand": {"@type": "Brand", "name": "能华" if z else "Nenghua"}, "description": desc,
+                   "image": SITE_URL + "/assets/img/%s.webp" % x["img"], "manufacturer": {"@type": "Organization", "name": CO["name"]},
+                   "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "priceCurrency": "CNY", "url": SITE_URL + url_of(lang, path), "price": "0", "description": "询价" if z else "Request a quote"},
+                   "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in facts]}]
+            h = render("page.html", lang, path, "products", title, desc, kw, ld, extra={
+                "crumb": cr, "banner_title": nm, "banner_sub": x["brief"] if z else x["brief_en"], "body": body, "banner_cut": x["img"],
+                "side_products": PRODUCTS, "hot_news": hot_news_list(lang)})
+            write(out_file(lang, path), h); record(lang, path, "0.8", "monthly")
 
 
 # ------------------------------------------------------------------ SOLUTIONS
@@ -716,10 +778,10 @@ def build_pages():
         # SITEMAP html
         path = "/sitemap/"
         groups = [
-            {"name": "产品中心" if z else "Products", "items": [{"url": "/products/", "name": "全部型号" if z else "All models"}] + [{"url": "/products/%s/" % p["slug"], "name": "%s %dkW" % (p["model"], p["power"])} for p in PRODUCTS] + [{"url": "/products/%s/" % x, "name": n} for x, n in [("selection", "选型参数对照表" if z else "Selection table"), ("custom", "非标定制" if z else "Custom"), ("series-resonance-system", "串联谐振成套系统" if z else "Resonance systems")]]},
+            {"name": "产品中心" if z else "Products", "items": [{"url": "/products/", "name": "全部型号" if z else "All models"}] + [{"url": "/products/%s/" % p["slug"], "name": "%s %dkW" % (p["model"], p["power"])} for p in PRODUCTS] + [{"url": "/products/%s/" % x["slug"], "name": x["name"] if z else x["name_en"]} for x in EXTRA_PRODUCTS] + [{"url": "/products/%s/" % x, "name": n} for x, n in [("selection", "选型参数对照表" if z else "Selection table"), ("custom", "非标定制" if z else "Custom"), ("series-resonance-system", "串联谐振成套系统" if z else "Resonance systems")]]},
             {"name": "解决方案" if z else "Solutions", "items": [{"url": "/solutions/", "name": "全部方案" if z else "All"}] + [{"url": "/solutions/%s/" % s["slug"], "name": s["name"] if z else s["name_en"]} for s in SOLUTIONS]},
             {"name": "工程案例" if z else "Cases", "items": [{"url": "/cases/", "name": "全部案例" if z else "All"}] + [{"url": "/cases/%s/" % c["slug"], "name": c["title"]} for c in CASES]},
-            {"name": "技术中心" if z else "Tech", "items": [{"url": "/tech/", "name": "全部" if z else "All"}] + [{"url": "/tech/%s/" % c[0], "name": c[1] if z else c[2]} for c in TCATS] + [{"url": "/tech/%s/" % a["slug"], "name": a["title"] if z else EN_ARTICLES.get(a["slug"], (a["title"],))[0]} for a in ART_LIST if z or a["slug"] in EN_ARTICLES]},
+            {"name": "技术中心" if z else "Tech", "items": [{"url": "/tech/", "name": "全部" if z else "All"}] + [{"url": "/tech/%s/" % c[0], "name": c[1] if z else c[2]} for c in TCATS if z or any(a["cat"] == c[0] and a["slug"] in EN_ARTICLES for a in ART_LIST)] + [{"url": "/tech/%s/" % a["slug"], "name": a["title"] if z else EN_ARTICLES.get(a["slug"], (a["title"],))[0]} for a in ART_LIST if z or a["slug"] in EN_ARTICLES]},
             {"name": "新闻中心" if z else "News", "items": [{"url": "/news/", "name": "全部新闻" if z else "All news"}]},
             {"name": "其他页面" if z else "Other pages", "items": [{"url": x, "name": n} for x, n in [("/faq/", "常见问题" if z else "FAQ"), ("/download/", "资料下载" if z else "Downloads"), ("/about/", "关于我们" if z else "About"), ("/contact/", "联系我们" if z else "Contact"), ("/contact/inquiry/", "在线询价" if z else "Inquiry"), ("/ai/", "AI 数据索引" if z else "AI index"), ("/privacy/", "隐私政策" if z else "Privacy")]]},
         ]
@@ -734,6 +796,10 @@ def build_index_files():
         all_items.append({"type": "product", "title": "%s %dkW 无局放变频电源" % (p_["model"], p_["power"]), "url": SITE_URL + "/products/%s/" % p_["slug"],
                           "title_en": "%s %d kW PD-free VFD" % (p_["model"], p_["power"]), "url_en": SITE_URL + "/en/products/%s/" % p_["slug"],
                           "summary": "%s 输出 0–800V/45–500Hz，局放 ≤10pC，适用于%s。" % (p_["model"], p_["apps"]), "updated": TODAY_S, "keywords": p_["model"]})
+    for x in EXTRA_PRODUCTS:
+        all_items.append({"type": "product", "title": x["name"], "url": SITE_URL + "/products/%s/" % x["slug"],
+                          "title_en": x["name_en"], "url_en": SITE_URL + "/en/products/%s/" % x["slug"],
+                          "summary": x["brief"], "updated": TODAY_S, "keywords": x["kw"]})
     for s in SOLUTIONS:
         all_items.append({"type": "solution", "title": s["name"], "url": SITE_URL + "/solutions/%s/" % s["slug"], "title_en": s["name_en"], "url_en": SITE_URL + "/en/solutions/%s/" % s["slug"], "summary": s["brief"], "updated": TODAY_S})
     for c in CASES:
@@ -757,6 +823,7 @@ def build_index_files():
     write("ai/index.json", J({"site": "无局放变频电源 / PD-Free VFD Power Supply", "host": HOST, "updated": TODAY_S, "total": len(all_items), "shard_size": shard, "parts": files,
                                "datasets": [{"name": "products", "url": SITE_URL + "/ai/products.json"}, {"name": "solutions", "url": SITE_URL + "/ai/solutions.json"}, {"name": "faq", "url": SITE_URL + "/ai/faq.json"}, {"name": "sitemap", "url": SITE_URL + "/sitemap.xml"}]}))
     write("ai/products.json", J([{"model": p["model"], "power_kw": p["power"], "slug": p["slug"], "url": SITE_URL + "/products/%s/" % p["slug"], "output": "0-800V L-N isolated", "frequency": "45-500Hz", "pd_pc": 10, "applications": p["apps"]} for p in PRODUCTS]))
+    write("ai/products-extra.json", J([{"name": x["name"], "name_en": x["name_en"], "slug": x["slug"], "url": SITE_URL + "/products/%s/" % x["slug"], "brief": x["brief"], "brief_en": x["brief_en"], "specs": [{"item": k, "value": v, "remark": r} for k, v, r in x["specs"]]} for x in EXTRA_PRODUCTS]))
     write("ai/solutions.json", J([{"slug": s["slug"], "name": s["name"], "name_en": s["name_en"], "model": s["model"], "brief": s["brief"], "url": SITE_URL + "/solutions/%s/" % s["slug"]} for s in SOLUTIONS]))
     write("ai/faq.json", J([{"q": q, "a": a, "q_en": qe, "a_en": ae} for (_c, q, a, qe, ae) in FAQS]))
     # /ai/ HTML
@@ -768,6 +835,7 @@ def build_index_files():
         body += "<tr><td>ai/index.json</td><td>索引清单（%d 条）</td><td><a href='%s/ai/index.json'>%s/ai/index.json</a></td></tr>" % (len(all_items), SITE_URL, SITE_URL)
         body += "<tr><td>ai/part-*.json</td><td>分片数据，每片 %d 条，共 %d 片</td><td><a href='%s/ai/part-1.json'>%s/ai/part-1.json</a></td></tr>" % (shard, len(parts), SITE_URL, SITE_URL)
         body += "<tr><td>ai/products.json</td><td>产品参数（%d 款）</td><td><a href='%s/ai/products.json'>%s/ai/products.json</a></td></tr>" % (len(PRODUCTS), SITE_URL, SITE_URL)
+        body += "<tr><td>ai/products-extra.json</td><td>配套产品参数（%d 款）</td><td><a href='%s/ai/products-extra.json'>%s/ai/products-extra.json</a></td></tr>" % (len(EXTRA_PRODUCTS), SITE_URL, SITE_URL)
         body += "<tr><td>ai/faq.json</td><td>FAQ（%d 条，中英）</td><td><a href='%s/ai/faq.json'>%s/ai/faq.json</a></td></tr>" % (len(FAQS), SITE_URL, SITE_URL)
         body += "<tr><td>llms.txt</td><td>面向 LLM 的站点摘要</td><td><a href='%s/llms.txt'>%s/llms.txt</a></td></tr>" % (SITE_URL, SITE_URL)
         body += "<tr><td>sitemap.xml</td><td>XML 站点地图（分片）</td><td><a href='%s/sitemap.xml'>%s/sitemap.xml</a></td></tr>" % (SITE_URL, SITE_URL)
@@ -791,6 +859,9 @@ def build_index_files():
              "- [联系我们 / 在线询价](%s/contact/inquiry/)" % SITE_URL, "- [English](%s/en/)" % SITE_URL, "", "## 产品", ""]
     for p_ in PRODUCTS:
         lines.append("- [%s %dkW 无局放变频电源](%s/products/%s/) — %s" % (p_["model"], p_["power"], SITE_URL, p_["slug"], p_["desc"]))
+    lines += ["", "## 配套产品", ""]
+    for x in EXTRA_PRODUCTS:
+        lines.append("- [%s](%s/products/%s/) — %s" % (x["name"], SITE_URL, x["slug"], x["brief"]))
     lines += ["", "## 解决方案", ""]
     for s in SOLUTIONS:
         lines.append("- [%s](%s/solutions/%s/) — %s" % (s["name"], SITE_URL, s["slug"], s["brief"]))
@@ -815,7 +886,7 @@ def build_index_files():
     for lang in ("zh", "en"):
         z = lang == "zh"
         cr = [{"name": "首页" if z else "Home", "url": "/"}]
-        body = "<h2>404</h2><p>%s</p><ul><li><a href='%s/'>%s</a></li><li><a href='%s/products/'>%s</a></li><li><a href='%s/contact/'>%s</a></li></ul>" % (
+        body = "<h2>404</h2><p>%s</p><ul><li><a href='%s'>%s</a></li><li><a href='%s'>%s</a></li><li><a href='%s'>%s</a></li></ul>" % (
             ("页面不存在或已移动，请从以下入口继续浏览。", url_of(lang, "/"), "返回首页", url_of(lang, "/products/"), "产品中心", url_of(lang, "/contact/"), "联系我们") if z else
             ("Page not found. Continue from the links below.", url_of(lang, "/"), "Home", url_of(lang, "/products/"), "Products", url_of(lang, "/contact/"), "Contact"))
         h = render("page.html", lang, "/404.html", "home", "404 - 无局放变频电源" if z else "404 | Nenghua", "404", "", [], extra={"crumb": cr, "banner_title": "404", "banner_sub": "页面不存在" if z else "Page not found", "body": body, "banner_cut": "prod-rack", "side_products": PRODUCTS, "hot_news": hot_news_list(lang)})
@@ -855,14 +926,14 @@ def build_sitemaps():
 
 def build(dry=False):
     PAGES.clear(); SCHEMA_TYPES.clear()
-    build_home(); build_products(); build_special(); build_solutions(); build_cases(); build_tech(); build_news(); build_pages(); build_index_files()
+    build_home(); build_products(); build_special(); build_accessories(); build_solutions(); build_cases(); build_tech(); build_news(); build_pages(); build_index_files()
     # 统计并回填（再渲染一次让页脚数字一致）
     nshad, npages = build_sitemaps() if not dry else (1, len(PAGES))
     STAT["pages"] = npages
     STAT["sitemap_files"] = nshad
     STAT["schema_types"] = len(SCHEMA_TYPES)
     PAGES.clear(); SCHEMA_TYPES.clear()
-    build_home(); build_products(); build_special(); build_solutions(); build_cases(); build_tech(); build_news(); build_pages(); build_index_files()
+    build_home(); build_products(); build_special(); build_accessories(); build_solutions(); build_cases(); build_tech(); build_news(); build_pages(); build_index_files()
     nshad, npages = build_sitemaps() if not dry else (1, len(PAGES))
     STAT["pages"] = npages; STAT["sitemap_files"] = nshad; STAT["schema_types"] = len(SCHEMA_TYPES)
     for k in ("pages", "sitemap_files", "schema_types"):

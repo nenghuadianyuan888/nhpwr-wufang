@@ -27,6 +27,15 @@
 - [NHJF3-200K 200kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-200k/) — 200kW 无局放变频电源面向大型变压器制造厂出厂试验与科研实验室，可与励磁变压器、补偿电抗器组构成大容量串联谐振试验系统。
 - [NHJF3-300K 300kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-300k/) — 300kW 旗舰机型，水冷强制散热，支持两台并机扩容至 600kW，适合 500kV 变压器、超长电缆现场试验与省级检测中心成套系统。
 
+## 配套产品
+
+- [无局放励磁变压器](https://wufang.nhpwr.com/products/pd-free-excitation-transformer/) — 把变频电源 0–800V 升至试验所需高压，隔离耐压、低局放，是变压器、互感器、电缆试验回路的升压单元。
+- [补偿（谐振）电抗器](https://wufang.nhpwr.com/products/compensation-reactor/) — 与试品电容在试验频率附近谐振，电源只需补回路损耗，是小容量电源做电缆、变压器耐压的关键配套。
+- [电容分压器](https://wufang.nhpwr.com/products/capacitive-divider/) — 并联在试品高压端测量试验电压，为峰值表、示波器或局放仪提供低压信号；量程 50–500kV。
+- [无局放耦合电容器与局放仪](https://wufang.nhpwr.com/products/pd-detector-coupling-capacitor/) — 从试品高压端提取局放脉冲，经检测阻抗送入局放仪，测量 pC 值并记录谱图；灵敏度 0.1pC。
+- [外置无局放滤波器](https://wufang.nhpwr.com/products/external-pd-filter/) — 滤除变频电源输出高频载波，插入损耗 ≥40dB@20kHz，外置靠近试品，降低背景局放。
+- [水冷机组](https://wufang.nhpwr.com/products/water-chiller/) — 为 150kW 以上水冷机型提供循环冷却水，制冷量 5–30kW，带流量、水温报警与水泵。
+
 ## 解决方案
 
 - [电力变压器感应耐压与局放试验方案](https://wufang.nhpwr.com/solutions/transformer/) — 10–500kV 油浸/干式变压器现场与出厂试验：变频电源 + 励磁变压器 + 补偿电抗器，100–200Hz 感应耐压并同步测局放。

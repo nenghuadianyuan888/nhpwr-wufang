@@ -266,6 +266,10 @@ ARTICLES = [
  ["nhjf3-50k"]),
 ]
 
+# 扩词新增的 30 篇技术文章（kw_articles.py），与原有 45 篇合并
+from kw_articles import ARTICLES_EXTRA
+ARTICLES = ARTICLES + ARTICLES_EXTRA
+
 # 英文技术中心（12 篇精选）: slug -> (title_en, desc_en)
 EN_ARTICLES = {
  "what-is-partial-discharge-free-vfd": ("What is a partial-discharge-free VFD power supply?", "Architecture, principle and applications of a PD-free variable-frequency test source with 0–800 V, 45–500 Hz output and PD ≤10 pC."),
