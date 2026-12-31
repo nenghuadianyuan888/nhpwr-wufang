@@ -15,13 +15,10 @@
   <main>
     <div class="prose">
       <h2>{% if lang=='zh' %}在线询价 / 获取选型方案{% else %}Online inquiry / request sizing{% endif %}</h2>
-      <p>{% if lang=='zh' %}填写以下信息提交，询盘将自动发送至我司询价邮箱，工程师 48 小时内回复容量核算、机型建议与报价。带 * 为必填；也可直接发邮件至 {{ co.email }}。{% else %}Submit the form and your inquiry is delivered to our sales mailbox; we reply within 48 h with sizing, model and quote. Fields marked * are required. You can also email {{ co.email }} directly.{% endif %}</p>
-      <form class="inq-form" id="inqForm" method="post" action="https://api.web3forms.com/submit">
-        <input type="hidden" name="access_key" value="37cb830f-1d96-4158-8d3c-15d62df77272">
-        <input type="hidden" name="subject" value="【官网询盘】无局放变频电源 - wufang.nhpwr.com">
-        <input type="hidden" name="from_name" value="无局放变频电源官网">
+      <p>{% if lang=='zh' %}填写以下信息提交，询盘会自动发送到 {{ co.email }}，工程师 48 小时内回复容量核算、机型建议与报价。带 * 为必填。{% else %}Submit the form and your inquiry is emailed to {{ co.email }}; we reply within 48 h with sizing, model and quote. Fields marked * are required.{% endif %}</p>
+      <form class="inq-form" id="inqForm" method="post" action="https://script.google.com/macros/s/AKfycbx9D1XIRkm8RMM5wIC3TECyRWHxpzZEa9dl6zKajkBZSQqv1PCn8LddVlCY73kUbEGF/exec">
         <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="来源页面" id="fPage" value="{{ canonical }}">
+        <input type="hidden" name="page" id="fPage" value="{{ canonical }}">
         <div class="row">
           <div><label>{% if lang=='zh' %}您的姓名 *{% else %}Name *{% endif %}</label><input name="name" required placeholder="{% if lang=='zh' %}张工{% else %}Your name{% endif %}"></div>
           <div><label>{% if lang=='zh' %}手机 / 微信 *{% else %}Phone / WeChat *{% endif %}</label><input name="phone" required placeholder="138xxxx0000"></div>
@@ -83,14 +80,14 @@
     e.preventDefault();
     var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
     btn.disabled=true; btn.textContent='{% if lang=='zh' %}正在提交…{% else %}Sending…{% endif %}';
-    fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    fetch(f.action,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
       .then(function(r){return r.json();})
       .then(function(j){
         if(j && (j.success==='true' || j.success===true)){ ok.style.display='block'; f.reset(); }
         else { throw new Error('fail'); }
       })
       .catch(function(){
-        var sub=encodeURIComponent(data.subject||'官网询价'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
+        var sub=encodeURIComponent('【官网询盘】无局放变频电源 - wufang.nhpwr.com'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
         location.href='mailto:{{ co.email }}?subject='+sub+'&body='+body;
       })
       .finally(function(){ btn.disabled=false; btn.textContent='{% if lang=='zh' %}提交询价{% else %}Submit inquiry{% endif %}'; });

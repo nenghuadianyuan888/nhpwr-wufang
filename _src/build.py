@@ -684,9 +684,9 @@ def build_pages():
         cr = [{"name": "首页" if z else "Home", "url": "/"}, {"name": "联系我们" if z else "Contact", "url": path}]
         ld = [org_jsonld(lang), bc_jsonld(lang, cr), {"@context": "https://schema.org", "@type": add_schema("ContactPage"), "name": "联系能华机电" if z else "Contact Nenghua", "url": SITE_URL + url_of(lang, path)}]
         h = render("contact.html", lang, path, "contact", "联系能华机电_无局放变频电源询价与选型 - 济南能华机电" if z else "Contact Nenghua — PD-Free VFD Inquiry & Sizing",
-                   "联系济南能华机电获取无局放变频电源选型与报价：%s，手机/微信 %s，可在线提交询价表单。" % (CO["tel"], CO["mobile"]) if z else "Contact Nenghua for PD-free VFD sizing and quotes; send your inquiry through the online form.",
+                   "联系济南能华机电获取无局放变频电源选型与报价：%s，手机/微信 %s，在线询价自动发送邮件。" % (CO["tel"], CO["mobile"]) if z else "Contact Nenghua for PD-free VFD sizing and quotes; online inquiry is emailed directly to %s." % CO["email"],
                    "无局放变频电源报价,无局放变频电源厂家联系方式" if z else "PD-free VFD quote, contact Nenghua", ld, extra={
-                       "crumb": cr, "banner_title": "联系我们" if z else "Contact us", "banner_sub": "在线询价 · 直达我司询价邮箱 · 48 小时回复选型" if z else "Online inquiry · delivered to our team · 48 h sizing response",
+                       "crumb": cr, "banner_title": "联系我们" if z else "Contact us", "banner_sub": "在线询价 · 自动发送至邮箱 · 48 小时回复选型" if z else "Online inquiry · emailed instantly · 48 h sizing response",
                        "body": body, "products": PRODUCTS, "pre_model": "", "sol_options": SOLUTIONS_INDEX if z else [s["name_en"] for s in SOLUTIONS][:7] + ["Other"], "banner_cut": "prod-100k"})
         write(out_file(lang, path), h); record(lang, path, "0.8", "monthly")
 
@@ -694,19 +694,19 @@ def build_pages():
         path = "/contact/inquiry/"
         cr = [{"name": "首页" if z else "Home", "url": "/"}, {"name": "联系我们" if z else "Contact", "url": "/contact/"}, {"name": "在线询价" if z else "Online inquiry", "url": path}]
         h = render("contact.html", lang, path, "contact", "在线询价_无局放变频电源选型报价 - 济南能华机电" if z else "Online Inquiry — PD-Free VFD Quote | Nenghua",
-                   "填写试品参数并在线提交，48 小时内回复容量核算、机型建议与报价。" if z else "Submit test parameters online; we reply within 48 h with sizing, model and quote.",
+                   "填写试品参数，在线询价自动发送邮件到 %s，48 小时内回复容量核算与报价。" % CO["email"] if z else "Submit test parameters; the inquiry is emailed to %s and answered within 48 h." % CO["email"],
                    "无局放变频电源在线询价,选型报价" if z else "PD-free VFD online inquiry", ld, extra={
-                       "crumb": cr, "banner_title": "在线询价" if z else "Online inquiry", "banner_sub": "填写参数 · 自动送达我司 · 48 小时回复" if z else "Send parameters · delivered to our team · 48 h reply",
-                       "body": "<p>%s</p>" % ("提交后系统自动把询价发送至我司询价邮箱，无需注册。" if z else "Your inquiry is delivered to our team automatically."),
+                       "crumb": cr, "banner_title": "在线询价" if z else "Online inquiry", "banner_sub": "填写参数 · 自动发送邮件 · 48 小时回复" if z else "Send parameters · emailed automatically · 48 h reply",
+                       "body": "<p>%s</p>" % ("提交后系统自动把询价发送到 %s，无需注册。" % CO["email"] if z else "Your inquiry is emailed to %s automatically." % CO["email"]),
                        "products": PRODUCTS, "pre_model": "", "sol_options": SOLUTIONS_INDEX if z else [s["name_en"] for s in SOLUTIONS][:7] + ["Other"], "banner_cut": "prod-100k"})
         write(out_file(lang, path), h); record(lang, path, "0.6", "monthly")
 
         # PRIVACY
         path = "/privacy/"
         if z:
-            body = "<h2>隐私政策</h2><p>本网站为济南能华机电设备有限公司官方网站的无局放变频电源频道（%s）。我们仅在您提交询价表单时收集您填写的姓名、电话、公司、邮箱与需求描述，用于联系与报价，不会向第三方出售。</p><p>本站使用第三方表单服务（Web3Forms）将询价发送至我司询价邮箱；页面不含广告追踪脚本。如有疑问请联系 %s。</p>" % (HOST, CO["email"])
+            body = "<h2>隐私政策</h2><p>本网站为济南能华机电设备有限公司官方网站的无局放变频电源频道（%s）。我们仅在您提交询价表单时收集您填写的姓名、电话、公司、邮箱与需求描述，用于联系与报价，不会向第三方出售。</p><p>本站通过表单转发通道（基于 Google Apps Script 邮件服务）将询价发送至公司邮箱 %s；页面不含广告追踪脚本。如有疑问请联系 %s。</p>" % (HOST, CO["email"], CO["email"])
         else:
-            body = "<h2>Privacy policy</h2><p>This site is the PD-free VFD channel (%s) of Jinan Nenghua Electromechanical Equipment Co., Ltd. Information submitted through the inquiry form (name, phone, company, email, requirements) is used only to respond to your request and is never sold.</p><p>Inquiries are delivered to our sales mailbox through Web3Forms. No advertising trackers are used. Contact %s with any question.</p>" % (HOST, CO["email"])
+            body = "<h2>Privacy policy</h2><p>This site is the PD-free VFD channel (%s) of Jinan Nenghua Electromechanical Equipment Co., Ltd. Information submitted through the inquiry form (name, phone, company, email, requirements) is used only to respond to your request and is never sold.</p><p>Inquiries are forwarded to %s through a Google Apps Script mail relay. No advertising trackers are used. Contact %s with any question.</p>" % (HOST, CO["email"], CO["email"])
         cr = [{"name": "首页" if z else "Home", "url": "/"}, {"name": "隐私政策" if z else "Privacy", "url": path}]
         h = render("page.html", lang, path, "about", "隐私政策 - 能华机电" if z else "Privacy policy | Nenghua", "无局放变频电源站隐私政策" if z else "Privacy policy of the PD-free VFD site", "", [org_jsonld(lang), bc_jsonld(lang, cr)], extra={
             "crumb": cr, "banner_title": "隐私政策" if z else "Privacy policy", "banner_sub": "信息收集与使用说明" if z else "How information is collected and used",

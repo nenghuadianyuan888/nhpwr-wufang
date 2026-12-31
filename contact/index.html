@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>联系能华机电_无局放变频电源询价与选型 - 济南能华机电</title>
-<meta name="description" content="联系济南能华机电获取无局放变频电源选型与报价：0531-68684888，手机/微信 18766446695，可在线提交询价表单。">
+<meta name="description" content="联系济南能华机电获取无局放变频电源选型与报价：0531-68684888，手机/微信 18766446695，在线询价自动发送邮件。">
 <meta name="keywords" content="无局放变频电源报价,无局放变频电源厂家联系方式"><link rel="canonical" href="https://wufang.nhpwr.com/contact/">
 <link rel="alternate" hreflang="zh-CN" href="https://wufang.nhpwr.com/contact/">
 <link rel="alternate" hreflang="en" href="https://wufang.nhpwr.com/en/contact/"><link rel="alternate" hreflang="x-default" href="https://wufang.nhpwr.com/contact/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="无局放变频电源 - 能华机电">
 <meta property="og:title" content="联系能华机电_无局放变频电源询价与选型 - 济南能华机电">
-<meta property="og:description" content="联系济南能华机电获取无局放变频电源选型与报价：0531-68684888，手机/微信 18766446695，可在线提交询价表单。">
+<meta property="og:description" content="联系济南能华机电获取无局放变频电源选型与报价：0531-68684888，手机/微信 18766446695，在线询价自动发送邮件。">
 <meta property="og:url" content="https://wufang.nhpwr.com/contact/">
 <meta property="og:image" content="https://wufang.nhpwr.comNone">
 <meta name="twitter:card" content="summary_large_image">
@@ -90,7 +90,7 @@
     <div>
       <div class="crumb"><a href="/">首页</a><span>/</span><span>联系我们</span></div>
       <h1>联系我们</h1>
-      <p class="b-sub">在线询价 · 直达我司询价邮箱 · 48 小时回复选型</p>
+      <p class="b-sub">在线询价 · 自动发送至邮箱 · 48 小时回复选型</p>
     </div>
     <div class="b-cut"><img src="/assets/img/prod-100k.webp" alt="联系我们" width="900" height="900" loading="lazy"></div>
   </div>
@@ -99,13 +99,10 @@
   <main>
     <div class="prose">
       <h2>在线询价 / 获取选型方案</h2>
-      <p>填写以下信息提交，询盘将自动发送至我司询价邮箱，工程师 48 小时内回复容量核算、机型建议与报价。带 * 为必填；也可直接发邮件至 18766446695@163.com。</p>
-      <form class="inq-form" id="inqForm" method="post" action="https://api.web3forms.com/submit">
-        <input type="hidden" name="access_key" value="37cb830f-1d96-4158-8d3c-15d62df77272">
-        <input type="hidden" name="subject" value="【官网询盘】无局放变频电源 - wufang.nhpwr.com">
-        <input type="hidden" name="from_name" value="无局放变频电源官网">
+      <p>填写以下信息提交，询盘会自动发送到 18766446695@163.com，工程师 48 小时内回复容量核算、机型建议与报价。带 * 为必填。</p>
+      <form class="inq-form" id="inqForm" method="post" action="https://script.google.com/macros/s/AKfycbx9D1XIRkm8RMM5wIC3TECyRWHxpzZEa9dl6zKajkBZSQqv1PCn8LddVlCY73kUbEGF/exec">
         <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="来源页面" id="fPage" value="https://wufang.nhpwr.com/contact/">
+        <input type="hidden" name="page" id="fPage" value="https://wufang.nhpwr.com/contact/">
         <div class="row">
           <div><label>您的姓名 *</label><input name="name" required placeholder="张工"></div>
           <div><label>手机 / 微信 *</label><input name="phone" required placeholder="138xxxx0000"></div>
@@ -256,14 +253,14 @@
     e.preventDefault();
     var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
     btn.disabled=true; btn.textContent='正在提交…';
-    fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    fetch(f.action,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
       .then(function(r){return r.json();})
       .then(function(j){
         if(j && (j.success==='true' || j.success===true)){ ok.style.display='block'; f.reset(); }
         else { throw new Error('fail'); }
       })
       .catch(function(){
-        var sub=encodeURIComponent(data.subject||'官网询价'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
+        var sub=encodeURIComponent('【官网询盘】无局放变频电源 - wufang.nhpwr.com'), body=encodeURIComponent(Object.keys(data).filter(function(k){return k[0]!=='_';}).map(function(k){return k+'：'+data[k];}).join('\n'));
         location.href='mailto:18766446695@163.com?subject='+sub+'&body='+body;
       })
       .finally(function(){ btn.disabled=false; btn.textContent='提交询价'; });
