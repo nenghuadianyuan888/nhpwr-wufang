@@ -44,6 +44,35 @@ CAT_NAME = {c[0]: c[1] for c in TCATS}
 CAT_NAME_EN = {c[0]: c[2] for c in TCATS}
 
 NEWS_ALL = daily_news.generate(until=TODAY)   # 升序
+
+# 英文站实际存在的技术页路径（用于 hreflang / sitemap 互指，避免指向不存在的英文页）
+EN_TECH_PATHS = {"/tech/"} | {"/tech/%s/" % c[0] for c in TCATS if any(a["cat"] == c[0] and a["slug"] in EN_ARTICLES for a in ART_LIST)} | {"/tech/%s/" % s for s in EN_ARTICLES}
+
+
+def has_en_path(path):
+    if path.startswith("/articles/"):
+        return False
+    if path.startswith("/tech/"):
+        return path in EN_TECH_PATHS
+    return True
+
+
+# 同一话题在不同日期重复出现时，给标题/描述补充日期以消除重复 meta
+def _uniquify_news(items):
+    seen = {"title": set(), "title_en": set(), "desc": set(), "desc_en": set()}
+    for n in items:
+        d = n["date"]
+        suffix_zh = "（%d月%d日）" % (d.month, d.day)
+        suffix_en = " (%s)" % d.strftime("%b %d")
+        for k, sfx in (("title", suffix_zh), ("title_en", suffix_en), ("desc", suffix_zh), ("desc_en", suffix_en)):
+            v = n[k]
+            if v in seen[k]:
+                v = v + sfx
+                n[k] = v
+            seen[k].add(v)
+
+
+_uniquify_news(NEWS_ALL)
 NEWS_DESC = list(reversed(NEWS_ALL))
 
 EN_FAQ = [(q_en, a_en) for (_c, _q, _a, q_en, a_en) in FAQS]
@@ -112,13 +141,17 @@ def render(tpl, lang, path, nav_on, title, desc, keywords=None, jsonld=None, og_
     base = base_of(lang)
     canonical = SITE_URL + url_of(lang, path)
     alt_zh = SITE_URL + path
-    alt_en = SITE_URL + "/en" + path
+    alt_en = (SITE_URL + "/en" + path) if (lang == "en" or has_en_path(path)) else ""
+    if lang == "zh":
+        alt_other = alt_en if alt_en else SITE_URL + "/en/"
+    else:
+        alt_other = alt_zh
     ctx = {
         "lang": lang, "base": base, "co": CO, "site_url": SITE_URL, "host": HOST,
         "nav_on": nav_on, "title": title, "desc": desc, "keywords": keywords or "",
         "canonical": canonical, "alt_zh": alt_zh, "alt_en": alt_en,
-        "alt_other": (alt_en + ("" if path != "/" else "")) if lang == "zh" else alt_zh,
-        "jsonld": [J(x) for x in (jsonld or [])], "og_image": og_image, "og_type": og_type,
+        "alt_other": alt_other,
+        "jsonld": [J(x) for x in (jsonld or [])], "og_image": og_image or "/assets/img/hero.webp", "og_type": og_type,
         "stat": STAT, "year": TODAY.year,
     }
     if extra:
@@ -261,7 +294,7 @@ def build_products():
                    "model": p["model"], "sku": p["model"], "brand": {"@type": "Brand", "name": "能华" if z else "Nenghua"},
                    "description": pdesc, "image": SITE_URL + "/assets/img/p/%s.webp" % p["img"],
                    "manufacturer": {"@type": "Organization", "name": CO["name"]},
-                   "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "priceCurrency": "CNY", "url": SITE_URL + url_of(lang, path), "price": "0", "priceValidUntil": "2027-12-31", "description": "询价" if z else "Request a quote"},
+                   "url": SITE_URL + url_of(lang, path),
                    "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v, _r in plist]}]
             h = render("product.html", lang, path, "products", ptitle, pdesc, kw, ld, og_image="/assets/img/p/%s.webp" % p["img"], og_type="product", extra={
                 "p": dict(p, desc=p["desc"], desc_en="%d kW PD-free VFD: 380 V ±10%% input, isolated 0–800 V (L-N) output, 45–500 Hz, PD ≤10 pC, THD ≤3%%, for %s." % (p["power"], p["apps_en"]), freq_en=p["freq_en"]), "overview": overview, "principle": principle, "principle_steps": principle_steps,
@@ -438,7 +471,7 @@ def build_accessories():
                   {"@context": "https://schema.org", "@type": add_schema("Product"), "name": nm, "sku": x["slug"],
                    "brand": {"@type": "Brand", "name": "能华" if z else "Nenghua"}, "description": desc,
                    "image": SITE_URL + "/assets/img/%s.webp" % x["img"], "manufacturer": {"@type": "Organization", "name": CO["name"]},
-                   "offers": {"@type": "Offer", "availability": "https://schema.org/InStock", "priceCurrency": "CNY", "url": SITE_URL + url_of(lang, path), "price": "0", "description": "询价" if z else "Request a quote"},
+                   "url": SITE_URL + url_of(lang, path),
                    "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in facts]}]
             h = render("page.html", lang, path, "products", title, desc, kw, ld, extra={
                 "crumb": cr, "banner_title": nm, "banner_sub": x["brief"] if z else x["brief_en"], "body": body, "banner_cut": x["img"],
@@ -494,8 +527,12 @@ def build_solutions():
             s_products = [PROD_BY_SLUG[x] for x in rec]
             cr = [{"name": "首页" if z else "Home", "url": "/"}, {"name": "解决方案" if z else "Solutions", "url": "/solutions/"}, {"name": name, "url": path}]
             title = ("%s - 无局放变频电源方案 - 能华机电" % name) if z else ("%s | Nenghua" % name)
-            ld = [org_jsonld(lang), bc_jsonld(lang, cr), {"@context": "https://schema.org", "@type": add_schema("HowTo") if z else add_schema("Article"), "name": name, "description": brief, "url": SITE_URL + url_of(lang, path),
-                  "step": [{"@type": "HowToStep", "text": x} for x in s["steps"]] if z else [{"@type": "ListItem", "position": i + 1, "name": x} for i, x in enumerate(s["steps"])]}]
+            ld = [org_jsonld(lang), bc_jsonld(lang, cr),
+                  {"@context": "https://schema.org", "@type": add_schema("TechArticle"), "headline": name, "description": brief, "url": SITE_URL + url_of(lang, path),
+                   "datePublished": "2026-12-01", "dateModified": BASELINE, "author": {"@type": "Organization", "name": CO["name"]},
+                   "publisher": {"@type": "Organization", "name": CO["name"], "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}},
+                   "mainEntityOfPage": SITE_URL + url_of(lang, path), "inLanguage": "zh-CN" if z else "en",
+                   "image": SITE_URL + "/assets/img/%s.webp" % s["img"]}]
             h = render("solution.html", lang, path, "solutions", title, brief, "%s,无局放变频电源,%s" % (name, s["model"]) if z else name, ld, og_image="/assets/img/%s.webp" % s["img"], extra={
                 "s": {"name": name, "brief": brief, "model": s["model"], "range": s["range"], "cut": s["cut"]}, "sections": sections,
                 "faqs": faqs, "s_products": s_products, "others": others,
@@ -554,7 +591,7 @@ def build_tech():
                     items = [a for a in items if a["slug"] in EN_ARTICLES]
                 path = "/tech/%s/" % slug; cname = cn if z else en
                 title = "%s_无局放变频电源技术文章 - 能华机电" % cname if z else "%s Articles | Nenghua" % cname
-                sub = "共 %d 篇" % len(items) if z else "%d articles" % len(items)
+                sub = ("%s：共 %d 篇无局放变频电源技术文章" % (cname, len(items))) if z else ("%s: %d PD-free VFD technical articles" % (cname, len(items)))
                 banner_cut = {"principle": "prod-selection", "selection": "prod-selection", "test": "prod-50k", "trouble": "prod-rack", "application": "prod-100k"}[slug]
             if not items:
                 continue
@@ -607,13 +644,14 @@ def build_tech():
                 if n:
                     cat_counts.append({"slug": slug, "name": cn if z else en, "count": n})
             ld = [org_jsonld(lang), bc_jsonld(lang, cr), {"@context": "https://schema.org", "@type": add_schema("TechArticle") if z else add_schema("TechArticle"),
-                  "headline": a["title"] if z else EN_ARTICLES[a["slug"]][0], "description": desc, "datePublished": ART_DATE, "dateModified": TODAY_S,
+                  "headline": a["title"] if z else EN_ARTICLES[a["slug"]][0], "description": desc, "datePublished": ART_DATE, "dateModified": BASELINE,
                   "author": {"@type": "Organization", "name": CO["name"]}, "publisher": {"@type": "Organization", "name": CO["name"], "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}},
                   "mainEntityOfPage": SITE_URL + url_of(lang, path), "image": SITE_URL + "/assets/img/prod-100k.webp", "inLanguage": "zh-CN" if z else "en"}]
             aa = {"title": a["title"] if z else EN_ARTICLES[a["slug"]][0], "desc": desc, "date": ART_DATE, "read": max(3, len(a["secs"]) * 2), "cat_name": CAT_NAME[a["cat"]] if z else CAT_NAME_EN[a["cat"]], "cat_url": cat_url, "body": body, "img": ("prod-100k.webp" if a["cat"] in ("principle", "selection") else "prod-50k.webp")}
             h = render("article.html", lang, path, "tech", title, desc, kw, ld, og_type="article", extra={
                 "a": aa, "related": [{"url": "/tech/%s/" % x["slug"], "title": x["title"]} for x in rel], "side_products": [PROD_BY_SLUG["nhjf3-50k"], PROD_BY_SLUG["nhjf3-100k"], PROD_BY_SLUG["nhjf3-200k"]],
-                "hot_news": hot_news_list(lang), "cats": cat_counts})
+                "hot_news": hot_news_list(lang), "cats": cat_counts,
+                "article_published": ART_DATE, "article_modified": BASELINE})
             write(out_file(lang, path), h); record(lang, path, "0.7", "monthly")
 
 
@@ -671,13 +709,14 @@ def build_mass():
             title = "%s - 能华机电" % a["title"]
             ld = [org_jsonld("zh"), bc_jsonld("zh", cr),
                   {"@context": "https://schema.org", "@type": add_schema("TechArticle"), "headline": a["title"], "description": a["desc"],
-                   "datePublished": ART_DATE, "dateModified": TODAY_S, "author": {"@type": "Organization", "name": CO["name"]},
+                   "datePublished": ART_DATE, "dateModified": BASELINE, "author": {"@type": "Organization", "name": CO["name"]},
                    "publisher": {"@type": "Organization", "name": CO["name"], "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/logo.svg"}},
                    "mainEntityOfPage": SITE_URL + path, "image": SITE_URL + "/assets/img/prod-100k.webp", "inLanguage": "zh-CN"}]
             aa = {"title": a["title"], "desc": a["desc"], "date": ART_DATE, "read": 4, "cat_name": a["cat"], "cat_url": "articles",
                   "body": body, "img": "prod-100k.webp"}
             h = render("article.html", "zh", path, "tech", title, a["desc"], a["kw"], ld, og_type="article", extra={
-                "a": aa, "related": related, "side_products": sideline, "hot_news": hot_news_list("zh"), "cats": []})
+                "a": aa, "related": related, "side_products": sideline, "hot_news": hot_news_list("zh"), "cats": [],
+                "article_published": ART_DATE, "article_modified": BASELINE})
             write(out_file("zh", path), h)
         record("zh", path, "0.6" if a["idx"] % 10 else "0.5", "monthly")
 
@@ -689,10 +728,11 @@ def build_mass():
         cr = [{"name": "首页", "url": "/"}, {"name": "技术文库", "url": "/articles/"}]
         title = "无局放变频电源技术文库_10000篇选型与试验文章 - 能华机电" if pg == 1 else "无局放变频电源技术文库 第 %d 页 - 能华机电" % pg
         sub = "围绕试品、电压等级、功率段与 17 个技术角度生成 %d 篇长尾文章，按页浏览" % total
+        desc = "无局放变频电源技术文库%s：收录 %d 篇按试品类型、电压等级、功率段与 17 个技术角度组织的长尾文章，覆盖选型、容量核算、感应耐压、局放试验与故障排查，每页 100 篇。" % (("（第 %d 页）" % pg) if pg > 1 else "", total)
         ld = [org_jsonld("zh"), bc_jsonld("zh", cr), {"@context": "https://schema.org", "@type": add_schema("CollectionPage"), "name": title, "url": SITE_URL + path}]
         intro = "<h2>关于技术文库</h2><p>本栏目按“试品类型 × 电压等级 × 标准功率段 × 内容角度”组织 %d 篇无局放变频电源技术文章，覆盖选型、容量核算、感应耐压、局放试验、接线、价格、故障排查、串联谐振、现场供电与维护校准等主题。每篇均给出示例电容量、试验电压、估算容量与所选功率段的匹配结论，可作为方案编制前的快速参考；正式试验请以试品实测参数和现行标准为准。更多专题文章见<a href='/tech/'>技术中心</a>，产品参数见<a href='/products/'>产品中心</a>。</p>" % total
         if first:
-            h = render("list.html", "zh", path, "tech", title, sub, "无局放变频电源文章,无局放变频电源选型,无局放变频电源技术文库", ld, extra={
+            h = render("list.html", "zh", path, "tech", title, desc, "无局放变频电源文章,无局放变频电源选型,无局放变频电源技术文库", ld, extra={
                 "crumb": cr, "banner_title": "无局放变频电源技术文库", "banner_sub": sub, "rows": rows, "total": total,
                 "pager": _mass_pager(pg, total_pages), "tabs": [], "intro": intro, "hot_news": hot_news_list("zh"), "banner_cut": "prod-100k"})
             write(out_file("zh", path), h)
@@ -719,8 +759,9 @@ def build_news(dry=False):
             cr = [{"name": "首页" if z else "Home", "url": "/"}, {"name": "新闻中心" if z else "News", "url": "/news/"}]
             title = ("无局放变频电源新闻中心_每日技术资讯 - 能华机电" if pg == 1 else "新闻中心 第 %d 页 - 能华机电" % pg) if z else ("PD-Free VFD News | Nenghua" if pg == 1 else "News page %d | Nenghua" % pg)
             sub = ("每日 10 篇：选型、容量核算、现场试验、故障排查与行业应用，共 %d 篇" % len(nl)) if z else ("10 new articles every day on sizing, testing, troubleshooting and applications — %d in total" % len(nl))
+            desc = (sub if pg == 1 else "%s（第 %d 页，共 %d 页）" % (sub, pg, total_pages)) if z else (sub if pg == 1 else "%s (page %d of %d)" % (sub, pg, total_pages))
             ld = [org_jsonld(lang), bc_jsonld(lang, cr), {"@context": "https://schema.org", "@type": add_schema("CollectionPage"), "name": title, "url": SITE_URL + url_of(lang, path)}]
-            h = render("list.html", lang, path, "news", title, sub, "无局放变频电源新闻,变频电源资讯" if z else "PD-free VFD news", ld, extra={
+            h = render("list.html", lang, path, "news", title, desc, "无局放变频电源新闻,变频电源资讯" if z else "PD-free VFD news", ld, extra={
                 "crumb": cr, "banner_title": "新闻中心" if z else "News", "banner_sub": sub, "rows": rows, "total": len(nl), "pager": pager, "tabs": [],
                 "intro": "<h2>%s</h2><p>%s</p>" % (("每日更新", "能华机电每天发布 10 篇无局放变频电源相关技术资讯，覆盖试品选型、容量核算、现场试验方法、故障排查和行业应用，按日期归档，方便检索。") if z else ("Daily updates", "Nenghua publishes 10 PD-free VFD articles every day covering sizing, capacity calculation, field testing, troubleshooting and applications.")),
                 "hot_news": hot_news_list(lang), "banner_cut": "prod-100k"})
@@ -760,7 +801,8 @@ def build_news(dry=False):
                 aa = {"title": n["title"] if z else n["title_en"], "desc": desc, "date": n["date"].isoformat(), "read": 4, "cat_name": "新闻资讯" if z else "News", "cat_url": "news", "body": body, "img": n["img"].replace("prod-NHJF3-", "prod-").replace("K", "k") + ".webp"}
                 h = render("article.html", lang, npath, "news", title, desc, n["title"] if z else n["title_en"], ld, og_type="article", extra={
                     "a": aa, "related": [{"url": "/news/%s/%s/" % (n["date"].strftime("%Y/%m/%d"), m["slug"]), "title": m["title"] if z else m["title_en"]} for m in items if m["slug"] != n["slug"]][:4],
-                    "side_products": [PROD_BY_SLUG["nhjf3-50k"], PROD_BY_SLUG["nhjf3-100k"], PROD_BY_SLUG["nhjf3-200k"]], "hot_news": hot_news_list(lang), "cats": []})
+                    "side_products": [PROD_BY_SLUG["nhjf3-50k"], PROD_BY_SLUG["nhjf3-100k"], PROD_BY_SLUG["nhjf3-200k"]], "hot_news": hot_news_list(lang), "cats": [],
+                    "article_published": n["date"].isoformat(), "article_modified": n["date"].isoformat()})
                 write(out_file(lang, npath), h); record(lang, npath, "0.5", "monthly", n["date"].isoformat())
 
 
@@ -868,7 +910,7 @@ def build_pages():
             {"name": "解决方案" if z else "Solutions", "items": [{"url": "/solutions/", "name": "全部方案" if z else "All"}] + [{"url": "/solutions/%s/" % s["slug"], "name": s["name"] if z else s["name_en"]} for s in SOLUTIONS]},
             {"name": "工程案例" if z else "Cases", "items": [{"url": "/cases/", "name": "全部案例" if z else "All"}] + [{"url": "/cases/%s/" % c["slug"], "name": c["title"]} for c in CASES]},
             {"name": "技术中心" if z else "Tech", "items": [{"url": "/tech/", "name": "全部" if z else "All"}] + [{"url": "/tech/%s/" % c[0], "name": c[1] if z else c[2]} for c in TCATS if z or any(a["cat"] == c[0] and a["slug"] in EN_ARTICLES for a in ART_LIST)] + [{"url": "/tech/%s/" % a["slug"], "name": a["title"] if z else EN_ARTICLES.get(a["slug"], (a["title"],))[0]} for a in ART_LIST if z or a["slug"] in EN_ARTICLES]},
-            {"name": "技术文库" if z else "Article library", "items": [{"url": "/articles/", "name": "全部 %d 篇" % len(MASS_ARTICLES) if z else "%d articles" % len(MASS_ARTICLES)}] + [{"url": "/articles/page/%d/" % i, "name": "第 %d 页" % i if z else "Page %d" % i} for i in range(2, (len(MASS_ARTICLES) + MASS_PAGE_SIZE - 1) // MASS_PAGE_SIZE + 1)]},
+            {"name": "技术文库" if z else "Article library（Chinese）", "abs": not z, "items": [{"url": ("/articles/" if z else SITE_URL + "/articles/"), "name": "全部 %d 篇" % len(MASS_ARTICLES) if z else "%d Chinese articles" % len(MASS_ARTICLES)}] + [{"url": ("/articles/page/%d/" % i if z else SITE_URL + "/articles/page/%d/" % i), "name": "第 %d 页" % i if z else "Page %d" % i} for i in range(2, (len(MASS_ARTICLES) + MASS_PAGE_SIZE - 1) // MASS_PAGE_SIZE + 1)]},
             {"name": "新闻中心" if z else "News", "items": [{"url": "/news/", "name": "全部新闻" if z else "All news"}]},
             {"name": "其他页面" if z else "Other pages", "items": [{"url": x, "name": n} for x, n in [("/faq/", "常见问题" if z else "FAQ"), ("/download/", "资料下载" if z else "Downloads"), ("/about/", "关于我们" if z else "About"), ("/contact/", "联系我们" if z else "Contact"), ("/contact/inquiry/", "在线询价" if z else "Inquiry"), ("/ai/", "AI 数据索引" if z else "AI index"), ("/privacy/", "隐私政策" if z else "Privacy")]]},
         ]
@@ -991,6 +1033,8 @@ def build_index_files():
 def build_sitemaps():
     shard = 5000
     seen = set()
+    en_paths = {p for (lg, p, _prio, _freq, _lm) in PAGES if lg == "en"}
+    zh_paths = {p for (lg, p, _prio, _freq, _lm) in PAGES if lg == "zh"}
     rows = []
     for (lang, path, prio, freq, lastmod) in PAGES:
         full = SITE_URL + url_of(lang, path)
@@ -998,8 +1042,10 @@ def build_sitemaps():
             continue
         seen.add(full)
         alt = ""
-        if lang == "zh":
+        if lang == "zh" and path in en_paths:
             alt = '<xhtml:link rel="alternate" hreflang="zh-CN" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/>' % (full, SITE_URL + "/en" + path)
+        elif lang == "en" and path in zh_paths:
+            alt = '<xhtml:link rel="alternate" hreflang="zh-CN" href="%s"/><xhtml:link rel="alternate" hreflang="en" href="%s"/>' % (SITE_URL + path, full)
         rows.append('<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>%s</url>' % (html.escape(full), lastmod, freq, prio, alt))
     parts = [rows[i:i + shard] for i in range(0, len(rows), shard)] or [[]]
     for i, part in enumerate(parts, 1):

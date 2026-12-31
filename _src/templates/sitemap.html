@@ -16,7 +16,7 @@
       {% for g in groups %}
       <h2>{{ g.name }} <small style="color:#8798ad;font-weight:400">（{{ g['items']|length }}）</small></h2>
       <ul style="columns:2;column-gap:30px">
-        {% for it in g['items'] %}<li><a href="{{ base }}{{ it.url }}">{{ it.name }}</a></li>{% endfor %}
+        {% for it in g['items'] %}<li><a href="{% if g.abs %}{{ it.url }}{% else %}{{ base }}{{ it.url }}{% endif %}">{{ it.name }}</a></li>{% endfor %}
       </ul>
       {% endfor %}
     </div>

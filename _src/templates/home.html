@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="cm-banner">
-  <div class="slide on"><img src="/assets/img/hero.webp" alt="{% if lang=='zh' %}无局放变频电源{% else %}Partial discharge free VFD power supply{% endif %}" fetchpriority="high"></div>
-  <div class="slide"><img src="/assets/img/b/100k.webp" alt="NHJF3-100K {% if lang=='zh' %}无局放变频电源{% else %}PD-free VFD{% endif %}" loading="lazy"></div>
-  <div class="slide"><img src="/assets/img/lineup.webp" alt="{% if lang=='zh' %}NHJF3 全系列无局放变频电源{% else %}NHJF3 series{% endif %}" loading="lazy"></div>
+  <div class="slide on"><img src="/assets/img/hero.webp" alt="{% if lang=='zh' %}无局放变频电源{% else %}Partial discharge free VFD power supply{% endif %}" width="1600" height="900" fetchpriority="high"></div>
+  <div class="slide"><img src="/assets/img/b/100k.webp" alt="NHJF3-100K {% if lang=='zh' %}无局放变频电源{% else %}PD-free VFD{% endif %}" width="900" height="675" loading="lazy"></div>
+  <div class="slide"><img src="/assets/img/lineup.webp" alt="{% if lang=='zh' %}NHJF3 全系列无局放变频电源{% else %}NHJF3 series{% endif %}" width="1600" height="760" loading="lazy"></div>
   <div class="mask"></div>
   <div class="cap"><div class="cap-in">
     <span class="badge">{% if lang=='zh' %}局放量 ≤10pC · 10kW–300kW · 20–300Hz / 45–500Hz{% else %}PD ≤10 pC · 10–300 kW · 20–300 Hz / 45–500 Hz{% endif %}</span>
@@ -54,7 +54,7 @@
   </div>
   <ul class="cm-grid-3 cm-sol" style="margin-top:16px">
     {% for s in sols[:3] %}
-    <li><a href="{{ base }}/solutions/{{ s.slug }}/"><img src="/assets/img/{{ s.img }}.webp" alt="{{ s.name }}" loading="lazy"><h3>{{ s.name }}</h3></a></li>
+    <li><a href="{{ base }}/solutions/{{ s.slug }}/"><img src="/assets/img/{{ s.img }}.webp" alt="{{ s.name }}" width="900" height="675" loading="lazy"><h3>{{ s.name }}</h3></a></li>
     {% endfor %}
   </ul>
 </div>
@@ -91,7 +91,7 @@
     <a class="more" href="{{ base }}/about/">{% if lang=='zh' %}了解更多 +{% else %}More +{% endif %}</a>
   </div>
   <div class="cm-about">
-    <img src="/assets/img/lineup.webp" alt="{% if lang=='zh' %}{{ co.name }}无局放变频电源产品线{% else %}Nenghua PD-free VFD lineup{% endif %}" loading="lazy">
+    <img src="/assets/img/lineup.webp" alt="{% if lang=='zh' %}{{ co.name }}无局放变频电源产品线{% else %}Nenghua PD-free VFD lineup{% endif %}" width="1600" height="760" loading="lazy">
     <div>
       <h3>{% if lang=='zh' %}{{ co.name }}{% else %}{{ co.en }}{% endif %}</h3>
       <p>{% if lang=='zh' %}公司位于{{ co.addr }}，专注无局放变频电源、直流高压电源、变频电源及电力试验成套系统的研发、制造与系统集成，服务变压器、互感器、电缆、开关柜制造企业与电力检修单位。{% else %}{{ co.en }} is located at {{ co.addr_en }}, developing and manufacturing partial-discharge-free VFD power supplies, DC high-voltage supplies and turnkey test systems for transformer, instrument transformer, cable and switchgear manufacturers and utilities.{% endif %}</p>
