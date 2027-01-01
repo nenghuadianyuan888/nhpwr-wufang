@@ -1,12 +1,12 @@
 {
  "target": 10000,
- "next_index": 6,
- "success": 6,
+ "next_index": 106,
+ "success": 106,
  "platform_counts": {
-  "telegra.ph": 3,
-  "graph.org": 3
+  "telegra.ph": 53,
+  "graph.org": 53
  },
  "failed": [],
- "updated_at": "2027-01-01T10:19:11+08:00",
+ "updated_at": "2027-01-01T10:32:08+08:00",
  "started_at": "2027-01-01T10:20:00+08:00"
 }
