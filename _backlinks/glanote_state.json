@@ -1,11 +1,11 @@
 {
  "target_per_platform": 10000,
  "started_at": "2027-01-01T10:20:00+08:00",
- "updated_at": "2027-01-01T14:05:17+08:00",
+ "updated_at": "2027-01-01T14:05:37+08:00",
  "platforms": {
   "glanote": {
    "target": 10000,
-   "success": 1253,
+   "success": 1254,
    "done": [
     0,
     1,
@@ -1259,9 +1259,10 @@
     1249,
     1250,
     1251,
-    1252
+    1252,
+    1253
    ],
-   "next_index": 1253,
+   "next_index": 1254,
    "failed": []
   }
  }
