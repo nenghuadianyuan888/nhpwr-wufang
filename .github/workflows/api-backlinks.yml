@@ -2,7 +2,9 @@ name: api-backlinks-continuous
 
 on:
   schedule:
-    # Every 10 minutes. 100 pages/run => 600 pages/hour; 10,000 pages in ~17 hours.
+    # Fallback schedule (every 10 minutes). The workflow also self-queues the next
+    # 100-page batch after each successful run across telegra.ph, graph.org,
+    # notes.io and glanote, until 10,000 pages are published.
     - cron: '*/10 * * * *'
   workflow_dispatch:
     inputs:
