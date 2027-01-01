@@ -11,7 +11,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: glanote-backlinks-continuous
+  group: glanote-backlinks-continuous-v2
   cancel-in-progress: false
 
 jobs:

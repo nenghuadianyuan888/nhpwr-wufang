@@ -16,7 +16,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: api-backlinks-continuous
+  group: api-backlinks-continuous-v2
   cancel-in-progress: false
 
 jobs:
