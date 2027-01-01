@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Continuous multi-platform API backlink publisher for wufang.nhpwr.com.
+"""Continuous per-platform API backlink publisher for wufang.nhpwr.com.
 
-Maps the 10,000 deterministic long-tail articles in _src/mass_articles.py to
-public third-party pages. Telegraph-compatible pages are published on
-telegra.ph and graph.org; additional platforms are glanote.com (indexable,
-nofollow anchor) and notes.io (index/follow page with naked URL text mention).
-Each page contains the article summary, sections, FAQ and links back to the
-site (article, product, solution, homepage). State is persisted in
-_backlinks/api_backlinks_state.json so GitHub Actions can continue until
-10,000 pages have been published.
+Each enabled platform runs its own 10,000-page campaign using the 10,000
+deterministic long-tail articles in _src/mass_articles.py. The runner persists
+per-platform done/failed/next_index state so every platform eventually gets a
+unique page for all 10,000 articles.
 
-write.as was also probed successfully in Actions with a short English test,
-but its API returns data.id=contentisblocked for the Chinese article bodies, so
-it is not used for this campaign.
+Platforms:
+  telegra.ph / graph.org : Telegraph-compatible pages, nofollow anchor
+  notes.io               : indexable page, naked URL text mention
+  glanote.com            : indexable page, nofollow anchor (10/run soft cap)
 
-No access tokens are persisted: each run creates a fresh Telegraph/graph.org
-account and discards the token after publishing. Other platforms accept
-anonymous posts directly.
+Usage:
+  python3 _src/scripts/api_backlinks_runner.py \
+      --platforms telegra.ph,graph.org,notes.io \
+      --state _backlinks/api_backlinks_state.json \
+      --results-prefix api_backlinks
 """
 import argparse
 import datetime
@@ -33,16 +32,17 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
 ROOT = os.path.dirname(SRC)
-sys.path.insert(0, SRC)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
 
 from mass_articles import MASS_ARTICLES, PSLUG  # noqa: E402
 
 SITE = "https://wufang.nhpwr.com"
-TARGET = 10000
-STATE_DIR = os.path.join(ROOT, "_backlinks")
-STATE_PATH = os.path.join(STATE_DIR, "api_backlinks_state.json")
-RESULTS_DIR = os.path.join(STATE_DIR, "results")
-ALL_PLATFORMS = ["telegra.ph", "graph.org", "notes.io", "glanote"]
+TARGET_PER_PLATFORM = 10000
+DEFAULT_STATE_PATH = os.path.join(ROOT, "_backlinks", "api_backlinks_state.json")
+RESULTS_DIR = os.path.join(ROOT, "_backlinks", "results")
 API_BASE = {
     "telegra.ph": "https://api.telegra.ph",
     "graph.org": "https://api.graph.org",
@@ -53,15 +53,19 @@ LINK_TYPES = {
     "glanote": "nofollow_anchor",
     "notes.io": "text_mention",
 }
+# Per-run caps chosen to respect platform rate limits and stay well inside the
+# GitHub Actions job timeout. Each platform still has its own 10,000 target.
+PLATFORM_CAPS = {
+    "telegra.ph": 220,
+    "graph.org": 80,
+    "notes.io": 80,
+    "glanote": 10,
+}
 GLANOTE_API = "https://glanote.com/api/articles"
 NOTES_API = "https://notes.io/short.php"
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
-# Per-run soft caps. Distribution over one full 100-page batch is:
-# telegra 49, graph 23, notes.io 18, glanote 10.
-# write.as was probed in Actions but returns data.id=contentisblocked for
-# Chinese article bodies, so it is intentionally excluded.
-SOFT_CAPS_100 = {"notes.io": 18, "glanote": 10}
 BJ = datetime.timezone(datetime.timedelta(hours=8))
+RATE_LIMIT_RE = re.compile(r"HTTP (429|529|503)|FLOOD_WAIT|rate.?limit|too many", re.I)
 
 
 class FloodWait(Exception):
@@ -72,6 +76,10 @@ class FloodWait(Exception):
 
 def now_iso():
     return datetime.datetime.now(BJ).isoformat(timespec="seconds")
+
+
+def log(*parts):
+    print(*parts, flush=True)
 
 
 def http_json(url, payload, timeout=45, headers=None):
@@ -115,12 +123,8 @@ def article_links(a):
 
 
 def build_nodes(a):
-    art_url = "%s/articles/%s/" % (SITE, a["slug"])
-    prod_url = "%s/products/%s/" % (SITE, PSLUG[a["p"]])
-    sol_url = "%s/solutions/%s/" % (SITE, a["solution"])
-    nodes = [
-        {"tag": "p", "children": [a["desc"]]},
-    ]
+    links = article_links(a)
+    nodes = [{"tag": "p", "children": [a["desc"]]}]
     for heading, paras in a["secs"]:
         nodes.append({"tag": "h3", "children": [heading]})
         for para in paras:
@@ -134,17 +138,17 @@ def build_nodes(a):
     nodes.append({"tag": "h3", "children": ["参考链接"]})
     nodes.append({"tag": "p", "children": [
         "站内文章：",
-        {"tag": "a", "attrs": {"href": art_url}, "children": [a["title"]]},
+        {"tag": "a", "attrs": {"href": links["article"]}, "children": [a["title"]]},
     ]})
     nodes.append({"tag": "p", "children": [
         "对应机型：",
-        {"tag": "a", "attrs": {"href": prod_url}, "children": ["%s %dkW 无局放变频电源" % (a["model"], a["p"])]},
+        {"tag": "a", "attrs": {"href": links["product"]}, "children": ["%s %dkW 无局放变频电源" % (a["model"], a["p"])]},
         "；试验方案：",
-        {"tag": "a", "attrs": {"href": sol_url}, "children": ["%s试验方案" % a["sp"]]},
+        {"tag": "a", "attrs": {"href": links["solution"]}, "children": ["%s试验方案" % a["sp"]]},
     ]})
     nodes.append({"tag": "p", "children": [
         "济南能华机电官网：",
-        {"tag": "a", "attrs": {"href": SITE + "/"}, "children": ["无局放变频电源"]},
+        {"tag": "a", "attrs": {"href": links["home"]}, "children": ["无局放变频电源"]},
     ]})
     return nodes
 
@@ -260,188 +264,245 @@ def create_page(platform, token, article):
     raise RuntimeError("unknown platform: %s" % platform)
 
 
-def preferred_platform(idx):
-    """Deterministic platform mix over each block of 100 articles."""
-    b = idx % 100
-    if b < 49:
-        return "telegra.ph"
-    if b < 72:
-        return "graph.org"
-    if b < 90:
-        return "notes.io"
-    return "glanote"
+def new_platform_state(target):
+    return {"target": target, "success": 0, "done": [], "next_index": 0, "failed": []}
 
 
-def soft_caps(batch_size):
-    if batch_size <= 0:
-        return {}
-    if batch_size == 100:
-        return dict(SOFT_CAPS_100)
-    # Scale caps with small manual batches, but keep at least one try.
-    return {
-        "notes.io": max(1, int(round(batch_size * 0.18))),
-        "glanote": max(1, int(round(batch_size * 0.10))),
-    }
-
-
-def load_state():
-    default = {
-        "target": TARGET,
-        "next_index": 0,
-        "success": 0,
-        "platform_counts": {p: 0 for p in ALL_PLATFORMS},
-        "failed": [],
-        "updated_at": now_iso(),
-        "started_at": now_iso(),
-    }
-    if os.path.exists(STATE_PATH):
+def load_state(path, platforms, target):
+    if os.path.exists(path):
         try:
-            s = json.load(open(STATE_PATH, encoding="utf-8"))
+            s = json.load(open(path, encoding="utf-8"))
         except Exception:
-            s = default
+            s = {}
     else:
-        s = default
-    s.setdefault("target", TARGET)
-    s.setdefault("next_index", 0)
-    s.setdefault("success", 0)
-    s.setdefault("platform_counts", {})
-    for p in ALL_PLATFORMS:
-        s["platform_counts"].setdefault(p, 0)
-    s.setdefault("failed", [])
+        s = {}
+    s.setdefault("target_per_platform", target)
+    s.setdefault("started_at", now_iso())
+    s.setdefault("platforms", {})
+    for p in platforms:
+        ps = s["platforms"].setdefault(p, new_platform_state(int(s.get("target_per_platform", target))))
+        ps.setdefault("target", int(s.get("target_per_platform", target)))
+        ps.setdefault("done", [])
+        ps.setdefault("next_index", 0)
+        ps.setdefault("failed", [])
+        done = sorted(set(int(x) for x in ps["done"]))
+        ps["done"] = done
+        ps["success"] = len(done)
+        ps["failed"] = [int(x) for x in ps.get("failed", []) if int(x) not in set(done)]
     return s
 
 
-def save_state(s):
-    os.makedirs(STATE_DIR, exist_ok=True)
+def save_state(path, s):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     s["updated_at"] = now_iso()
-    tmp = STATE_PATH + ".tmp"
+    tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(s, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, STATE_PATH)
+    os.replace(tmp, path)
+
+
+def write_results(prefix, run_id, records):
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    out = os.path.join(RESULTS_DIR, "%s_%s.json" % (prefix, run_id))
+    tmp = out + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(records, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, out)
+    return out
+
+
+def is_goal_reached(state, state_platforms):
+    target = int(state.get("target_per_platform", TARGET_PER_PLATFORM))
+    for p in state_platforms:
+        ps = state.get("platforms", {}).get(p, {})
+        if len(set(ps.get("done", []))) < int(ps.get("target", target)):
+            return False
+    return True
+
+
+def parse_caps(text):
+    caps = dict(PLATFORM_CAPS)
+    if not text:
+        return caps
+    for item in text.split(","):
+        item = item.strip()
+        if not item or "=" not in item:
+            continue
+        k, v = item.split("=", 1)
+        try:
+            caps[k.strip()] = int(v.strip())
+        except Exception:
+            pass
+    return caps
+
+
+def process_platform(platform, state, state_path, token_box, caps, run_results, results_prefix, run_id, dry_run):
+    ps = state["platforms"][platform]
+    target = int(ps.get("target", state.get("target_per_platform", TARGET_PER_PLATFORM)))
+    done = set(int(x) for x in ps.get("done", []))
+    failed = [int(x) for x in ps.get("failed", []) if int(x) not in done]
+    ps["done"] = sorted(done)
+    ps["failed"] = failed
+    ps["success"] = len(done)
+    cap = int(caps.get(platform, PLATFORM_CAPS.get(platform, 10)))
+    slots = 0
+    if len(done) >= target:
+        log("PLATFORM_DONE %s %d/%d" % (platform, len(done), target))
+        return 0
+    if dry_run:
+        idx = None
+        for x in failed:
+            if x not in done:
+                idx = x
+                break
+        if idx is None:
+            x = int(ps.get("next_index", 0))
+            while x < target and x in done:
+                x += 1
+            idx = x if x < target else None
+        log("DRY %s success=%d/%d next_index=%d failed=%d cap=%d next_candidate=%s"
+            % (platform, len(done), target, ps.get("next_index", 0), len(failed), cap, idx))
+        return 0
+
+    disabled = False
+    published = 0
+
+    def get_token():
+        if platform not in API_BASE:
+            return None
+        if not token_box.get(platform):
+            token_box[platform] = create_token(platform)
+        return token_box[platform]
+
+    def record_success(idx, url):
+        nonlocal published, slots
+        done.add(idx)
+        if idx in failed:
+            failed.remove(idx)
+        ps["done"] = sorted(done)
+        ps["failed"] = failed
+        ps["success"] = len(done)
+        a = MASS_ARTICLES[idx]
+        rec = {
+            "index": idx + 1,
+            "slug": a["slug"],
+            "title": a["title"],
+            "platform": platform,
+            "url": url,
+            "article_url": "%s/articles/%s/" % (SITE, a["slug"]),
+            "link_type": LINK_TYPES.get(platform, "nofollow_anchor"),
+            "published_at": now_iso(),
+        }
+        run_results.append(rec)
+        write_results(results_prefix, run_id, run_results)
+        save_state(state_path, state)
+        published += 1
+        slots += 1
+        log("OK %s %d/%d idx=%d %s %s" % (platform, len(done), target, idx + 1, url, rec["article_url"]))
+
+    # 1) Retry previously failed indices first (once each per run).
+    for idx in list(failed):
+        if disabled or slots >= cap:
+            break
+        if idx in done:
+            failed.remove(idx)
+            continue
+        try:
+            url = create_page(platform, get_token(), MASS_ARTICLES[idx])
+            record_success(idx, url)
+        except FloodWait as e:
+            log("FLOODWAIT %s %s" % (platform, e))
+            disabled = True
+            break
+        except Exception as e:
+            msg = str(e)
+            log("RETRY_FAIL %s idx=%d %s" % (platform, idx + 1, msg[:180]))
+            if RATE_LIMIT_RE.search(msg):
+                disabled = True
+                break
+            slots += 1
+
+    # 2) Publish next unseen indices sequentially from the platform cursor.
+    while not disabled and slots < cap:
+        idx = int(ps.get("next_index", 0))
+        while idx < target and idx in done:
+            idx += 1
+        if idx >= target:
+            ps["next_index"] = idx
+            break
+        ps["next_index"] = idx + 1
+        try:
+            url = create_page(platform, get_token(), MASS_ARTICLES[idx])
+            record_success(idx, url)
+        except FloodWait as e:
+            log("FLOODWAIT %s %s" % (platform, e))
+            ps["next_index"] = idx
+            disabled = True
+            break
+        except Exception as e:
+            msg = str(e)
+            if RATE_LIMIT_RE.search(msg):
+                log("RATE_LIMIT %s idx=%d %s" % (platform, idx + 1, msg[:180]))
+                ps["next_index"] = idx
+                disabled = True
+                break
+            log("FAIL %s idx=%d %s" % (platform, idx + 1, msg[:180]))
+            if idx not in failed:
+                failed.append(idx)
+            ps["failed"] = failed
+            ps["next_index"] = idx + 1
+            save_state(state_path, state)
+            slots += 1
+        time.sleep(1.2)
+
+    ps["success"] = len(done)
+    ps["done"] = sorted(done)
+    ps["failed"] = failed
+    save_state(state_path, state)
+    log("PLATFORM_END %s published=%d success=%d/%d next_index=%d failed=%d"
+        % (platform, published, len(done), target, ps.get("next_index", 0), len(failed)))
+    return published
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max-pages", type=int, default=100)
+    ap.add_argument("--platforms", default="telegra.ph,graph.org,notes.io,glanote")
+    ap.add_argument("--state", default=DEFAULT_STATE_PATH)
+    ap.add_argument("--results-prefix", default="api_backlinks")
+    ap.add_argument("--target", type=int, default=TARGET_PER_PLATFORM)
+    ap.add_argument("--caps", default="")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    if len(MASS_ARTICLES) < TARGET:
-        raise SystemExit("article pool too small: %d < %d" % (len(MASS_ARTICLES), TARGET))
+    platforms = [p.strip() for p in args.platforms.split(",") if p.strip()]
+    for p in platforms:
+        if p not in LINK_TYPES:
+            raise SystemExit("unknown platform: %s" % p)
+    if len(MASS_ARTICLES) < args.target:
+        raise SystemExit("article pool too small: %d < %d" % (len(MASS_ARTICLES), args.target))
 
-    st = load_state()
-    target = int(st.get("target", TARGET))
-    if st["success"] >= target:
-        print("GOAL_REACHED %d/%d" % (st["success"], target))
-        return 0
-
-    start = int(st["next_index"])
-    batch = list(range(start, min(start + args.max_pages, len(MASS_ARTICLES))))
-    # Once all 10,000 primary indices have been attempted, retry any failed ones.
-    if not batch and st["failed"]:
-        batch = list(st["failed"][: args.max_pages])
-
-    print("RUN_START target=%d success=%d next_index=%d batch=%d dry_run=%s"
-          % (target, st["success"], st["next_index"], len(batch), args.dry_run), flush=True)
-
-    if args.dry_run:
-        for idx in batch[:5]:
-            a = MASS_ARTICLES[idx]
-            print("DRY", idx + 1, preferred_platform(idx), a["title"],
-                  "telegraph_nodes=%d" % len(build_nodes(a)),
-                  "md_chars=%d" % len(build_markdown(a)),
-                  "plain_chars=%d" % len(build_plain(a)), flush=True)
-        return 0
-
-    tokens = {}
+    state_path = args.state if os.path.isabs(args.state) else os.path.join(ROOT, args.state)
+    state = load_state(state_path, platforms, args.target)
+    caps = parse_caps(args.caps)
+    run_id = os.environ.get("GITHUB_RUN_ID", "") or datetime.datetime.now(BJ).strftime("%Y%m%d%H%M%S")
+    token_box = {}
     run_results = []
-    published = 0
-    caps = soft_caps(len(batch))
-    used = {p: 0 for p in caps}
-    disabled = set()
-    consecutive_fail = {}
 
-    def token_for(platform):
-        if platform not in tokens or not tokens[platform]:
-            tokens[platform] = create_token(platform)
-        return tokens[platform]
+    log("RUN_START platforms=%s target_each=%d state=%s caps=%s"
+        % (",".join(platforms), args.target, os.path.relpath(state_path, ROOT),
+           ",".join("%s=%d" % (p, caps.get(p, 0)) for p in platforms)))
 
-    def candidates_for(idx):
-        pref = preferred_platform(idx)
-        order = [pref] + [p for p in ALL_PLATFORMS if p != pref]
-        return order
-
-    for idx in batch:
-        if st["success"] >= target:
-            break
-        a = MASS_ARTICLES[idx]
-        ok = False
-        errors = []
-        for platform in candidates_for(idx):
-            if platform in disabled:
-                continue
-            if platform in caps and used.get(platform, 0) >= caps[platform]:
-                continue
-            try:
-                token = token_for(platform) if platform in API_BASE else None
-                url = create_page(platform, token, a)
-                st["success"] += 1
-                st["platform_counts"][platform] = st["platform_counts"].get(platform, 0) + 1
-                if platform in used:
-                    used[platform] += 1
-                if idx == st["next_index"]:
-                    st["next_index"] = idx + 1
-                if idx in st["failed"]:
-                    st["failed"].remove(idx)
-                rec = {
-                    "index": idx + 1,
-                    "slug": a["slug"],
-                    "title": a["title"],
-                    "platform": platform,
-                    "url": url,
-                    "article_url": "%s/articles/%s/" % (SITE, a["slug"]),
-                    "link_type": LINK_TYPES.get(platform, "nofollow_anchor"),
-                    "published_at": now_iso(),
-                }
-                run_results.append(rec)
-                published += 1
-                consecutive_fail[platform] = 0
-                save_state(st)
-                print("OK %d/%d %s %s %s" % (idx + 1, target, platform, url, rec["article_url"]), flush=True)
-                ok = True
-                break
-            except FloodWait as e:
-                errors.append("%s:%s" % (platform, e))
-                if platform in API_BASE:
-                    disabled.add(platform)
-            except Exception as e:
-                msg = str(e)
-                errors.append("%s:%s" % (platform, msg[:160]))
-                if platform in caps:
-                    consecutive_fail[platform] = consecutive_fail.get(platform, 0) + 1
-                    if re.search(r"HTTP (429|529|503)", msg) and consecutive_fail[platform] >= 1:
-                        disabled.add(platform)
-                if platform in API_BASE and "HTTP 403" in msg:
-                    tokens[platform] = ""
-        if not ok:
-            if idx not in st["failed"]:
-                st["failed"].append(idx)
-            # Only advance the main cursor when processing the primary index range.
-            if idx == st["next_index"]:
-                st["next_index"] = idx + 1
-            print("FAIL %d/%d %s" % (idx + 1, target, " | ".join(errors)), flush=True)
-        time.sleep(1.2)
-
-    save_state(st)
-    if run_results:
-        os.makedirs(RESULTS_DIR, exist_ok=True)
-        run_id = os.environ.get("GITHUB_RUN_ID", "") or datetime.datetime.now(BJ).strftime("%Y%m%d%H%M%S")
-        out = os.path.join(RESULTS_DIR, "api_backlinks_%s.json" % run_id)
-        with open(out, "w", encoding="utf-8") as f:
-            json.dump(run_results, f, ensure_ascii=False, indent=1)
-    print("RUN_DONE published=%d success=%d/%d next_index=%d failed=%d platform_counts=%s"
-          % (published, st["success"], target, st["next_index"], len(st["failed"]),
-             json.dumps(st["platform_counts"], ensure_ascii=False)), flush=True)
+    total_published = 0
+    for p in platforms:
+        total_published += process_platform(
+            p, state, state_path, token_box, caps, run_results, args.results_prefix, run_id, args.dry_run
+        )
+    if not args.dry_run:
+        save_state(state_path, state)
+        log("RUN_DONE published=%d platforms=%s"
+            % (total_published, json.dumps({p: state["platforms"][p].get("success", 0) for p in platforms}, ensure_ascii=False)))
+        if is_goal_reached(state, platforms):
+            log("ALL_GOALS_REACHED %s" % platforms)
     return 0
 
 

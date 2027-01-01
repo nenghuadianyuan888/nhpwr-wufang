@@ -2,16 +2,14 @@ name: api-backlinks-continuous
 
 on:
   schedule:
-    # Fallback schedule (every 10 minutes). The workflow also self-queues the next
-    # 100-page batch after each successful run across telegra.ph, graph.org,
-    # notes.io and glanote, until 10,000 pages are published.
+    # Fallback schedule. The workflow normally self-queues the next batch.
     - cron: '*/10 * * * *'
   workflow_dispatch:
     inputs:
-      max_pages:
-        description: 'Pages to publish in this run'
+      caps:
+        description: 'Optional per-run cap override, e.g. telegra.ph=2,graph.org=2,notes.io=2'
         required: false
-        default: '100'
+        default: ''
 
 permissions:
   contents: write
@@ -24,7 +22,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,11 +32,23 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Publish API backlinks
+      - name: Publish API backlinks (per-platform 10k campaigns)
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
+          CAPS: ${{ github.event.inputs.caps }}
         run: |
-          python3 _src/scripts/api_backlinks_runner.py --max-pages "${{ github.event.inputs.max_pages || '100' }}"
+          if [ -n "$CAPS" ]; then
+            python3 _src/scripts/api_backlinks_runner.py \
+              --platforms telegra.ph,graph.org,notes.io \
+              --state _backlinks/api_backlinks_state.json \
+              --results-prefix api_backlinks \
+              --caps "$CAPS"
+          else
+            python3 _src/scripts/api_backlinks_runner.py \
+              --platforms telegra.ph,graph.org,notes.io \
+              --state _backlinks/api_backlinks_state.json \
+              --results-prefix api_backlinks
+          fi
 
       - name: Commit state and results
         if: always()
@@ -52,7 +62,7 @@ jobs:
           fi
           git commit -m "chore(backlinks): api publish $(date -u +%FT%TZ)"
           ok=0
-          for i in 1 2 3 4 5 6; do
+          for i in 1 2 3 4 5 6 7 8; do
             git pull --rebase origin main && git push origin HEAD:main && ok=1 && break
             sleep 5
           done
@@ -61,7 +71,7 @@ jobs:
             exit 1
           fi
 
-      - name: Disable schedule when target reached
+      - name: Disable schedule when all platform targets reached
         if: always()
         continue-on-error: true
         env:
@@ -74,10 +84,12 @@ jobs:
               s = json.load(open('_backlinks/api_backlinks_state.json', encoding='utf-8'))
           except Exception:
               raise SystemExit(0)
-          print('progress', s.get('success', 0), '/', s.get('target', 10000))
-          if s.get('success', 0) >= s.get('target', 10000):
+          target = int(s.get('target_per_platform', 10000))
+          prog = {k: len(set(v.get('done', []))) for k, v in s.get('platforms', {}).items()}
+          print('progress_each', prog, 'target', target)
+          if prog and all(n >= target for n in prog.values()):
               subprocess.run(['gh', 'workflow', 'disable', 'api-backlinks.yml'], check=False)
-              print('target reached; schedule disabled')
+              print('all platform targets reached; schedule disabled')
           PY
 
       - name: Queue next batch
@@ -87,7 +99,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY2'
-          import json, os, subprocess, sys
+          import json, os, subprocess
           if not os.environ.get('GH_TOKEN'):
               print('BACKLINKS_DISPATCH_TOKEN missing; relying on schedule')
               raise SystemExit(0)
@@ -95,10 +107,12 @@ jobs:
               s = json.load(open('_backlinks/api_backlinks_state.json', encoding='utf-8'))
           except Exception:
               raise SystemExit(0)
-          if s.get('success', 0) >= s.get('target', 10000):
-              print('target reached; no next batch queued')
+          target = int(s.get('target_per_platform', 10000))
+          prog = {k: len(set(v.get('done', []))) for k, v in s.get('platforms', {}).items()}
+          if prog and all(n >= target for n in prog.values()):
+              print('all platform targets reached; no next batch queued', prog)
               raise SystemExit(0)
-          r = subprocess.run(['gh', 'workflow', 'run', 'api-backlinks.yml', '-f', 'max_pages=100'])
-          print('queued next batch rc=%s' % r.returncode)
+          r = subprocess.run(['gh', 'workflow', 'run', 'api-backlinks.yml', '--ref', 'main'])
+          print('queued next batch rc=%s progress=%s' % (r.returncode, prog))
           raise SystemExit(r.returncode)
           PY2

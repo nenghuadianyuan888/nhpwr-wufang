@@ -1,0 +1,106 @@
+name: glanote-backlinks-continuous
+
+on:
+  schedule:
+    # Fallback schedule. The workflow normally self-queues the next 10-page batch.
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: glanote-backlinks-continuous
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Publish glanote backlinks (10k campaign)
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 _src/scripts/api_backlinks_runner.py \
+            --platforms glanote \
+            --state _backlinks/glanote_state.json \
+            --results-prefix glanote_backlinks
+
+      - name: Commit state and results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _backlinks
+          if git diff --cached --quiet; then
+            echo "no state changes"
+            exit 0
+          fi
+          git commit -m "chore(glanote-backlinks): publish $(date -u +%FT%TZ)"
+          ok=0
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase origin main && git push origin HEAD:main && ok=1 && break
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then
+            echo "push failed after retries" >&2
+            exit 1
+          fi
+
+      - name: Disable schedule when glanote target reached
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          try:
+              s = json.load(open('_backlinks/glanote_state.json', encoding='utf-8'))
+          except Exception:
+              raise SystemExit(0)
+          target = int(s.get('target_per_platform', 10000))
+          ps = s.get('platforms', {}).get('glanote', {})
+          n = len(set(ps.get('done', [])))
+          print('glanote progress', n, '/', target)
+          if n >= target:
+              subprocess.run(['gh', 'workflow', 'disable', 'glanote-backlinks.yml'], check=False)
+              print('glanote target reached; schedule disabled')
+          PY
+
+      - name: Queue next batch
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.BACKLINKS_DISPATCH_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY2'
+          import json, os, subprocess
+          if not os.environ.get('GH_TOKEN'):
+              print('BACKLINKS_DISPATCH_TOKEN missing; relying on schedule')
+              raise SystemExit(0)
+          try:
+              s = json.load(open('_backlinks/glanote_state.json', encoding='utf-8'))
+          except Exception:
+              raise SystemExit(0)
+          target = int(s.get('target_per_platform', 10000))
+          ps = s.get('platforms', {}).get('glanote', {})
+          n = len(set(ps.get('done', [])))
+          if n >= target:
+              print('glanote target reached; no next batch queued', n)
+              raise SystemExit(0)
+          r = subprocess.run(['gh', 'workflow', 'run', 'glanote-backlinks.yml', '--ref', 'main'])
+          print('queued next glanote batch rc=%s progress=%s/%s' % (r.returncode, n, target))
+          raise SystemExit(r.returncode)
+          PY2
