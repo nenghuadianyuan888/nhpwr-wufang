@@ -6,27 +6,22 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
-      - name: Probe Write.as anonymous publish
+      - name: Inspect Write.as published page
         run: |
           python3 - <<'PY'
-          import json, time, urllib.request, urllib.error
-          data=json.dumps({"title":"Partial Discharge Free Variable Frequency Power Supply Test Guide","body":"Jinan Nenghua PD-free VFD: 10-300 kW, 0-800 V, 45-500 Hz, PD <= 10 pC.\n\n[Wufang PD-free VFD](https://wufang.nhpwr.com/)\n","font":"serif"}).encode()
-          req=urllib.request.Request("https://write.as/api/posts",data=data,headers={"Content-Type":"application/json","User-Agent":"Mozilla/5.0 (compatible; nenghua-probe/1.0)"})
-          try:
-              with urllib.request.urlopen(req,timeout=40) as r:
-                  body=r.read().decode("utf-8","replace"); print("STATUS",r.status,flush=True)
-          except urllib.error.HTTPError as e:
-              print("HTTPERR",e.code,e.read().decode("utf-8","replace")[:500]); raise SystemExit(0)
-          d=json.loads(body); print("KEYS",sorted(d.get("data",{}).keys()),flush=True); print("DATA",json.dumps(d.get("data"),ensure_ascii=False)[:1200],flush=True)
-          url=d.get("data",{}).get("url") or ("https://write.as/%s"%d.get("data",{}).get("id"))
-          print("TRYURL",url,flush=True); time.sleep(5)
-          for cand in [url, url+".md", "https://write.as/%s"%d["data"]["id"]]:
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(cand,headers={"User-Agent":"Mozilla/5.0"}),timeout=30) as r:
-                      html=r.read().decode("utf-8","replace")
-                  print("PAGE",cand,r.status,len(html),"noindex=",("noindex" in html.lower()),"nofollow=",("nofollow" in html.lower()),"site=",("wufang.nhpwr.com" in html),flush=True)
-              except urllib.error.HTTPError as e:
-                  print("PAGEERR",cand,e.code,flush=True)
+          import re, time, urllib.request, urllib.error
+          for u in ["https://write.as/mxv0l7etb2py4.md", "https://write.as/mxv0l7etb2py4", "https://write.as/mxv0l7etb2py4.md.md"]:
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=30) as r:
+                          html=r.read().decode("utf-8","replace"); print("PAGE",u,r.status,len(html),flush=True)
+                      print("ROBOTS",re.findall(r"<meta[^>]+robots[^>]+>",html,re.I)[:2],flush=True)
+                      print("CANON",re.findall(r"<link[^>]+canonical[^>]+>",html,re.I)[:2],flush=True)
+                      for m in re.finditer(r"<a[^>]*wufang\.nhpwr\.com[^>]*>",html,re.I): print("ANCHOR",m.group(0),flush=True)
+                      i=html.find("wufang.nhpwr.com"); print("CTX",html[max(0,i-250):i+200].replace("\n"," ")[:450] if i>=0 else "NONE",flush=True)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("PAGEERR",u,e.code,"attempt",attempt,flush=True); time.sleep(6)
           PY
