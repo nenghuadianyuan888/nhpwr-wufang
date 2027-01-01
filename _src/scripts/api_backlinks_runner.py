@@ -5,11 +5,15 @@
 Maps the 10,000 deterministic long-tail articles in _src/mass_articles.py to
 public third-party pages. Telegraph-compatible pages are published on
 telegra.ph and graph.org; additional platforms are glanote.com (indexable,
-nofollow anchor), write.as (anonymous post, nofollow ugc anchor) and notes.io
-(index/follow page with naked URL text mention). Each page contains the
-article summary, sections, FAQ and links back to the site (article, product,
-solution, homepage). State is persisted in _backlinks/api_backlinks_state.json
-so GitHub Actions can continue until 10,000 pages have been published.
+nofollow anchor) and notes.io (index/follow page with naked URL text mention).
+Each page contains the article summary, sections, FAQ and links back to the
+site (article, product, solution, homepage). State is persisted in
+_backlinks/api_backlinks_state.json so GitHub Actions can continue until
+10,000 pages have been published.
+
+write.as was also probed successfully in Actions with a short English test,
+but its API returns data.id=contentisblocked for the Chinese article bodies, so
+it is not used for this campaign.
 
 No access tokens are persisted: each run creates a fresh Telegraph/graph.org
 account and discards the token after publishing. Other platforms accept
@@ -38,7 +42,7 @@ TARGET = 10000
 STATE_DIR = os.path.join(ROOT, "_backlinks")
 STATE_PATH = os.path.join(STATE_DIR, "api_backlinks_state.json")
 RESULTS_DIR = os.path.join(STATE_DIR, "results")
-ALL_PLATFORMS = ["telegra.ph", "graph.org", "notes.io", "glanote", "write.as"]
+ALL_PLATFORMS = ["telegra.ph", "graph.org", "notes.io", "glanote"]
 API_BASE = {
     "telegra.ph": "https://api.telegra.ph",
     "graph.org": "https://api.graph.org",
@@ -47,16 +51,16 @@ LINK_TYPES = {
     "telegra.ph": "nofollow_anchor",
     "graph.org": "nofollow_anchor",
     "glanote": "nofollow_anchor",
-    "write.as": "nofollow_anchor",
     "notes.io": "text_mention",
 }
 GLANOTE_API = "https://glanote.com/api/articles"
-WRITEAS_API = "https://write.as/api/posts"
 NOTES_API = "https://notes.io/short.php"
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
 # Per-run soft caps. Distribution over one full 100-page batch is:
-# telegra 42, graph 23, notes.io 18, glanote 10, write.as 7.
-SOFT_CAPS_100 = {"notes.io": 18, "glanote": 10, "write.as": 7}
+# telegra 49, graph 23, notes.io 18, glanote 10.
+# write.as was probed in Actions but returns data.id=contentisblocked for
+# Chinese article bodies, so it is intentionally excluded.
+SOFT_CAPS_100 = {"notes.io": 18, "glanote": 10}
 BJ = datetime.timezone(datetime.timedelta(hours=8))
 
 
@@ -224,25 +228,6 @@ def create_glanote(article):
     return url
 
 
-def create_writeas(article):
-    r = http_json(WRITEAS_API, {
-        "title": article["title"][:120],
-        "body": build_markdown(article),
-        "font": "serif",
-    }, timeout=60, headers={"User-Agent": BROWSER_UA})
-    if int(r.get("code", 0)) != 201:
-        raise RuntimeError("write.as unexpected response: %s" % str(r)[:200])
-    d = r.get("data") or {}
-    pid = str(d.get("id") or "").strip()
-    url = str(d.get("url") or "").strip()
-    if pid:
-        # API returns the .md variant; the canonical public page is write.as/<id>.
-        return "https://write.as/%s" % pid
-    if url:
-        return url
-    raise RuntimeError("write.as response missing id/url")
-
-
 def create_notesio(article):
     data = urllib.parse.urlencode({"txt": build_plain(article)}, encoding="utf-8").encode("utf-8")
     req = urllib.request.Request(NOTES_API, data=data, headers={
@@ -270,8 +255,6 @@ def create_page(platform, token, article):
         return create_telegraph_page(platform, token, article)
     if platform == "glanote":
         return create_glanote(article)
-    if platform == "write.as":
-        return create_writeas(article)
     if platform == "notes.io":
         return create_notesio(article)
     raise RuntimeError("unknown platform: %s" % platform)
@@ -280,15 +263,13 @@ def create_page(platform, token, article):
 def preferred_platform(idx):
     """Deterministic platform mix over each block of 100 articles."""
     b = idx % 100
-    if b < 42:
+    if b < 49:
         return "telegra.ph"
-    if b < 65:
+    if b < 72:
         return "graph.org"
-    if b < 83:
+    if b < 90:
         return "notes.io"
-    if b < 93:
-        return "glanote"
-    return "write.as"
+    return "glanote"
 
 
 def soft_caps(batch_size):
@@ -300,7 +281,6 @@ def soft_caps(batch_size):
     return {
         "notes.io": max(1, int(round(batch_size * 0.18))),
         "glanote": max(1, int(round(batch_size * 0.10))),
-        "write.as": max(1, int(round(batch_size * 0.07))),
     }
 
 

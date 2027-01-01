@@ -2,3 +2,5 @@ _src/state/
 _src/__pycache__/
 _site/
 _src/assets_src/
+__pycache__/
+*.pyc
