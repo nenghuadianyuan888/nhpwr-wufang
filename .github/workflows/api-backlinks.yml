@@ -77,3 +77,26 @@ jobs:
               subprocess.run(['gh', 'workflow', 'disable', 'api-backlinks.yml'], check=False)
               print('target reached; schedule disabled')
           PY
+
+      - name: Queue next batch
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.BACKLINKS_DISPATCH_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY2'
+          import json, os, subprocess, sys
+          if not os.environ.get('GH_TOKEN'):
+              print('BACKLINKS_DISPATCH_TOKEN missing; relying on schedule')
+              raise SystemExit(0)
+          try:
+              s = json.load(open('_backlinks/api_backlinks_state.json', encoding='utf-8'))
+          except Exception:
+              raise SystemExit(0)
+          if s.get('success', 0) >= s.get('target', 10000):
+              print('target reached; no next batch queued')
+              raise SystemExit(0)
+          r = subprocess.run(['gh', 'workflow', 'run', 'api-backlinks.yml', '-f', 'max_pages=100'])
+          print('queued next batch rc=%s' % r.returncode)
+          raise SystemExit(r.returncode)
+          PY2
