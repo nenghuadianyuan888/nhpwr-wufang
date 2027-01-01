@@ -10,6 +10,7 @@ unique page for all 10,000 articles.
 Platforms:
   telegra.ph / graph.org : Telegraph-compatible pages, nofollow anchor
   notes.io               : indexable page, naked URL text mention
+  envs.sh                : indexable plain-text page, naked URL text mention
   glanote.com            : indexable page, nofollow anchor (10/run soft cap)
 
 Usage:
@@ -52,6 +53,7 @@ LINK_TYPES = {
     "graph.org": "nofollow_anchor",
     "glanote": "nofollow_anchor",
     "notes.io": "text_mention",
+    "envs.sh": "text_mention",
 }
 # Per-run caps chosen to respect platform rate limits and stay well inside the
 # GitHub Actions job timeout. Each platform still has its own 10,000 target.
@@ -59,10 +61,12 @@ PLATFORM_CAPS = {
     "telegra.ph": 220,
     "graph.org": 80,
     "notes.io": 80,
+    "envs.sh": 80,
     "glanote": 10,
 }
 GLANOTE_API = "https://glanote.com/api/articles"
 NOTES_API = "https://notes.io/short.php"
+ENVS_API = "https://envs.sh"
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
 BJ = datetime.timezone(datetime.timedelta(hours=8))
 RATE_LIMIT_RE = re.compile(r"HTTP (429|529|503)|FLOOD_WAIT|rate.?limit|too many", re.I)
@@ -254,6 +258,36 @@ def create_notesio(article):
     return "https://notes.io/" + m.group(1)
 
 
+
+
+def create_envs(article):
+    text = build_plain(article)
+    boundary = "----nenghua-envs-%s" % int(time.time() * 1000)
+    filename = "wufang-%s.txt" % article["slug"][:80]
+    body = bytearray()
+    body.extend(("--%s\r\n" % boundary).encode())
+    body.extend(('Content-Disposition: form-data; name="file"; filename="%s"\r\n' % filename).encode())
+    body.extend(b"Content-Type: text/plain; charset=utf-8\r\n\r\n")
+    body.extend(text.encode("utf-8"))
+    body.extend(("\r\n--%s--\r\n" % boundary).encode())
+    req = urllib.request.Request(ENVS_API, data=bytes(body), headers={
+        "Content-Type": "multipart/form-data; boundary=%s" % boundary,
+        "User-Agent": BROWSER_UA,
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            out = r.read().decode("utf-8", "replace").strip()
+    except urllib.error.HTTPError as e:
+        err = e.read().decode("utf-8", "replace")[:200]
+        raise RuntimeError("HTTP %s: %s" % (e.code, err))
+    if "envs.sh/" not in out:
+        raise RuntimeError("envs.sh response missing url: %s" % out[:200])
+    m = re.search(r"https://envs\.sh/[A-Za-z0-9._-]+", out)
+    if not m:
+        raise RuntimeError("envs.sh url parse failed: %s" % out[:200])
+    return m.group(0)
+
+
 def create_page(platform, token, article):
     if platform in API_BASE:
         return create_telegraph_page(platform, token, article)
@@ -261,6 +295,8 @@ def create_page(platform, token, article):
         return create_glanote(article)
     if platform == "notes.io":
         return create_notesio(article)
+    if platform == "envs.sh":
+        return create_envs(article)
     raise RuntimeError("unknown platform: %s" % platform)
 
 

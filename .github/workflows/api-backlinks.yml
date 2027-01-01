@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       caps:
-        description: 'Optional per-run cap override, e.g. telegra.ph=2,graph.org=2,notes.io=2'
+        description: 'Optional per-run cap override, e.g. telegra.ph=2,graph.org=2,notes.io=2,envs.sh=2'
         required: false
         default: ''
 
@@ -39,13 +39,13 @@ jobs:
         run: |
           if [ -n "$CAPS" ]; then
             python3 _src/scripts/api_backlinks_runner.py \
-              --platforms telegra.ph,graph.org,notes.io \
+              --platforms telegra.ph,graph.org,notes.io,envs.sh \
               --state _backlinks/api_backlinks_state.json \
               --results-prefix api_backlinks \
               --caps "$CAPS"
           else
             python3 _src/scripts/api_backlinks_runner.py \
-              --platforms telegra.ph,graph.org,notes.io \
+              --platforms telegra.ph,graph.org,notes.io,envs.sh \
               --state _backlinks/api_backlinks_state.json \
               --results-prefix api_backlinks
           fi
