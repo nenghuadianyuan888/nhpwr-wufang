@@ -1,7 +1,7 @@
 {
  "target_per_platform": 10000,
  "started_at": "2027-01-01T10:20:00+08:00",
- "updated_at": "2027-01-02T03:55:59+08:00",
+ "updated_at": "2027-01-02T03:56:13+08:00",
  "platforms": {
   "glanote": {
    "target": 10000,
