@@ -1,0 +1,1602 @@
+[
+ {
+  "index": 13843,
+  "slug": "a03843-power-cable-35kv-100kw-cable",
+  "title": "35kV电力电缆试验：100kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/XIPERUnr.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03843-power-cable-35kv-100kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:04+08:00"
+ },
+ {
+  "index": 13844,
+  "slug": "a03844-power-cable-35kv-100kw-protection",
+  "title": "35kV电力电缆试验用100kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/6YsZYIIn.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03844-power-cable-35kv-100kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:06+08:00"
+ },
+ {
+  "index": 13845,
+  "slug": "a03845-power-cable-35kv-100kw-maintenance",
+  "title": "35kV电力电缆工位100kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/69OdbGe0.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03845-power-cable-35kv-100kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:07+08:00"
+ },
+ {
+  "index": 13846,
+  "slug": "a03846-power-cable-35kv-100kw-supply",
+  "title": "35kV电力电缆现场试验：100kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/cwzL1Ql5.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03846-power-cable-35kv-100kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:09+08:00"
+ },
+ {
+  "index": 13847,
+  "slug": "a03847-power-cable-35kv-100kw-acceptance",
+  "title": "35kV电力电缆用100kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Ppi9bLyN.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03847-power-cable-35kv-100kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:10+08:00"
+ },
+ {
+  "index": 13848,
+  "slug": "a03848-power-cable-35kv-100kw-install",
+  "title": "35kV电力电缆试验室100kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/0S3br9Bh.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03848-power-cable-35kv-100kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:12+08:00"
+ },
+ {
+  "index": 13849,
+  "slug": "a03849-power-cable-35kv-150kw-selection",
+  "title": "35kV电力电缆用150kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/TuxWK7G9.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03849-power-cable-35kv-150kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:13+08:00"
+ },
+ {
+  "index": 13850,
+  "slug": "a03850-power-cable-35kv-150kw-capacity",
+  "title": "35kV电力电缆试验容量计算与150kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/TKml5ztx.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03850-power-cable-35kv-150kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:15+08:00"
+ },
+ {
+  "index": 13851,
+  "slug": "a03851-power-cable-35kv-150kw-induced",
+  "title": "35kV电力电缆感应耐压试验用150kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ZRfuSD3q.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03851-power-cable-35kv-150kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:16+08:00"
+ },
+ {
+  "index": 13852,
+  "slug": "a03852-power-cable-35kv-150kw-pd",
+  "title": "35kV电力电缆局部放电试验：150kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/EsfgNG1q.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03852-power-cable-35kv-150kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:18+08:00"
+ },
+ {
+  "index": 13853,
+  "slug": "a03853-power-cable-35kv-150kw-wiring",
+  "title": "35kV电力电缆试验接线：150kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/sS9nN7ki.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03853-power-cable-35kv-150kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:19+08:00"
+ },
+ {
+  "index": 13854,
+  "slug": "a03854-power-cable-35kv-150kw-price",
+  "title": "35kV电力电缆用150kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/laIQkx3d.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03854-power-cable-35kv-150kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:21+08:00"
+ },
+ {
+  "index": 13855,
+  "slug": "a03855-power-cable-35kv-150kw-manufacturer",
+  "title": "35kV电力电缆无局放变频电源（150kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/E6aoCOfA.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03855-power-cable-35kv-150kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:22+08:00"
+ },
+ {
+  "index": 13856,
+  "slug": "a03856-power-cable-35kv-150kw-trouble",
+  "title": "35kV电力电缆试验中150kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/sisUoxKO.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03856-power-cable-35kv-150kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:24+08:00"
+ },
+ {
+  "index": 13857,
+  "slug": "a03857-power-cable-35kv-150kw-compare",
+  "title": "35kV电力电缆试验：150kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Uod08N9X.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03857-power-cable-35kv-150kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:25+08:00"
+ },
+ {
+  "index": 13858,
+  "slug": "a03858-power-cable-35kv-150kw-frequency",
+  "title": "35kV电力电缆试验频率选择与150kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Z1E8k3Di.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03858-power-cable-35kv-150kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:27+08:00"
+ },
+ {
+  "index": 13859,
+  "slug": "a03859-power-cable-35kv-150kw-cable",
+  "title": "35kV电力电缆试验：150kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/El65sxGg.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03859-power-cable-35kv-150kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:28+08:00"
+ },
+ {
+  "index": 13860,
+  "slug": "a03860-power-cable-35kv-150kw-protection",
+  "title": "35kV电力电缆试验用150kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Cln9C2vV.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03860-power-cable-35kv-150kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:30+08:00"
+ },
+ {
+  "index": 13861,
+  "slug": "a03861-power-cable-35kv-150kw-maintenance",
+  "title": "35kV电力电缆工位150kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/W43OmsqI.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03861-power-cable-35kv-150kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:31+08:00"
+ },
+ {
+  "index": 13862,
+  "slug": "a03862-power-cable-35kv-150kw-supply",
+  "title": "35kV电力电缆现场试验：150kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/RXWwSRYi.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03862-power-cable-35kv-150kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:33+08:00"
+ },
+ {
+  "index": 13863,
+  "slug": "a03863-power-cable-35kv-150kw-acceptance",
+  "title": "35kV电力电缆用150kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/WLtYB4FB.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03863-power-cable-35kv-150kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:34+08:00"
+ },
+ {
+  "index": 13864,
+  "slug": "a03864-power-cable-35kv-150kw-install",
+  "title": "35kV电力电缆试验室150kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VEQahxcq.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03864-power-cable-35kv-150kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:36+08:00"
+ },
+ {
+  "index": 13865,
+  "slug": "a03865-power-cable-35kv-200kw-selection",
+  "title": "35kV电力电缆用200kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/MVTelLzo.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03865-power-cable-35kv-200kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:37+08:00"
+ },
+ {
+  "index": 13866,
+  "slug": "a03866-power-cable-35kv-200kw-capacity",
+  "title": "35kV电力电缆试验容量计算与200kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/SpV2ymNF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03866-power-cable-35kv-200kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:39+08:00"
+ },
+ {
+  "index": 13867,
+  "slug": "a03867-power-cable-35kv-200kw-induced",
+  "title": "35kV电力电缆感应耐压试验用200kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/3jii5aIm.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03867-power-cable-35kv-200kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:40+08:00"
+ },
+ {
+  "index": 13868,
+  "slug": "a03868-power-cable-35kv-200kw-pd",
+  "title": "35kV电力电缆局部放电试验：200kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/j8HaWWK0.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03868-power-cable-35kv-200kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:42+08:00"
+ },
+ {
+  "index": 13869,
+  "slug": "a03869-power-cable-35kv-200kw-wiring",
+  "title": "35kV电力电缆试验接线：200kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/I413TuVF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03869-power-cable-35kv-200kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:43+08:00"
+ },
+ {
+  "index": 13870,
+  "slug": "a03870-power-cable-35kv-200kw-price",
+  "title": "35kV电力电缆用200kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/rN970LHF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03870-power-cable-35kv-200kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:45+08:00"
+ },
+ {
+  "index": 13871,
+  "slug": "a03871-power-cable-35kv-200kw-manufacturer",
+  "title": "35kV电力电缆无局放变频电源（200kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/UoMPvmLP.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03871-power-cable-35kv-200kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:46+08:00"
+ },
+ {
+  "index": 13872,
+  "slug": "a03872-power-cable-35kv-200kw-trouble",
+  "title": "35kV电力电缆试验中200kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/8vWUFdZA.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03872-power-cable-35kv-200kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:48+08:00"
+ },
+ {
+  "index": 13873,
+  "slug": "a03873-power-cable-35kv-200kw-resonance",
+  "title": "35kV电力电缆串联谐振：200kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/KLV4KZzC.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03873-power-cable-35kv-200kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:49+08:00"
+ },
+ {
+  "index": 13874,
+  "slug": "a03874-power-cable-35kv-200kw-compare",
+  "title": "35kV电力电缆试验：200kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/iRVkI651.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03874-power-cable-35kv-200kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:50+08:00"
+ },
+ {
+  "index": 13875,
+  "slug": "a03875-power-cable-35kv-200kw-frequency",
+  "title": "35kV电力电缆试验频率选择与200kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/qPbLuhPy.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03875-power-cable-35kv-200kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:52+08:00"
+ },
+ {
+  "index": 13876,
+  "slug": "a03876-power-cable-35kv-200kw-cable",
+  "title": "35kV电力电缆试验：200kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Rv8wSUpA.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03876-power-cable-35kv-200kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:53+08:00"
+ },
+ {
+  "index": 13877,
+  "slug": "a03877-power-cable-35kv-200kw-protection",
+  "title": "35kV电力电缆试验用200kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/EqDcoPnP.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03877-power-cable-35kv-200kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:55+08:00"
+ },
+ {
+  "index": 13878,
+  "slug": "a03878-power-cable-35kv-200kw-maintenance",
+  "title": "35kV电力电缆工位200kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/iXVvaBkw.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03878-power-cable-35kv-200kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:56+08:00"
+ },
+ {
+  "index": 13879,
+  "slug": "a03879-power-cable-35kv-200kw-acceptance",
+  "title": "35kV电力电缆用200kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/acrKjnu3.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03879-power-cable-35kv-200kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:58+08:00"
+ },
+ {
+  "index": 13880,
+  "slug": "a03880-power-cable-35kv-200kw-install",
+  "title": "35kV电力电缆试验室200kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/5LJnlm4u.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03880-power-cable-35kv-200kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:34:59+08:00"
+ },
+ {
+  "index": 13881,
+  "slug": "a03881-power-cable-35kv-300kw-selection",
+  "title": "35kV电力电缆用300kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/BYuInqUW.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03881-power-cable-35kv-300kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:01+08:00"
+ },
+ {
+  "index": 13882,
+  "slug": "a03882-power-cable-35kv-300kw-capacity",
+  "title": "35kV电力电缆试验容量计算与300kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/GzQFReqd.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03882-power-cable-35kv-300kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:02+08:00"
+ },
+ {
+  "index": 13883,
+  "slug": "a03883-power-cable-35kv-300kw-induced",
+  "title": "35kV电力电缆感应耐压试验用300kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/td8p2fMc.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03883-power-cable-35kv-300kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:04+08:00"
+ },
+ {
+  "index": 13884,
+  "slug": "a03884-power-cable-35kv-300kw-pd",
+  "title": "35kV电力电缆局部放电试验：300kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/CtQNB4ah.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03884-power-cable-35kv-300kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:05+08:00"
+ },
+ {
+  "index": 13885,
+  "slug": "a03885-power-cable-35kv-300kw-wiring",
+  "title": "35kV电力电缆试验接线：300kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/0jI1XSQJ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03885-power-cable-35kv-300kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:07+08:00"
+ },
+ {
+  "index": 13886,
+  "slug": "a03886-power-cable-35kv-300kw-price",
+  "title": "35kV电力电缆用300kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/RThFXdjr.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03886-power-cable-35kv-300kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:08+08:00"
+ },
+ {
+  "index": 13887,
+  "slug": "a03887-power-cable-35kv-300kw-manufacturer",
+  "title": "35kV电力电缆无局放变频电源（300kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/8gqa9xEU.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03887-power-cable-35kv-300kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:09+08:00"
+ },
+ {
+  "index": 13888,
+  "slug": "a03888-power-cable-35kv-300kw-trouble",
+  "title": "35kV电力电缆试验中300kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/3FJ1HBOa.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03888-power-cable-35kv-300kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:11+08:00"
+ },
+ {
+  "index": 13889,
+  "slug": "a03889-power-cable-35kv-300kw-resonance",
+  "title": "35kV电力电缆串联谐振：300kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/wKs0aLYo.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03889-power-cable-35kv-300kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:12+08:00"
+ },
+ {
+  "index": 13890,
+  "slug": "a03890-power-cable-35kv-300kw-compare",
+  "title": "35kV电力电缆试验：300kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/BQLKHg8G.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03890-power-cable-35kv-300kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:14+08:00"
+ },
+ {
+  "index": 13891,
+  "slug": "a03891-power-cable-35kv-300kw-frequency",
+  "title": "35kV电力电缆试验频率选择与300kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ykFtoVub.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03891-power-cable-35kv-300kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:15+08:00"
+ },
+ {
+  "index": 13892,
+  "slug": "a03892-power-cable-35kv-300kw-cable",
+  "title": "35kV电力电缆试验：300kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/hvxqii0e.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03892-power-cable-35kv-300kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:17+08:00"
+ },
+ {
+  "index": 13893,
+  "slug": "a03893-power-cable-35kv-300kw-protection",
+  "title": "35kV电力电缆试验用300kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/HlSebxud.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03893-power-cable-35kv-300kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:18+08:00"
+ },
+ {
+  "index": 13894,
+  "slug": "a03894-power-cable-35kv-300kw-maintenance",
+  "title": "35kV电力电缆工位300kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/a49Wqbjc.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03894-power-cable-35kv-300kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:20+08:00"
+ },
+ {
+  "index": 13895,
+  "slug": "a03895-power-cable-35kv-300kw-supply",
+  "title": "35kV电力电缆现场试验：300kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/RhB2YAMt.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03895-power-cable-35kv-300kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:21+08:00"
+ },
+ {
+  "index": 13896,
+  "slug": "a03896-power-cable-35kv-300kw-acceptance",
+  "title": "35kV电力电缆用300kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/eqHTW20A.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03896-power-cable-35kv-300kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:23+08:00"
+ },
+ {
+  "index": 13897,
+  "slug": "a03897-power-cable-35kv-300kw-install",
+  "title": "35kV电力电缆试验室300kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/AbHq4D9u.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03897-power-cable-35kv-300kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:24+08:00"
+ },
+ {
+  "index": 13898,
+  "slug": "a03898-power-cable-66kv-10kw-selection",
+  "title": "66kV电力电缆用10kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/z5FR6kl3.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03898-power-cable-66kv-10kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:26+08:00"
+ },
+ {
+  "index": 13899,
+  "slug": "a03899-power-cable-66kv-10kw-capacity",
+  "title": "66kV电力电缆试验容量计算与10kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/r6DMcmEm.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03899-power-cable-66kv-10kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:27+08:00"
+ },
+ {
+  "index": 13900,
+  "slug": "a03900-power-cable-66kv-10kw-pd",
+  "title": "66kV电力电缆局部放电试验：10kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/W0iFuOm2.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03900-power-cable-66kv-10kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:28+08:00"
+ },
+ {
+  "index": 13901,
+  "slug": "a03901-power-cable-66kv-10kw-wiring",
+  "title": "66kV电力电缆试验接线：10kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/yPn13nKH.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03901-power-cable-66kv-10kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:30+08:00"
+ },
+ {
+  "index": 13902,
+  "slug": "a03902-power-cable-66kv-10kw-price",
+  "title": "66kV电力电缆用10kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/xjLPGA44.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03902-power-cable-66kv-10kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:31+08:00"
+ },
+ {
+  "index": 13903,
+  "slug": "a03903-power-cable-66kv-10kw-manufacturer",
+  "title": "66kV电力电缆无局放变频电源（10kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/YCIowYLP.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03903-power-cable-66kv-10kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:33+08:00"
+ },
+ {
+  "index": 13904,
+  "slug": "a03904-power-cable-66kv-10kw-trouble",
+  "title": "66kV电力电缆试验中10kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/MUatuzJ7.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03904-power-cable-66kv-10kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:34+08:00"
+ },
+ {
+  "index": 13905,
+  "slug": "a03905-power-cable-66kv-10kw-resonance",
+  "title": "66kV电力电缆串联谐振：10kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/f8b91cZ9.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03905-power-cable-66kv-10kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:36+08:00"
+ },
+ {
+  "index": 13906,
+  "slug": "a03906-power-cable-66kv-10kw-compare",
+  "title": "66kV电力电缆试验：10kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/bkCEbCin.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03906-power-cable-66kv-10kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:37+08:00"
+ },
+ {
+  "index": 13907,
+  "slug": "a03907-power-cable-66kv-10kw-frequency",
+  "title": "66kV电力电缆试验频率选择与10kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ZcnNW3bv.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03907-power-cable-66kv-10kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:39+08:00"
+ },
+ {
+  "index": 13908,
+  "slug": "a03908-power-cable-66kv-10kw-cable",
+  "title": "66kV电力电缆试验：10kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Sz4HzCaW.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03908-power-cable-66kv-10kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:40+08:00"
+ },
+ {
+  "index": 13909,
+  "slug": "a03909-power-cable-66kv-10kw-protection",
+  "title": "66kV电力电缆试验用10kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/pLgq8Jge.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03909-power-cable-66kv-10kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:42+08:00"
+ },
+ {
+  "index": 13910,
+  "slug": "a03910-power-cable-66kv-10kw-maintenance",
+  "title": "66kV电力电缆工位10kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/5xyFeojR.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03910-power-cable-66kv-10kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:43+08:00"
+ },
+ {
+  "index": 13911,
+  "slug": "a03911-power-cable-66kv-10kw-supply",
+  "title": "66kV电力电缆现场试验：10kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/N7JJahI2.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03911-power-cable-66kv-10kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:45+08:00"
+ },
+ {
+  "index": 13912,
+  "slug": "a03912-power-cable-66kv-10kw-acceptance",
+  "title": "66kV电力电缆用10kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/pDaNrVIz.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03912-power-cable-66kv-10kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:46+08:00"
+ },
+ {
+  "index": 13913,
+  "slug": "a03913-power-cable-66kv-10kw-install",
+  "title": "66kV电力电缆试验室10kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/iBR9xp7f.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03913-power-cable-66kv-10kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:47+08:00"
+ },
+ {
+  "index": 13914,
+  "slug": "a03914-power-cable-66kv-20kw-selection",
+  "title": "66kV电力电缆用20kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VqGn9RNE.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03914-power-cable-66kv-20kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:49+08:00"
+ },
+ {
+  "index": 13915,
+  "slug": "a03915-power-cable-66kv-20kw-capacity",
+  "title": "66kV电力电缆试验容量计算与20kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Hpay85pI.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03915-power-cable-66kv-20kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:50+08:00"
+ },
+ {
+  "index": 13916,
+  "slug": "a03916-power-cable-66kv-20kw-induced",
+  "title": "66kV电力电缆感应耐压试验用20kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ySsv6i2p.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03916-power-cable-66kv-20kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:52+08:00"
+ },
+ {
+  "index": 13917,
+  "slug": "a03917-power-cable-66kv-20kw-pd",
+  "title": "66kV电力电缆局部放电试验：20kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/JqNA9v4L.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03917-power-cable-66kv-20kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:53+08:00"
+ },
+ {
+  "index": 13918,
+  "slug": "a03918-power-cable-66kv-20kw-wiring",
+  "title": "66kV电力电缆试验接线：20kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/nMehG6Zn.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03918-power-cable-66kv-20kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:55+08:00"
+ },
+ {
+  "index": 13919,
+  "slug": "a03919-power-cable-66kv-20kw-price",
+  "title": "66kV电力电缆用20kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/E136hci2.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03919-power-cable-66kv-20kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:56+08:00"
+ },
+ {
+  "index": 13920,
+  "slug": "a03920-power-cable-66kv-20kw-manufacturer",
+  "title": "66kV电力电缆无局放变频电源（20kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/5XQeaI38.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03920-power-cable-66kv-20kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:58+08:00"
+ },
+ {
+  "index": 13921,
+  "slug": "a03921-power-cable-66kv-20kw-resonance",
+  "title": "66kV电力电缆串联谐振：20kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Sriltyja.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03921-power-cable-66kv-20kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:35:59+08:00"
+ },
+ {
+  "index": 13922,
+  "slug": "a03922-power-cable-66kv-20kw-compare",
+  "title": "66kV电力电缆试验：20kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/GIb0KxNL.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03922-power-cable-66kv-20kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:01+08:00"
+ },
+ {
+  "index": 13923,
+  "slug": "a03923-power-cable-66kv-20kw-frequency",
+  "title": "66kV电力电缆试验频率选择与20kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/hE74N45o.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03923-power-cable-66kv-20kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:02+08:00"
+ },
+ {
+  "index": 13924,
+  "slug": "a03924-power-cable-66kv-20kw-cable",
+  "title": "66kV电力电缆试验：20kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/fVGHez3x.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03924-power-cable-66kv-20kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:03+08:00"
+ },
+ {
+  "index": 13925,
+  "slug": "a03925-power-cable-66kv-20kw-protection",
+  "title": "66kV电力电缆试验用20kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/tqOvLbx7.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03925-power-cable-66kv-20kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:05+08:00"
+ },
+ {
+  "index": 13926,
+  "slug": "a03926-power-cable-66kv-20kw-maintenance",
+  "title": "66kV电力电缆工位20kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/1Q5CXlwF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03926-power-cable-66kv-20kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:06+08:00"
+ },
+ {
+  "index": 13927,
+  "slug": "a03927-power-cable-66kv-20kw-supply",
+  "title": "66kV电力电缆现场试验：20kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Br9KOT6N.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03927-power-cable-66kv-20kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:08+08:00"
+ },
+ {
+  "index": 13928,
+  "slug": "a03928-power-cable-66kv-20kw-acceptance",
+  "title": "66kV电力电缆用20kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/lVD3VGyM.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03928-power-cable-66kv-20kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:09+08:00"
+ },
+ {
+  "index": 13929,
+  "slug": "a03929-power-cable-66kv-20kw-install",
+  "title": "66kV电力电缆试验室20kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/m1IyI5XX.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03929-power-cable-66kv-20kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:11+08:00"
+ },
+ {
+  "index": 13930,
+  "slug": "a03930-power-cable-66kv-30kw-selection",
+  "title": "66kV电力电缆用30kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/FG95yuEu.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03930-power-cable-66kv-30kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:12+08:00"
+ },
+ {
+  "index": 13931,
+  "slug": "a03931-power-cable-66kv-30kw-capacity",
+  "title": "66kV电力电缆试验容量计算与30kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/iu0Kk0Sj.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03931-power-cable-66kv-30kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:14+08:00"
+ },
+ {
+  "index": 13932,
+  "slug": "a03932-power-cable-66kv-30kw-induced",
+  "title": "66kV电力电缆感应耐压试验用30kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/tBYQ9dTN.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03932-power-cable-66kv-30kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:15+08:00"
+ },
+ {
+  "index": 13933,
+  "slug": "a03933-power-cable-66kv-30kw-pd",
+  "title": "66kV电力电缆局部放电试验：30kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/DLkJVgdx.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03933-power-cable-66kv-30kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:17+08:00"
+ },
+ {
+  "index": 13934,
+  "slug": "a03934-power-cable-66kv-30kw-wiring",
+  "title": "66kV电力电缆试验接线：30kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/qW2ootyM.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03934-power-cable-66kv-30kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:18+08:00"
+ },
+ {
+  "index": 13935,
+  "slug": "a03935-power-cable-66kv-30kw-price",
+  "title": "66kV电力电缆用30kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/cjx8FtjF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03935-power-cable-66kv-30kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:19+08:00"
+ },
+ {
+  "index": 13936,
+  "slug": "a03936-power-cable-66kv-30kw-manufacturer",
+  "title": "66kV电力电缆无局放变频电源（30kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/rNxwypf5.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03936-power-cable-66kv-30kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:21+08:00"
+ },
+ {
+  "index": 13937,
+  "slug": "a03937-power-cable-66kv-30kw-trouble",
+  "title": "66kV电力电缆试验中30kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/FtTMmVua.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03937-power-cable-66kv-30kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:22+08:00"
+ },
+ {
+  "index": 13938,
+  "slug": "a03938-power-cable-66kv-30kw-resonance",
+  "title": "66kV电力电缆串联谐振：30kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/QbrktYeq.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03938-power-cable-66kv-30kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:24+08:00"
+ },
+ {
+  "index": 13939,
+  "slug": "a03939-power-cable-66kv-30kw-compare",
+  "title": "66kV电力电缆试验：30kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/PmBJCQKD.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03939-power-cable-66kv-30kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:25+08:00"
+ },
+ {
+  "index": 13940,
+  "slug": "a03940-power-cable-66kv-30kw-frequency",
+  "title": "66kV电力电缆试验频率选择与30kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/5X5AonoU.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03940-power-cable-66kv-30kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:27+08:00"
+ },
+ {
+  "index": 13941,
+  "slug": "a03941-power-cable-66kv-30kw-cable",
+  "title": "66kV电力电缆试验：30kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/xZYvBt68.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03941-power-cable-66kv-30kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:28+08:00"
+ },
+ {
+  "index": 13942,
+  "slug": "a03942-power-cable-66kv-30kw-maintenance",
+  "title": "66kV电力电缆工位30kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/W7Q3aeVC.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03942-power-cable-66kv-30kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:30+08:00"
+ },
+ {
+  "index": 13943,
+  "slug": "a03943-power-cable-66kv-30kw-supply",
+  "title": "66kV电力电缆现场试验：30kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/UTPPCiuG.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03943-power-cable-66kv-30kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:31+08:00"
+ },
+ {
+  "index": 13944,
+  "slug": "a03944-power-cable-66kv-30kw-acceptance",
+  "title": "66kV电力电缆用30kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/2xC6AMpv.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03944-power-cable-66kv-30kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:32+08:00"
+ },
+ {
+  "index": 13945,
+  "slug": "a03945-power-cable-66kv-30kw-install",
+  "title": "66kV电力电缆试验室30kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/YF4xlj0J.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03945-power-cable-66kv-30kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:34+08:00"
+ },
+ {
+  "index": 13946,
+  "slug": "a03946-power-cable-66kv-50kw-selection",
+  "title": "66kV电力电缆用50kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/dUKVKFHX.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03946-power-cable-66kv-50kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:36+08:00"
+ },
+ {
+  "index": 13947,
+  "slug": "a03947-power-cable-66kv-50kw-capacity",
+  "title": "66kV电力电缆试验容量计算与50kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/qE975qRC.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03947-power-cable-66kv-50kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:37+08:00"
+ },
+ {
+  "index": 13948,
+  "slug": "a03948-power-cable-66kv-50kw-induced",
+  "title": "66kV电力电缆感应耐压试验用50kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/pJZPBUE9.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03948-power-cable-66kv-50kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:38+08:00"
+ },
+ {
+  "index": 13949,
+  "slug": "a03949-power-cable-66kv-50kw-pd",
+  "title": "66kV电力电缆局部放电试验：50kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/LTKL1yBc.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03949-power-cable-66kv-50kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:40+08:00"
+ },
+ {
+  "index": 13950,
+  "slug": "a03950-power-cable-66kv-50kw-wiring",
+  "title": "66kV电力电缆试验接线：50kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/LnbuttXi.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03950-power-cable-66kv-50kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:41+08:00"
+ },
+ {
+  "index": 13951,
+  "slug": "a03951-power-cable-66kv-50kw-price",
+  "title": "66kV电力电缆用50kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/X0uFAmTm.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03951-power-cable-66kv-50kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:43+08:00"
+ },
+ {
+  "index": 13952,
+  "slug": "a03952-power-cable-66kv-50kw-manufacturer",
+  "title": "66kV电力电缆无局放变频电源（50kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/EwbvkhaF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03952-power-cable-66kv-50kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:45+08:00"
+ },
+ {
+  "index": 13953,
+  "slug": "a03953-power-cable-66kv-50kw-trouble",
+  "title": "66kV电力电缆试验中50kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/TIGfou7j.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03953-power-cable-66kv-50kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:46+08:00"
+ },
+ {
+  "index": 13954,
+  "slug": "a03954-power-cable-66kv-50kw-resonance",
+  "title": "66kV电力电缆串联谐振：50kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/sPuKT8Qd.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03954-power-cable-66kv-50kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:48+08:00"
+ },
+ {
+  "index": 13955,
+  "slug": "a03955-power-cable-66kv-50kw-compare",
+  "title": "66kV电力电缆试验：50kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/nNuO0xty.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03955-power-cable-66kv-50kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:49+08:00"
+ },
+ {
+  "index": 13956,
+  "slug": "a03956-power-cable-66kv-50kw-frequency",
+  "title": "66kV电力电缆试验频率选择与50kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/8mv38pFT.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03956-power-cable-66kv-50kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:51+08:00"
+ },
+ {
+  "index": 13957,
+  "slug": "a03957-power-cable-66kv-50kw-cable",
+  "title": "66kV电力电缆试验：50kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Z39NsokU.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03957-power-cable-66kv-50kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:52+08:00"
+ },
+ {
+  "index": 13958,
+  "slug": "a03958-power-cable-66kv-50kw-protection",
+  "title": "66kV电力电缆试验用50kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/MotV4864.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03958-power-cable-66kv-50kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:54+08:00"
+ },
+ {
+  "index": 13959,
+  "slug": "a03959-power-cable-66kv-50kw-maintenance",
+  "title": "66kV电力电缆工位50kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Qi53MoIy.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03959-power-cable-66kv-50kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:55+08:00"
+ },
+ {
+  "index": 13960,
+  "slug": "a03960-power-cable-66kv-50kw-supply",
+  "title": "66kV电力电缆现场试验：50kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/s4rrmUiy.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03960-power-cable-66kv-50kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:57+08:00"
+ },
+ {
+  "index": 13961,
+  "slug": "a03961-power-cable-66kv-50kw-acceptance",
+  "title": "66kV电力电缆用50kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/OZSfdbgJ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03961-power-cable-66kv-50kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:36:58+08:00"
+ },
+ {
+  "index": 13962,
+  "slug": "a03962-power-cable-66kv-50kw-install",
+  "title": "66kV电力电缆试验室50kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/zUbdeWlA.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03962-power-cable-66kv-50kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:00+08:00"
+ },
+ {
+  "index": 13963,
+  "slug": "a03963-power-cable-66kv-100kw-capacity",
+  "title": "66kV电力电缆试验容量计算与100kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/2hE0XkQW.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03963-power-cable-66kv-100kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:01+08:00"
+ },
+ {
+  "index": 13964,
+  "slug": "a03964-power-cable-66kv-100kw-induced",
+  "title": "66kV电力电缆感应耐压试验用100kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/oRCWx5eB.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03964-power-cable-66kv-100kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:03+08:00"
+ },
+ {
+  "index": 13965,
+  "slug": "a03965-power-cable-66kv-100kw-pd",
+  "title": "66kV电力电缆局部放电试验：100kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/QORNYYM9.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03965-power-cable-66kv-100kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:04+08:00"
+ },
+ {
+  "index": 13966,
+  "slug": "a03966-power-cable-66kv-100kw-wiring",
+  "title": "66kV电力电缆试验接线：100kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/9AHVKtKR.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03966-power-cable-66kv-100kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:06+08:00"
+ },
+ {
+  "index": 13967,
+  "slug": "a03967-power-cable-66kv-100kw-price",
+  "title": "66kV电力电缆用100kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/1I9bdTBL.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03967-power-cable-66kv-100kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:07+08:00"
+ },
+ {
+  "index": 13968,
+  "slug": "a03968-power-cable-66kv-100kw-manufacturer",
+  "title": "66kV电力电缆无局放变频电源（100kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/w3MMnV3t.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03968-power-cable-66kv-100kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:08+08:00"
+ },
+ {
+  "index": 13969,
+  "slug": "a03969-power-cable-66kv-100kw-trouble",
+  "title": "66kV电力电缆试验中100kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/NJBam6Wh.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03969-power-cable-66kv-100kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:10+08:00"
+ },
+ {
+  "index": 13970,
+  "slug": "a03970-power-cable-66kv-100kw-resonance",
+  "title": "66kV电力电缆串联谐振：100kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/jo8ZsAhx.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03970-power-cable-66kv-100kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:11+08:00"
+ },
+ {
+  "index": 13971,
+  "slug": "a03971-power-cable-66kv-100kw-compare",
+  "title": "66kV电力电缆试验：100kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/kT97GM48.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03971-power-cable-66kv-100kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:13+08:00"
+ },
+ {
+  "index": 13972,
+  "slug": "a03972-power-cable-66kv-100kw-frequency",
+  "title": "66kV电力电缆试验频率选择与100kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/URKtbIic.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03972-power-cable-66kv-100kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:14+08:00"
+ },
+ {
+  "index": 13973,
+  "slug": "a03973-power-cable-66kv-100kw-cable",
+  "title": "66kV电力电缆试验：100kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/2DxDPsTI.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03973-power-cable-66kv-100kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:16+08:00"
+ },
+ {
+  "index": 13974,
+  "slug": "a03974-power-cable-66kv-100kw-protection",
+  "title": "66kV电力电缆试验用100kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/WQXeQxMB.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03974-power-cable-66kv-100kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:17+08:00"
+ },
+ {
+  "index": 13975,
+  "slug": "a03975-power-cable-66kv-100kw-maintenance",
+  "title": "66kV电力电缆工位100kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/NKfSfjVs.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03975-power-cable-66kv-100kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:19+08:00"
+ },
+ {
+  "index": 13976,
+  "slug": "a03976-power-cable-66kv-100kw-supply",
+  "title": "66kV电力电缆现场试验：100kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VD3j4rk9.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03976-power-cable-66kv-100kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:20+08:00"
+ },
+ {
+  "index": 13977,
+  "slug": "a03977-power-cable-66kv-100kw-acceptance",
+  "title": "66kV电力电缆用100kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/V34UwtU1.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03977-power-cable-66kv-100kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:22+08:00"
+ },
+ {
+  "index": 13978,
+  "slug": "a03978-power-cable-66kv-100kw-install",
+  "title": "66kV电力电缆试验室100kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/MCslKray.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03978-power-cable-66kv-100kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:23+08:00"
+ },
+ {
+  "index": 13979,
+  "slug": "a03979-power-cable-66kv-150kw-selection",
+  "title": "66kV电力电缆用150kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/QNDWWYC9.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03979-power-cable-66kv-150kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:25+08:00"
+ },
+ {
+  "index": 13980,
+  "slug": "a03980-power-cable-66kv-150kw-capacity",
+  "title": "66kV电力电缆试验容量计算与150kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/4SV8slgY.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03980-power-cable-66kv-150kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:26+08:00"
+ },
+ {
+  "index": 13981,
+  "slug": "a03981-power-cable-66kv-150kw-induced",
+  "title": "66kV电力电缆感应耐压试验用150kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VT9m5L6V.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03981-power-cable-66kv-150kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:27+08:00"
+ },
+ {
+  "index": 13982,
+  "slug": "a03982-power-cable-66kv-150kw-pd",
+  "title": "66kV电力电缆局部放电试验：150kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/3Yj7s00J.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03982-power-cable-66kv-150kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:29+08:00"
+ },
+ {
+  "index": 13983,
+  "slug": "a03983-power-cable-66kv-150kw-wiring",
+  "title": "66kV电力电缆试验接线：150kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/XxchQRRE.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03983-power-cable-66kv-150kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:31+08:00"
+ },
+ {
+  "index": 13984,
+  "slug": "a03984-power-cable-66kv-150kw-price",
+  "title": "66kV电力电缆用150kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/a7YNGHZ2.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03984-power-cable-66kv-150kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:32+08:00"
+ },
+ {
+  "index": 13985,
+  "slug": "a03985-power-cable-66kv-150kw-trouble",
+  "title": "66kV电力电缆试验中150kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/uyLYMK1j.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03985-power-cable-66kv-150kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:33+08:00"
+ },
+ {
+  "index": 13986,
+  "slug": "a03986-power-cable-66kv-150kw-resonance",
+  "title": "66kV电力电缆串联谐振：150kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/uZTaA0Im.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03986-power-cable-66kv-150kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:35+08:00"
+ },
+ {
+  "index": 13987,
+  "slug": "a03987-power-cable-66kv-150kw-compare",
+  "title": "66kV电力电缆试验：150kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/xR1okhn7.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03987-power-cable-66kv-150kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:36+08:00"
+ },
+ {
+  "index": 13988,
+  "slug": "a03988-power-cable-66kv-150kw-frequency",
+  "title": "66kV电力电缆试验频率选择与150kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/oPS4nxKz.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03988-power-cable-66kv-150kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:38+08:00"
+ },
+ {
+  "index": 13989,
+  "slug": "a03989-power-cable-66kv-150kw-cable",
+  "title": "66kV电力电缆试验：150kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/IyqbLt9P.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03989-power-cable-66kv-150kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:39+08:00"
+ },
+ {
+  "index": 13990,
+  "slug": "a03990-power-cable-66kv-150kw-protection",
+  "title": "66kV电力电缆试验用150kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/2NKxwP5C.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03990-power-cable-66kv-150kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:41+08:00"
+ },
+ {
+  "index": 13991,
+  "slug": "a03991-power-cable-66kv-150kw-maintenance",
+  "title": "66kV电力电缆工位150kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/dIpZKsq5.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03991-power-cable-66kv-150kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:42+08:00"
+ },
+ {
+  "index": 13992,
+  "slug": "a03992-power-cable-66kv-150kw-supply",
+  "title": "66kV电力电缆现场试验：150kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/lnRbRlnH.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03992-power-cable-66kv-150kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:43+08:00"
+ },
+ {
+  "index": 13993,
+  "slug": "a03993-power-cable-66kv-150kw-acceptance",
+  "title": "66kV电力电缆用150kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/IILAYZpJ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03993-power-cable-66kv-150kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:45+08:00"
+ },
+ {
+  "index": 13994,
+  "slug": "a03994-power-cable-66kv-150kw-install",
+  "title": "66kV电力电缆试验室150kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/eSvLljdn.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03994-power-cable-66kv-150kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:46+08:00"
+ },
+ {
+  "index": 13995,
+  "slug": "a03995-power-cable-66kv-200kw-selection",
+  "title": "66kV电力电缆用200kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/La8TcpMe.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03995-power-cable-66kv-200kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:48+08:00"
+ },
+ {
+  "index": 13996,
+  "slug": "a03996-power-cable-66kv-200kw-capacity",
+  "title": "66kV电力电缆试验容量计算与200kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/qcdcvwGF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03996-power-cable-66kv-200kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:49+08:00"
+ },
+ {
+  "index": 13997,
+  "slug": "a03997-power-cable-66kv-200kw-induced",
+  "title": "66kV电力电缆感应耐压试验用200kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/XwCiLn9M.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03997-power-cable-66kv-200kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:51+08:00"
+ },
+ {
+  "index": 13998,
+  "slug": "a03998-power-cable-66kv-200kw-pd",
+  "title": "66kV电力电缆局部放电试验：200kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/19DWEtNz.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03998-power-cable-66kv-200kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:52+08:00"
+ },
+ {
+  "index": 13999,
+  "slug": "a03999-power-cable-66kv-200kw-wiring",
+  "title": "66kV电力电缆试验接线：200kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/mmrtcMYm.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a03999-power-cable-66kv-200kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:54+08:00"
+ },
+ {
+  "index": 14000,
+  "slug": "a04000-power-cable-66kv-200kw-price",
+  "title": "66kV电力电缆用200kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/l2hFQ9nT.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a04000-power-cable-66kv-200kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:55+08:00"
+ },
+ {
+  "index": 14001,
+  "slug": "a04001-power-cable-66kv-200kw-manufacturer",
+  "title": "66kV电力电缆无局放变频电源（200kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/HbzlWl97.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a04001-power-cable-66kv-200kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:56+08:00"
+ },
+ {
+  "index": 14002,
+  "slug": "a04002-power-cable-66kv-200kw-trouble",
+  "title": "66kV电力电缆试验中200kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VI37ILgB.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a04002-power-cable-66kv-200kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T13:37:58+08:00"
+ }
+]
