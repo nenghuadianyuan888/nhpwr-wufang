@@ -30,6 +30,7 @@ jobs:
       - name: Publish glanote backlinks (10k campaign)
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
+          RUN_RESULT_PATH: /tmp/glanote_run_result.json
         run: |
           python3 _src/scripts/api_backlinks_runner.py \
             --platforms glanote \
@@ -100,6 +101,14 @@ jobs:
           if n >= target:
               print('glanote target reached; no next batch queued', n)
               raise SystemExit(0)
+          try:
+              res = json.load(open('/tmp/glanote_run_result.json', encoding='utf-8'))
+              if int(res.get('published', 0)) == 0:
+                  print('no publication this run (upstream error/rate limit); backing off 300s before next batch')
+                  import time
+                  time.sleep(300)
+          except FileNotFoundError:
+              pass
           r = subprocess.run(['gh', 'workflow', 'run', 'glanote-backlinks.yml', '--ref', 'main'])
           print('queued next glanote batch rc=%s progress=%s/%s' % (r.returncode, n, target))
           raise SystemExit(r.returncode)

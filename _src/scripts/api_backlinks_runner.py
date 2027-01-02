@@ -69,7 +69,7 @@ NOTES_API = "https://notes.io/short.php"
 ENVS_API = "https://envs.sh"
 BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
 BJ = datetime.timezone(datetime.timedelta(hours=8))
-RATE_LIMIT_RE = re.compile(r"HTTP (429|529|503)|FLOOD_WAIT|rate.?limit|too many", re.I)
+RATE_LIMIT_RE = re.compile(r"HTTP (429|500|502|503|504|529)|FLOOD_WAIT|rate.?limit|too many", re.I)
 
 
 class FloodWait(Exception):
@@ -537,6 +537,13 @@ def main():
         save_state(state_path, state)
         log("RUN_DONE published=%d platforms=%s"
             % (total_published, json.dumps({p: state["platforms"][p].get("success", 0) for p in platforms}, ensure_ascii=False)))
+        result_path = os.environ.get("RUN_RESULT_PATH")
+        if result_path:
+            try:
+                with open(result_path, "w", encoding="utf-8") as f:
+                    json.dump({"published": total_published, "platforms": platforms}, f)
+            except Exception as e:
+                log("WARN failed to write RUN_RESULT_PATH: %s" % e)
         if is_goal_reached(state, platforms):
             log("ALL_GOALS_REACHED %s" % platforms)
     return 0
