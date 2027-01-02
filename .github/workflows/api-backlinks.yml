@@ -84,10 +84,11 @@ jobs:
               s = json.load(open('_backlinks/api_backlinks_state.json', encoding='utf-8'))
           except Exception:
               raise SystemExit(0)
-          target = int(s.get('target_per_platform', 10000))
+          default_target = int(s.get('target_per_platform', 10000))
           prog = {k: len(set(v.get('done', []))) for k, v in s.get('platforms', {}).items()}
-          print('progress_each', prog, 'target', target)
-          if prog and all(n >= target for n in prog.values()):
+          targets = {k: int(v.get('target', default_target)) for k, v in s.get('platforms', {}).items()}
+          print('progress_each', prog, 'targets', targets)
+          if prog and all(prog.get(k, 0) >= targets[k] for k in targets):
               subprocess.run(['gh', 'workflow', 'disable', 'api-backlinks.yml'], check=False)
               print('all platform targets reached; schedule disabled')
           PY
@@ -107,9 +108,10 @@ jobs:
               s = json.load(open('_backlinks/api_backlinks_state.json', encoding='utf-8'))
           except Exception:
               raise SystemExit(0)
-          target = int(s.get('target_per_platform', 10000))
+          default_target = int(s.get('target_per_platform', 10000))
           prog = {k: len(set(v.get('done', []))) for k, v in s.get('platforms', {}).items()}
-          if prog and all(n >= target for n in prog.values()):
+          targets = {k: int(v.get('target', default_target)) for k, v in s.get('platforms', {}).items()}
+          if prog and all(prog.get(k, 0) >= targets[k] for k in targets):
               print('all platform targets reached; no next batch queued', prog)
               raise SystemExit(0)
           r = subprocess.run(['gh', 'workflow', 'run', 'api-backlinks.yml', '--ref', 'main'])

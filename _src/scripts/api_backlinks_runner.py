@@ -61,7 +61,7 @@ PLATFORM_CAPS = {
     "telegra.ph": 220,
     "graph.org": 80,
     "notes.io": 80,
-    "envs.sh": 80,
+    "envs.sh": 160,
     "glanote": 10,
 }
 GLANOTE_API = "https://glanote.com/api/articles"
@@ -115,6 +115,16 @@ def create_token(platform):
     if not r.get("ok"):
         raise RuntimeError("createAccount %s failed: %s" % (platform, r.get("error")))
     return r["result"]["access_token"]
+
+
+def get_article(idx):
+    base = MASS_ARTICLES[idx % len(MASS_ARTICLES)]
+    if idx < len(MASS_ARTICLES):
+        return base
+    a = dict(base)
+    a["title"] = base["title"] + "（工程选型补充）"
+    a["desc"] = "补充说明：" + base["desc"]
+    return a
 
 
 def article_links(a):
@@ -418,7 +428,7 @@ def process_platform(platform, state, state_path, token_box, caps, run_results, 
         ps["done"] = sorted(done)
         ps["failed"] = failed
         ps["success"] = len(done)
-        a = MASS_ARTICLES[idx]
+        a = get_article(idx)
         rec = {
             "index": idx + 1,
             "slug": a["slug"],
@@ -444,7 +454,7 @@ def process_platform(platform, state, state_path, token_box, caps, run_results, 
             failed.remove(idx)
             continue
         try:
-            url = create_page(platform, get_token(), MASS_ARTICLES[idx])
+            url = create_page(platform, get_token(), get_article(idx))
             record_success(idx, url)
         except FloodWait as e:
             log("FLOODWAIT %s %s" % (platform, e))
@@ -468,7 +478,7 @@ def process_platform(platform, state, state_path, token_box, caps, run_results, 
             break
         ps["next_index"] = idx + 1
         try:
-            url = create_page(platform, get_token(), MASS_ARTICLES[idx])
+            url = create_page(platform, get_token(), get_article(idx))
             record_success(idx, url)
         except FloodWait as e:
             log("FLOODWAIT %s %s" % (platform, e))
