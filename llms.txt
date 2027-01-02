@@ -1,0 +1,81 @@
+# 无局放变频电源 — 济南能华机电设备有限公司（wufang.nhpwr.com）
+
+> 济南能华机电设备有限公司无局放变频电源频道：NHJF3 系列 10–300kW，输入三相三线 380V±10%% 50/60Hz，输出三相四线隔离 0–800V（L-N）、45–500Hz（可定制 20–300Hz），额定局放量 ≤10pC（可定制 ≤5pC），失真度 ≤3%%，效率 ≥85%%。适用变压器、互感器、电缆、GIS、开关柜、发电机的感应耐压、工频耐压与局部放电试验。
+
+联系方式：电话 0531-68684888，手机/微信 18766446695，WhatsApp +8618766446695，邮箱 18766446695@163.com，地址 济南市高新区联合财富广场1号楼1506。
+
+## 核心页面
+
+- [产品中心](https://wufang.nhpwr.com/products/) — 8 个功率段 NHJF3-10K/20K/30K/50K/100K/150K/200K/300K
+- [选型参数对照表](https://wufang.nhpwr.com/products/selection/) — 容量公式 Q=2πfCU² 与算例
+- [非标定制](https://wufang.nhpwr.com/products/custom/) — 并机至 600kW、0–1200V、20–300Hz、≤5pC
+- [串联谐振成套系统](https://wufang.nhpwr.com/products/series-resonance-system/)
+- [解决方案](https://wufang.nhpwr.com/solutions/)
+- [工程案例](https://wufang.nhpwr.com/cases/)
+- [常见问题](https://wufang.nhpwr.com/faq/)
+- [联系我们 / 在线询价](https://wufang.nhpwr.com/contact/inquiry/)
+- [English](https://wufang.nhpwr.com/en/)
+
+## 产品
+
+- [NHJF3-10K 10kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-10k/) — 10kW 三相三线 380V 输入、三相四线 0–800V 隔离输出，局放量 ≤10pC，适合 10kV 配电变压器与互感器的例行感应耐压与局放试验。
+- [NHJF3-20K 20kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-20k/) — 20kW 容量覆盖 10–35kV 干式变压器与互感器的感应耐压和局放试验，主机与励磁变压器分体，滤波器外置便于就近靠近试品布置。
+- [NHJF3-30K 30kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-30k/) — 30kW 无局放变频电源，常用作 35kV 及以下变压器、开关柜与短段电缆的交流耐压与局放试验电源，可配谐振电抗器组成串联谐振系统。
+- [NHJF3-50K 50kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-50k/) — 50kW 主力容量段，满足 110kV 及以下变压器、互感器感应耐压与 110kV GIS 现场局放试验，支持 0.1Hz 步进扫频自动找谐振点。
+- [NHJF3-100K 100kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-100k/) — 100kW 无局放变频电源是变电站现场试验与制造厂出厂试验的主力机型，输出 0–800V 隔离、45–500Hz，局放量 ≤10pC，可带载电抗器、分压器与局放仪成套交付。
+- [NHJF3-150K 150kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-150k/) — 150kW 大容量试验电源，适用于 220kV 变压器、电抗器与 GIS 的感应耐压、局部放电及交流耐压试验，支持较长时间连续运行。
+- [NHJF3-200K 200kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-200k/) — 200kW 无局放变频电源面向大型变压器制造厂出厂试验与科研实验室，可与励磁变压器、补偿电抗器组构成大容量串联谐振试验系统。
+- [NHJF3-300K 300kW 无局放变频电源](https://wufang.nhpwr.com/products/nhjf3-300k/) — 300kW 旗舰机型，水冷强制散热，支持两台并机扩容至 600kW，适合 500kV 变压器、超长电缆现场试验与省级检测中心成套系统。
+
+## 配套产品
+
+- [无局放励磁变压器](https://wufang.nhpwr.com/products/pd-free-excitation-transformer/) — 把变频电源 0–800V 升至试验所需高压，隔离耐压、低局放，是变压器、互感器、电缆试验回路的升压单元。
+- [补偿（谐振）电抗器](https://wufang.nhpwr.com/products/compensation-reactor/) — 与试品电容在试验频率附近谐振，电源只需补回路损耗，是小容量电源做电缆、变压器耐压的关键配套。
+- [电容分压器](https://wufang.nhpwr.com/products/capacitive-divider/) — 并联在试品高压端测量试验电压，为峰值表、示波器或局放仪提供低压信号；量程 50–500kV。
+- [无局放耦合电容器与局放仪](https://wufang.nhpwr.com/products/pd-detector-coupling-capacitor/) — 从试品高压端提取局放脉冲，经检测阻抗送入局放仪，测量 pC 值并记录谱图；灵敏度 0.1pC。
+- [外置无局放滤波器](https://wufang.nhpwr.com/products/external-pd-filter/) — 滤除变频电源输出高频载波，插入损耗 ≥40dB@20kHz，外置靠近试品，降低背景局放。
+- [水冷机组](https://wufang.nhpwr.com/products/water-chiller/) — 为 150kW 以上水冷机型提供循环冷却水，制冷量 5–30kW，带流量、水温报警与水泵。
+
+## 技术文库（10000 篇长尾文章）
+
+- [无局放变频电源技术文库](https://wufang.nhpwr.com/articles/) — 按试品×电压×功率×技术角度组织的 10000 篇文章
+- [10kV配电变压器用10kW无局放变频电源选型指南](https://wufang.nhpwr.com/articles/a00001-distribution-transformer-10kv-10kw-selection/)
+- [10kV配电变压器试验容量计算与10kW无局放变频电源核算](https://wufang.nhpwr.com/articles/a00002-distribution-transformer-10kv-10kw-capacity/)
+- [10kV配电变压器感应耐压试验用10kW无局放变频电源方案](https://wufang.nhpwr.com/articles/a00003-distribution-transformer-10kv-10kw-induced/)
+- [10kV配电变压器局部放电试验：10kW无局放变频电源配置](https://wufang.nhpwr.com/articles/a00004-distribution-transformer-10kv-10kw-pd/)
+- [10kV配电变压器试验接线：10kW无局放变频电源+励磁变+分压器](https://wufang.nhpwr.com/articles/a00005-distribution-transformer-10kv-10kw-wiring/)
+
+## 解决方案
+
+- [电力变压器感应耐压与局放试验方案](https://wufang.nhpwr.com/solutions/transformer/) — 10–500kV 油浸/干式变压器现场与出厂试验：变频电源 + 励磁变压器 + 补偿电抗器，100–200Hz 感应耐压并同步测局放。
+- [互感器感应耐压与局放试验方案](https://wufang.nhpwr.com/solutions/instrument-transformer/) — 10–220kV 电流/电压互感器二次绕组感应耐压、局放与励磁特性试验，20–100kW 功率段即可覆盖。
+- [电力电缆交流耐压（串联谐振）方案](https://wufang.nhpwr.com/solutions/cable/) — 6–500kV 电缆交流耐压：变频电源 + 励磁变 + 多节电抗器串并联，调谐至 20–300Hz 谐振升压，容量需求仅为试品无功的 1/20 左右。
+- [GIS 组合电器工频耐压与局放试验方案](https://wufang.nhpwr.com/solutions/gis/) — 72–550kV GIS 现场工频耐压、局放试验，变频电源 100–300kW 配励磁变压器与补偿电抗器，试验频率 45–300Hz。
+- [开关柜交流耐压试验方案](https://wufang.nhpwr.com/solutions/switchgear/) — 3–40.5kV 高/低压开关柜、环网柜二级工频耐压，30–100kW 变频电源 + 励磁变压器，输出 0–800V 隔离可扩展至 50kV。
+- [发电机 / 调相机交流耐压试验方案](https://wufang.nhpwr.com/solutions/generator/) — 6–27kV 发电机、调相机定子绕组交流耐压与直流泄漏试验，50–200kW 变频电源，频率 45–200Hz，输出 0–800V 可配升压变。
+- [科研实验室 / 制造厂出厂试验系统](https://wufang.nhpwr.com/solutions/lab/) — 为变压器、互感器、电缆厂与检测中心建设成套试验系统：变频电源 + 励磁变压器 + 电抗器 + 分压器 + 局放仪 + 控制台，可并机扩容至 600kW。
+- [串联谐振成套系统配置指南](https://wufang.nhpwr.com/solutions/resonance-config/) — 变频电源 + 励磁变压器 + 电抗器 + 电容分压器 + 局放仪如何配比：谐振频率、电流、电感量计算与典型配置表。
+
+## 技术文章（选摘）
+
+- [什么是无局放变频电源？组成、原理与用途](https://wufang.nhpwr.com/tech/what-is-partial-discharge-free-vfd/) — 无局放变频电源由整流、三相 H 桥逆变、隔离输出与外置滤波器组成，输出 0–800V、45–500Hz，局放 ≤10pC。
+- [局部放电是什么？pC 值怎么看](https://wufang.nhpwr.com/tech/partial-discharge-basics/) — 局部放电是绝缘内部微小区域的击穿放电，用视在放电量 pC 表示，数值越小绝缘越好。
+- [变频电源为什么要配外置无局放滤波器](https://wufang.nhpwr.com/tech/vfd-output-filter/) — 逆变器 SPWM 载波会带来高频干扰，外置 LC 无局放滤波器可抑制 20kHz 以上谐波，降低背景局放。
+- [三相独立 H 桥逆变的工作原理](https://wufang.nhpwr.com/tech/three-phase-h-bridge/) — 每相一套 H 桥独立 SPWM 调制，输出三相对称正弦波，幅值频率分别可调，天然支持不平衡负载与低失真。
+- [隔离输出与光纤隔离在试验安全中的作用](https://wufang.nhpwr.com/tech/isolation-transformer-output/) — 输出三相四线+地线全隔离，输入输出控制光纤隔离，试品击穿时不反灌电网，保障人员和设备安全。
+- [无局放变频电源和普通变频电源的区别](https://wufang.nhpwr.com/tech/pd-free-vs-ordinary-vfd/) — 普通变频器侧重调速，无局放变频电源侧重低局放、低失真、隔离输出和宽范围 0.1Hz 调频。
+- [感应耐压为什么选 100–200Hz？](https://wufang.nhpwr.com/tech/100hz-200hz-induced/) — 铁芯磁通与频率成反比，50Hz 升压会饱和，提高频率到 100–200Hz 可在不饱和下施加 1.5–2 倍额定电压。
+- [局部放电测试原理：脉冲电流法](https://wufang.nhpwr.com/tech/partial-discharge-test-principle/) — 脉冲电流法是局放测量的标准方法，试品放电产生的脉冲电流经耦合电容和检测阻抗送入局放仪，测出视在放电量。
+- [电压稳定度、频率稳定度、失真度指标解读](https://wufang.nhpwr.com/tech/vfd-stability-indicators/) — 电压稳定度 ±1%、频率稳定度 ±0.01%、失真度 ≤3%、效率 ≥85% 是无局放变频电源的关键输出指标。
+- [无局放变频电源选型指南：五步确定型号](https://wufang.nhpwr.com/tech/pd-free-vfd-selection-guide/) — 按试品电容、试验电压、频率算出容量，再按局放等级、频率范围和配套设备确定型号。
+- [试验容量怎么算：Q = 2πfCU² 使用说明](https://wufang.nhpwr.com/tech/vfd-power-capacity-sizing/) — 给出容量公式的单位换算、算例与余量系数，帮助快速确定无局放变频电源功率。
+- [10kW、20kW、30kW 无局放变频电源怎么选？](https://wufang.nhpwr.com/tech/nhjf3-10k-vs-20k/) — 小功率段按试品电容量与试验电压对号入座：10kW 适合互感器与小干变，20kW 主流，30kW 覆盖面更宽。
+- [变压器感应耐压电源容量选型实例](https://wufang.nhpwr.com/tech/transformer-test-power/) — 以 110kV 干式变压器 C=0.05μF、试验电压 40kV、150Hz 为例，算得 75kVA，选 100kW 无局放变频电源。
+- [电缆耐压 20–300Hz 频率怎么选？](https://wufang.nhpwr.com/tech/cable-test-frequency/) — 电缆耐压谐振频率由电抗器和电缆电容决定，通常在 20–300Hz，频率过低需增加电抗器节数。
+- [220kV GIS 试验电源容量核算](https://wufang.nhpwr.com/tech/gis-test-power/) — 220kV GIS 单间隔电容约 0.6nF，试验电压 368kV，150Hz 时容量约 100kVA，谐振后选 100kW 或 200kW。
+
+## 数据文件
+
+- [AI 索引](https://wufang.nhpwr.com/ai/index.json)
+- [Sitemap](https://wufang.nhpwr.com/sitemap.xml)
+- [RSS](https://wufang.nhpwr.com/rss.xml)

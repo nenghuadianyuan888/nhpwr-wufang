@@ -1,0 +1,227 @@
+[
+ {
+  "name": "p2",
+  "size": [
+   789,
+   640
+  ],
+  "method": "flood",
+  "tol": 4
+ },
+ {
+  "name": "p3",
+  "size": [
+   464,
+   574
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p4",
+  "size": [
+   1000,
+   690
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p5",
+  "size": [
+   382,
+   593
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p6",
+  "size": [
+   256,
+   585
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p7",
+  "size": [
+   465,
+   658
+  ],
+  "method": "alpha",
+  "tol": 16
+ },
+ {
+  "name": "p8",
+  "size": [
+   633,
+   854
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p9",
+  "size": [
+   388,
+   583
+  ],
+  "method": "alpha",
+  "tol": 16
+ },
+ {
+  "name": "p10",
+  "size": [
+   403,
+   718
+  ],
+  "method": "alpha",
+  "tol": 16
+ },
+ {
+  "name": "p11",
+  "size": [
+   678,
+   409
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p12",
+  "size": [
+   597,
+   478
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p13",
+  "size": [
+   392,
+   606
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p14",
+  "size": [
+   579,
+   651
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p15",
+  "size": [
+   375,
+   606
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p16",
+  "size": [
+   464,
+   626
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p17",
+  "size": [
+   577,
+   579
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p18",
+  "size": [
+   400,
+   621
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p19",
+  "size": [
+   573,
+   570
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p20",
+  "size": [
+   561,
+   478
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p21",
+  "size": [
+   446,
+   594
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p22",
+  "size": [
+   586,
+   285
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p23",
+  "size": [
+   441,
+   641
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p24",
+  "size": [
+   660,
+   314
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p25",
+  "size": [
+   457,
+   609
+  ],
+  "method": "flood",
+  "tol": 16
+ },
+ {
+  "name": "p26",
+  "size": [
+   596,
+   421
+  ],
+  "method": "flood",
+  "tol": 16
+ }
+]
