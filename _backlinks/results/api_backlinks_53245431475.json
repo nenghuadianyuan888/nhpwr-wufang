@@ -1,0 +1,1602 @@
+[
+ {
+  "index": 10483,
+  "slug": "a00483-dry-transformer-35kv-150kw-cable",
+  "title": "35kV干式变压器试验：150kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/rA4UC28O.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00483-dry-transformer-35kv-150kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:30+08:00"
+ },
+ {
+  "index": 10484,
+  "slug": "a00484-dry-transformer-35kv-150kw-protection",
+  "title": "35kV干式变压器试验用150kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VrE3dEBY.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00484-dry-transformer-35kv-150kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:32+08:00"
+ },
+ {
+  "index": 10485,
+  "slug": "a00485-dry-transformer-35kv-150kw-maintenance",
+  "title": "35kV干式变压器工位150kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/x8uZQ42I.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00485-dry-transformer-35kv-150kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:33+08:00"
+ },
+ {
+  "index": 10486,
+  "slug": "a00486-dry-transformer-35kv-150kw-supply",
+  "title": "35kV干式变压器现场试验：150kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/uOopxknp.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00486-dry-transformer-35kv-150kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:34+08:00"
+ },
+ {
+  "index": 10487,
+  "slug": "a00487-dry-transformer-35kv-150kw-acceptance",
+  "title": "35kV干式变压器用150kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/RvcxBzMU.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00487-dry-transformer-35kv-150kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:36+08:00"
+ },
+ {
+  "index": 10488,
+  "slug": "a00488-dry-transformer-35kv-150kw-install",
+  "title": "35kV干式变压器试验室150kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/pJfeBGO1.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00488-dry-transformer-35kv-150kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:37+08:00"
+ },
+ {
+  "index": 10489,
+  "slug": "a00489-dry-transformer-35kv-200kw-capacity",
+  "title": "35kV干式变压器试验容量计算与200kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/iqvI3eiH.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00489-dry-transformer-35kv-200kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:38+08:00"
+ },
+ {
+  "index": 10490,
+  "slug": "a00490-dry-transformer-35kv-200kw-induced",
+  "title": "35kV干式变压器感应耐压试验用200kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/qnMk4Q4k.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00490-dry-transformer-35kv-200kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:40+08:00"
+ },
+ {
+  "index": 10491,
+  "slug": "a00491-dry-transformer-35kv-200kw-pd",
+  "title": "35kV干式变压器局部放电试验：200kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/cFzkXR0l.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00491-dry-transformer-35kv-200kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:41+08:00"
+ },
+ {
+  "index": 10492,
+  "slug": "a00492-dry-transformer-35kv-200kw-wiring",
+  "title": "35kV干式变压器试验接线：200kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/MqV3dOjC.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00492-dry-transformer-35kv-200kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:42+08:00"
+ },
+ {
+  "index": 10493,
+  "slug": "a00493-dry-transformer-35kv-200kw-price",
+  "title": "35kV干式变压器用200kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/PqsanM9z.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00493-dry-transformer-35kv-200kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:44+08:00"
+ },
+ {
+  "index": 10494,
+  "slug": "a00494-dry-transformer-35kv-200kw-manufacturer",
+  "title": "35kV干式变压器无局放变频电源（200kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/p0BrWff6.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00494-dry-transformer-35kv-200kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:45+08:00"
+ },
+ {
+  "index": 10495,
+  "slug": "a00495-dry-transformer-35kv-200kw-trouble",
+  "title": "35kV干式变压器试验中200kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/FWY2QEb8.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00495-dry-transformer-35kv-200kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:46+08:00"
+ },
+ {
+  "index": 10496,
+  "slug": "a00496-dry-transformer-35kv-200kw-resonance",
+  "title": "35kV干式变压器串联谐振：200kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/6Qy8z8dq.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00496-dry-transformer-35kv-200kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:48+08:00"
+ },
+ {
+  "index": 10497,
+  "slug": "a00497-dry-transformer-35kv-200kw-compare",
+  "title": "35kV干式变压器试验：200kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/A3G4dBIw.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00497-dry-transformer-35kv-200kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:49+08:00"
+ },
+ {
+  "index": 10498,
+  "slug": "a00498-dry-transformer-35kv-200kw-frequency",
+  "title": "35kV干式变压器试验频率选择与200kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/A8ajIAtu.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00498-dry-transformer-35kv-200kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:51+08:00"
+ },
+ {
+  "index": 10499,
+  "slug": "a00499-dry-transformer-35kv-200kw-cable",
+  "title": "35kV干式变压器试验：200kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/X4vByipT.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00499-dry-transformer-35kv-200kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:52+08:00"
+ },
+ {
+  "index": 10500,
+  "slug": "a00500-dry-transformer-35kv-200kw-protection",
+  "title": "35kV干式变压器试验用200kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/KchvAfUn.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00500-dry-transformer-35kv-200kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:53+08:00"
+ },
+ {
+  "index": 10501,
+  "slug": "a00501-dry-transformer-35kv-200kw-maintenance",
+  "title": "35kV干式变压器工位200kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/bkkF1wpr.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00501-dry-transformer-35kv-200kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:55+08:00"
+ },
+ {
+  "index": 10502,
+  "slug": "a00502-dry-transformer-35kv-200kw-supply",
+  "title": "35kV干式变压器现场试验：200kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/drZWGYUe.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00502-dry-transformer-35kv-200kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:56+08:00"
+ },
+ {
+  "index": 10503,
+  "slug": "a00503-dry-transformer-35kv-200kw-acceptance",
+  "title": "35kV干式变压器用200kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/pi7qjLiV.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00503-dry-transformer-35kv-200kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:58+08:00"
+ },
+ {
+  "index": 10504,
+  "slug": "a00504-dry-transformer-35kv-200kw-install",
+  "title": "35kV干式变压器试验室200kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/8KMXyEWe.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00504-dry-transformer-35kv-200kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:02:59+08:00"
+ },
+ {
+  "index": 10505,
+  "slug": "a00505-dry-transformer-35kv-300kw-selection",
+  "title": "35kV干式变压器用300kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/JuYV5iKY.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00505-dry-transformer-35kv-300kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:00+08:00"
+ },
+ {
+  "index": 10506,
+  "slug": "a00506-dry-transformer-35kv-300kw-capacity",
+  "title": "35kV干式变压器试验容量计算与300kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/gvZANYC1.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00506-dry-transformer-35kv-300kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:02+08:00"
+ },
+ {
+  "index": 10507,
+  "slug": "a00507-dry-transformer-35kv-300kw-induced",
+  "title": "35kV干式变压器感应耐压试验用300kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/nlGUhfPK.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00507-dry-transformer-35kv-300kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:03+08:00"
+ },
+ {
+  "index": 10508,
+  "slug": "a00508-dry-transformer-35kv-300kw-pd",
+  "title": "35kV干式变压器局部放电试验：300kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VSPKPHZG.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00508-dry-transformer-35kv-300kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:04+08:00"
+ },
+ {
+  "index": 10509,
+  "slug": "a00509-dry-transformer-35kv-300kw-wiring",
+  "title": "35kV干式变压器试验接线：300kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/n9aWdL1p.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00509-dry-transformer-35kv-300kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:06+08:00"
+ },
+ {
+  "index": 10510,
+  "slug": "a00510-dry-transformer-35kv-300kw-manufacturer",
+  "title": "35kV干式变压器无局放变频电源（300kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/AECkHNMX.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00510-dry-transformer-35kv-300kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:07+08:00"
+ },
+ {
+  "index": 10511,
+  "slug": "a00511-dry-transformer-35kv-300kw-trouble",
+  "title": "35kV干式变压器试验中300kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/oAGNVXuZ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00511-dry-transformer-35kv-300kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:08+08:00"
+ },
+ {
+  "index": 10512,
+  "slug": "a00512-dry-transformer-35kv-300kw-resonance",
+  "title": "35kV干式变压器串联谐振：300kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/FpFA4Oz2.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00512-dry-transformer-35kv-300kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:10+08:00"
+ },
+ {
+  "index": 10513,
+  "slug": "a00513-dry-transformer-35kv-300kw-compare",
+  "title": "35kV干式变压器试验：300kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/NcKAxVAj.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00513-dry-transformer-35kv-300kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:11+08:00"
+ },
+ {
+  "index": 10514,
+  "slug": "a00514-dry-transformer-35kv-300kw-frequency",
+  "title": "35kV干式变压器试验频率选择与300kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/zkL0Sxvq.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00514-dry-transformer-35kv-300kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:12+08:00"
+ },
+ {
+  "index": 10515,
+  "slug": "a00515-dry-transformer-35kv-300kw-cable",
+  "title": "35kV干式变压器试验：300kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/BzRq2xgm.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00515-dry-transformer-35kv-300kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:14+08:00"
+ },
+ {
+  "index": 10516,
+  "slug": "a00516-dry-transformer-35kv-300kw-protection",
+  "title": "35kV干式变压器试验用300kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/XR9hAvbA.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00516-dry-transformer-35kv-300kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:15+08:00"
+ },
+ {
+  "index": 10517,
+  "slug": "a00517-dry-transformer-35kv-300kw-maintenance",
+  "title": "35kV干式变压器工位300kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/bIWkCtkC.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00517-dry-transformer-35kv-300kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:16+08:00"
+ },
+ {
+  "index": 10518,
+  "slug": "a00518-dry-transformer-35kv-300kw-supply",
+  "title": "35kV干式变压器现场试验：300kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/AAmaaUrW.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00518-dry-transformer-35kv-300kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:18+08:00"
+ },
+ {
+  "index": 10519,
+  "slug": "a00519-dry-transformer-35kv-300kw-acceptance",
+  "title": "35kV干式变压器用300kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/W165Fz9A.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00519-dry-transformer-35kv-300kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:19+08:00"
+ },
+ {
+  "index": 10520,
+  "slug": "a00520-dry-transformer-35kv-300kw-install",
+  "title": "35kV干式变压器试验室300kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/2cpy4bVp.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00520-dry-transformer-35kv-300kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:20+08:00"
+ },
+ {
+  "index": 10521,
+  "slug": "a00521-dry-transformer-66kv-10kw-selection",
+  "title": "66kV干式变压器用10kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/XDUVPAd1.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00521-dry-transformer-66kv-10kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:22+08:00"
+ },
+ {
+  "index": 10522,
+  "slug": "a00522-dry-transformer-66kv-10kw-capacity",
+  "title": "66kV干式变压器试验容量计算与10kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/xDmRBZ4d.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00522-dry-transformer-66kv-10kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:23+08:00"
+ },
+ {
+  "index": 10523,
+  "slug": "a00523-dry-transformer-66kv-10kw-induced",
+  "title": "66kV干式变压器感应耐压试验用10kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/dmRQkhRA.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00523-dry-transformer-66kv-10kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:24+08:00"
+ },
+ {
+  "index": 10524,
+  "slug": "a00524-dry-transformer-66kv-10kw-pd",
+  "title": "66kV干式变压器局部放电试验：10kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/O4Ay8AdX.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00524-dry-transformer-66kv-10kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:26+08:00"
+ },
+ {
+  "index": 10525,
+  "slug": "a00525-dry-transformer-66kv-10kw-wiring",
+  "title": "66kV干式变压器试验接线：10kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/xGYkvwQF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00525-dry-transformer-66kv-10kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:27+08:00"
+ },
+ {
+  "index": 10526,
+  "slug": "a00526-dry-transformer-66kv-10kw-price",
+  "title": "66kV干式变压器用10kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ttE488de.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00526-dry-transformer-66kv-10kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:28+08:00"
+ },
+ {
+  "index": 10527,
+  "slug": "a00527-dry-transformer-66kv-10kw-manufacturer",
+  "title": "66kV干式变压器无局放变频电源（10kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/OmkjrysD.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00527-dry-transformer-66kv-10kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:30+08:00"
+ },
+ {
+  "index": 10528,
+  "slug": "a00528-dry-transformer-66kv-10kw-trouble",
+  "title": "66kV干式变压器试验中10kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/aLOXMlAh.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00528-dry-transformer-66kv-10kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:31+08:00"
+ },
+ {
+  "index": 10529,
+  "slug": "a00529-dry-transformer-66kv-10kw-resonance",
+  "title": "66kV干式变压器串联谐振：10kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/mtqW0K54.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00529-dry-transformer-66kv-10kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:32+08:00"
+ },
+ {
+  "index": 10530,
+  "slug": "a00530-dry-transformer-66kv-10kw-compare",
+  "title": "66kV干式变压器试验：10kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/i43zk1Rn.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00530-dry-transformer-66kv-10kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:34+08:00"
+ },
+ {
+  "index": 10531,
+  "slug": "a00531-dry-transformer-66kv-10kw-cable",
+  "title": "66kV干式变压器试验：10kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/lchG6BZk.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00531-dry-transformer-66kv-10kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:35+08:00"
+ },
+ {
+  "index": 10532,
+  "slug": "a00532-dry-transformer-66kv-10kw-protection",
+  "title": "66kV干式变压器试验用10kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/KwiF5iVZ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00532-dry-transformer-66kv-10kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:36+08:00"
+ },
+ {
+  "index": 10533,
+  "slug": "a00533-dry-transformer-66kv-10kw-maintenance",
+  "title": "66kV干式变压器工位10kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/X8UdJlM8.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00533-dry-transformer-66kv-10kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:38+08:00"
+ },
+ {
+  "index": 10534,
+  "slug": "a00534-dry-transformer-66kv-10kw-supply",
+  "title": "66kV干式变压器现场试验：10kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/hyBhBYas.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00534-dry-transformer-66kv-10kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:39+08:00"
+ },
+ {
+  "index": 10535,
+  "slug": "a00535-dry-transformer-66kv-10kw-acceptance",
+  "title": "66kV干式变压器用10kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/9jkZhGxw.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00535-dry-transformer-66kv-10kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:40+08:00"
+ },
+ {
+  "index": 10536,
+  "slug": "a00536-dry-transformer-66kv-10kw-install",
+  "title": "66kV干式变压器试验室10kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/GWmVvsUj.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00536-dry-transformer-66kv-10kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:42+08:00"
+ },
+ {
+  "index": 10537,
+  "slug": "a00537-dry-transformer-66kv-20kw-selection",
+  "title": "66kV干式变压器用20kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Q8SradGB.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00537-dry-transformer-66kv-20kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:43+08:00"
+ },
+ {
+  "index": 10538,
+  "slug": "a00538-dry-transformer-66kv-20kw-capacity",
+  "title": "66kV干式变压器试验容量计算与20kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/s4boXNh8.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00538-dry-transformer-66kv-20kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:44+08:00"
+ },
+ {
+  "index": 10539,
+  "slug": "a00539-dry-transformer-66kv-20kw-induced",
+  "title": "66kV干式变压器感应耐压试验用20kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/LrqIAQcG.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00539-dry-transformer-66kv-20kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:45+08:00"
+ },
+ {
+  "index": 10540,
+  "slug": "a00540-dry-transformer-66kv-20kw-pd",
+  "title": "66kV干式变压器局部放电试验：20kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/KMEas3OM.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00540-dry-transformer-66kv-20kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:47+08:00"
+ },
+ {
+  "index": 10541,
+  "slug": "a00541-dry-transformer-66kv-20kw-wiring",
+  "title": "66kV干式变压器试验接线：20kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ntVAJXTW.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00541-dry-transformer-66kv-20kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:48+08:00"
+ },
+ {
+  "index": 10542,
+  "slug": "a00542-dry-transformer-66kv-20kw-price",
+  "title": "66kV干式变压器用20kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/qKh40fBp.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00542-dry-transformer-66kv-20kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:49+08:00"
+ },
+ {
+  "index": 10543,
+  "slug": "a00543-dry-transformer-66kv-20kw-manufacturer",
+  "title": "66kV干式变压器无局放变频电源（20kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Ouwx4er4.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00543-dry-transformer-66kv-20kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:51+08:00"
+ },
+ {
+  "index": 10544,
+  "slug": "a00544-dry-transformer-66kv-20kw-trouble",
+  "title": "66kV干式变压器试验中20kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/bIWJwi6r.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00544-dry-transformer-66kv-20kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:52+08:00"
+ },
+ {
+  "index": 10545,
+  "slug": "a00545-dry-transformer-66kv-20kw-resonance",
+  "title": "66kV干式变压器串联谐振：20kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/dMoGJW57.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00545-dry-transformer-66kv-20kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:53+08:00"
+ },
+ {
+  "index": 10546,
+  "slug": "a00546-dry-transformer-66kv-20kw-compare",
+  "title": "66kV干式变压器试验：20kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/82zIe3wu.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00546-dry-transformer-66kv-20kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:55+08:00"
+ },
+ {
+  "index": 10547,
+  "slug": "a00547-dry-transformer-66kv-20kw-frequency",
+  "title": "66kV干式变压器试验频率选择与20kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/uXBJCJe6.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00547-dry-transformer-66kv-20kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:56+08:00"
+ },
+ {
+  "index": 10548,
+  "slug": "a00548-dry-transformer-66kv-20kw-cable",
+  "title": "66kV干式变压器试验：20kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/o9Z2UDJe.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00548-dry-transformer-66kv-20kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:57+08:00"
+ },
+ {
+  "index": 10549,
+  "slug": "a00549-dry-transformer-66kv-20kw-protection",
+  "title": "66kV干式变压器试验用20kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/l1m5iIIr.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00549-dry-transformer-66kv-20kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:03:59+08:00"
+ },
+ {
+  "index": 10550,
+  "slug": "a00550-dry-transformer-66kv-20kw-maintenance",
+  "title": "66kV干式变压器工位20kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Xj16hmAW.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00550-dry-transformer-66kv-20kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:00+08:00"
+ },
+ {
+  "index": 10551,
+  "slug": "a00551-dry-transformer-66kv-20kw-supply",
+  "title": "66kV干式变压器现场试验：20kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/mnHF7efO.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00551-dry-transformer-66kv-20kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:01+08:00"
+ },
+ {
+  "index": 10552,
+  "slug": "a00552-dry-transformer-66kv-20kw-install",
+  "title": "66kV干式变压器试验室20kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/m3F9SaiX.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00552-dry-transformer-66kv-20kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:03+08:00"
+ },
+ {
+  "index": 10553,
+  "slug": "a00553-dry-transformer-66kv-30kw-selection",
+  "title": "66kV干式变压器用30kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/wonK3gQB.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00553-dry-transformer-66kv-30kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:04+08:00"
+ },
+ {
+  "index": 10554,
+  "slug": "a00554-dry-transformer-66kv-30kw-capacity",
+  "title": "66kV干式变压器试验容量计算与30kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/OK3l7WPe.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00554-dry-transformer-66kv-30kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:05+08:00"
+ },
+ {
+  "index": 10555,
+  "slug": "a00555-dry-transformer-66kv-30kw-induced",
+  "title": "66kV干式变压器感应耐压试验用30kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/MpLmybGV.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00555-dry-transformer-66kv-30kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:07+08:00"
+ },
+ {
+  "index": 10556,
+  "slug": "a00556-dry-transformer-66kv-30kw-pd",
+  "title": "66kV干式变压器局部放电试验：30kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/LuAJTFyo.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00556-dry-transformer-66kv-30kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:08+08:00"
+ },
+ {
+  "index": 10557,
+  "slug": "a00557-dry-transformer-66kv-30kw-wiring",
+  "title": "66kV干式变压器试验接线：30kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/QwOm1h0A.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00557-dry-transformer-66kv-30kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:09+08:00"
+ },
+ {
+  "index": 10558,
+  "slug": "a00558-dry-transformer-66kv-30kw-price",
+  "title": "66kV干式变压器用30kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/fMrv0qpj.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00558-dry-transformer-66kv-30kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:11+08:00"
+ },
+ {
+  "index": 10559,
+  "slug": "a00559-dry-transformer-66kv-30kw-manufacturer",
+  "title": "66kV干式变压器无局放变频电源（30kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/9KDAYTrX.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00559-dry-transformer-66kv-30kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:12+08:00"
+ },
+ {
+  "index": 10560,
+  "slug": "a00560-dry-transformer-66kv-30kw-trouble",
+  "title": "66kV干式变压器试验中30kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Tk8cQKTQ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00560-dry-transformer-66kv-30kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:13+08:00"
+ },
+ {
+  "index": 10561,
+  "slug": "a00561-dry-transformer-66kv-30kw-resonance",
+  "title": "66kV干式变压器串联谐振：30kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/pyWaALSC.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00561-dry-transformer-66kv-30kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:15+08:00"
+ },
+ {
+  "index": 10562,
+  "slug": "a00562-dry-transformer-66kv-30kw-compare",
+  "title": "66kV干式变压器试验：30kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/XCvS0nsc.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00562-dry-transformer-66kv-30kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:16+08:00"
+ },
+ {
+  "index": 10563,
+  "slug": "a00563-dry-transformer-66kv-30kw-frequency",
+  "title": "66kV干式变压器试验频率选择与30kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/TKLYsUFK.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00563-dry-transformer-66kv-30kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:17+08:00"
+ },
+ {
+  "index": 10564,
+  "slug": "a00564-dry-transformer-66kv-30kw-cable",
+  "title": "66kV干式变压器试验：30kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/r3ClYwEd.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00564-dry-transformer-66kv-30kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:19+08:00"
+ },
+ {
+  "index": 10565,
+  "slug": "a00565-dry-transformer-66kv-30kw-protection",
+  "title": "66kV干式变压器试验用30kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/bYHQvimz.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00565-dry-transformer-66kv-30kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:20+08:00"
+ },
+ {
+  "index": 10566,
+  "slug": "a00566-dry-transformer-66kv-30kw-maintenance",
+  "title": "66kV干式变压器工位30kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/7ZCzr3sm.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00566-dry-transformer-66kv-30kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:21+08:00"
+ },
+ {
+  "index": 10567,
+  "slug": "a00567-dry-transformer-66kv-30kw-supply",
+  "title": "66kV干式变压器现场试验：30kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Sj7fzSt1.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00567-dry-transformer-66kv-30kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:23+08:00"
+ },
+ {
+  "index": 10568,
+  "slug": "a00568-dry-transformer-66kv-30kw-acceptance",
+  "title": "66kV干式变压器用30kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ohtcFtbO.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00568-dry-transformer-66kv-30kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:24+08:00"
+ },
+ {
+  "index": 10569,
+  "slug": "a00569-dry-transformer-66kv-30kw-install",
+  "title": "66kV干式变压器试验室30kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ZxVNr7cy.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00569-dry-transformer-66kv-30kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:25+08:00"
+ },
+ {
+  "index": 10570,
+  "slug": "a00570-dry-transformer-66kv-50kw-selection",
+  "title": "66kV干式变压器用50kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/7SPAkBd8.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00570-dry-transformer-66kv-50kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:27+08:00"
+ },
+ {
+  "index": 10571,
+  "slug": "a00571-dry-transformer-66kv-50kw-capacity",
+  "title": "66kV干式变压器试验容量计算与50kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/I327uZt0.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00571-dry-transformer-66kv-50kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:28+08:00"
+ },
+ {
+  "index": 10572,
+  "slug": "a00572-dry-transformer-66kv-50kw-induced",
+  "title": "66kV干式变压器感应耐压试验用50kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Nxx6J7vY.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00572-dry-transformer-66kv-50kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:29+08:00"
+ },
+ {
+  "index": 10573,
+  "slug": "a00573-dry-transformer-66kv-50kw-pd",
+  "title": "66kV干式变压器局部放电试验：50kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/y4v0Dujn.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00573-dry-transformer-66kv-50kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:31+08:00"
+ },
+ {
+  "index": 10574,
+  "slug": "a00574-dry-transformer-66kv-50kw-price",
+  "title": "66kV干式变压器用50kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/jDfg30xV.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00574-dry-transformer-66kv-50kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:32+08:00"
+ },
+ {
+  "index": 10575,
+  "slug": "a00575-dry-transformer-66kv-50kw-manufacturer",
+  "title": "66kV干式变压器无局放变频电源（50kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VcoJZtfQ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00575-dry-transformer-66kv-50kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:34+08:00"
+ },
+ {
+  "index": 10576,
+  "slug": "a00576-dry-transformer-66kv-50kw-trouble",
+  "title": "66kV干式变压器试验中50kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/3THlUxKS.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00576-dry-transformer-66kv-50kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:35+08:00"
+ },
+ {
+  "index": 10577,
+  "slug": "a00577-dry-transformer-66kv-50kw-resonance",
+  "title": "66kV干式变压器串联谐振：50kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ldG2aaNF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00577-dry-transformer-66kv-50kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:36+08:00"
+ },
+ {
+  "index": 10578,
+  "slug": "a00578-dry-transformer-66kv-50kw-compare",
+  "title": "66kV干式变压器试验：50kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/zCG0HD6q.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00578-dry-transformer-66kv-50kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:38+08:00"
+ },
+ {
+  "index": 10579,
+  "slug": "a00579-dry-transformer-66kv-50kw-frequency",
+  "title": "66kV干式变压器试验频率选择与50kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/bshdJq4z.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00579-dry-transformer-66kv-50kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:39+08:00"
+ },
+ {
+  "index": 10580,
+  "slug": "a00580-dry-transformer-66kv-50kw-cable",
+  "title": "66kV干式变压器试验：50kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/bwQiWZab.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00580-dry-transformer-66kv-50kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:40+08:00"
+ },
+ {
+  "index": 10581,
+  "slug": "a00581-dry-transformer-66kv-50kw-protection",
+  "title": "66kV干式变压器试验用50kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/btkT2Xyh.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00581-dry-transformer-66kv-50kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:42+08:00"
+ },
+ {
+  "index": 10582,
+  "slug": "a00582-dry-transformer-66kv-50kw-maintenance",
+  "title": "66kV干式变压器工位50kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/F20viwYm.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00582-dry-transformer-66kv-50kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:43+08:00"
+ },
+ {
+  "index": 10583,
+  "slug": "a00583-dry-transformer-66kv-50kw-supply",
+  "title": "66kV干式变压器现场试验：50kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/z2xt0536.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00583-dry-transformer-66kv-50kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:44+08:00"
+ },
+ {
+  "index": 10584,
+  "slug": "a00584-dry-transformer-66kv-50kw-acceptance",
+  "title": "66kV干式变压器用50kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/CvojG4ag.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00584-dry-transformer-66kv-50kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:46+08:00"
+ },
+ {
+  "index": 10585,
+  "slug": "a00585-dry-transformer-66kv-50kw-install",
+  "title": "66kV干式变压器试验室50kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/P0ttDxC3.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00585-dry-transformer-66kv-50kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:47+08:00"
+ },
+ {
+  "index": 10586,
+  "slug": "a00586-dry-transformer-66kv-100kw-selection",
+  "title": "66kV干式变压器用100kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/UfEHxlG8.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00586-dry-transformer-66kv-100kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:48+08:00"
+ },
+ {
+  "index": 10587,
+  "slug": "a00587-dry-transformer-66kv-100kw-capacity",
+  "title": "66kV干式变压器试验容量计算与100kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/jqpIfChV.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00587-dry-transformer-66kv-100kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:50+08:00"
+ },
+ {
+  "index": 10588,
+  "slug": "a00588-dry-transformer-66kv-100kw-induced",
+  "title": "66kV干式变压器感应耐压试验用100kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/BYq3uNYO.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00588-dry-transformer-66kv-100kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:51+08:00"
+ },
+ {
+  "index": 10589,
+  "slug": "a00589-dry-transformer-66kv-100kw-pd",
+  "title": "66kV干式变压器局部放电试验：100kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/QD3VY4FA.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00589-dry-transformer-66kv-100kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:52+08:00"
+ },
+ {
+  "index": 10590,
+  "slug": "a00590-dry-transformer-66kv-100kw-wiring",
+  "title": "66kV干式变压器试验接线：100kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VLXwWeSY.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00590-dry-transformer-66kv-100kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:54+08:00"
+ },
+ {
+  "index": 10591,
+  "slug": "a00591-dry-transformer-66kv-100kw-price",
+  "title": "66kV干式变压器用100kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/n7DDzluZ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00591-dry-transformer-66kv-100kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:55+08:00"
+ },
+ {
+  "index": 10592,
+  "slug": "a00592-dry-transformer-66kv-100kw-manufacturer",
+  "title": "66kV干式变压器无局放变频电源（100kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/K5TSe8fN.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00592-dry-transformer-66kv-100kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:56+08:00"
+ },
+ {
+  "index": 10593,
+  "slug": "a00593-dry-transformer-66kv-100kw-trouble",
+  "title": "66kV干式变压器试验中100kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/1NenPJWi.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00593-dry-transformer-66kv-100kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:58+08:00"
+ },
+ {
+  "index": 10594,
+  "slug": "a00594-dry-transformer-66kv-100kw-resonance",
+  "title": "66kV干式变压器串联谐振：100kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/QrSw5dM0.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00594-dry-transformer-66kv-100kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:04:59+08:00"
+ },
+ {
+  "index": 10595,
+  "slug": "a00595-dry-transformer-66kv-100kw-frequency",
+  "title": "66kV干式变压器试验频率选择与100kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/pzKC4tmk.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00595-dry-transformer-66kv-100kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:00+08:00"
+ },
+ {
+  "index": 10596,
+  "slug": "a00596-dry-transformer-66kv-100kw-cable",
+  "title": "66kV干式变压器试验：100kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/C4KTESig.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00596-dry-transformer-66kv-100kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:02+08:00"
+ },
+ {
+  "index": 10597,
+  "slug": "a00597-dry-transformer-66kv-100kw-protection",
+  "title": "66kV干式变压器试验用100kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/650ZMDHw.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00597-dry-transformer-66kv-100kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:03+08:00"
+ },
+ {
+  "index": 10598,
+  "slug": "a00598-dry-transformer-66kv-100kw-maintenance",
+  "title": "66kV干式变压器工位100kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/tthpl1Vl.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00598-dry-transformer-66kv-100kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:04+08:00"
+ },
+ {
+  "index": 10599,
+  "slug": "a00599-dry-transformer-66kv-100kw-supply",
+  "title": "66kV干式变压器现场试验：100kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/rWR6baQJ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00599-dry-transformer-66kv-100kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:06+08:00"
+ },
+ {
+  "index": 10600,
+  "slug": "a00600-dry-transformer-66kv-100kw-acceptance",
+  "title": "66kV干式变压器用100kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/FTL8LwPl.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00600-dry-transformer-66kv-100kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:07+08:00"
+ },
+ {
+  "index": 10601,
+  "slug": "a00601-dry-transformer-66kv-100kw-install",
+  "title": "66kV干式变压器试验室100kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/8IUsP58k.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00601-dry-transformer-66kv-100kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:08+08:00"
+ },
+ {
+  "index": 10602,
+  "slug": "a00602-dry-transformer-66kv-150kw-selection",
+  "title": "66kV干式变压器用150kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/de5l8yMU.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00602-dry-transformer-66kv-150kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:10+08:00"
+ },
+ {
+  "index": 10603,
+  "slug": "a00603-dry-transformer-66kv-150kw-capacity",
+  "title": "66kV干式变压器试验容量计算与150kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/zP9cSBh7.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00603-dry-transformer-66kv-150kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:11+08:00"
+ },
+ {
+  "index": 10604,
+  "slug": "a00604-dry-transformer-66kv-150kw-induced",
+  "title": "66kV干式变压器感应耐压试验用150kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/6M50eN0b.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00604-dry-transformer-66kv-150kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:12+08:00"
+ },
+ {
+  "index": 10605,
+  "slug": "a00605-dry-transformer-66kv-150kw-pd",
+  "title": "66kV干式变压器局部放电试验：150kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/hDiYRKDp.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00605-dry-transformer-66kv-150kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:14+08:00"
+ },
+ {
+  "index": 10606,
+  "slug": "a00606-dry-transformer-66kv-150kw-wiring",
+  "title": "66kV干式变压器试验接线：150kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ABWHEu01.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00606-dry-transformer-66kv-150kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:15+08:00"
+ },
+ {
+  "index": 10607,
+  "slug": "a00607-dry-transformer-66kv-150kw-price",
+  "title": "66kV干式变压器用150kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/vHE1kovu.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00607-dry-transformer-66kv-150kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:16+08:00"
+ },
+ {
+  "index": 10608,
+  "slug": "a00608-dry-transformer-66kv-150kw-manufacturer",
+  "title": "66kV干式变压器无局放变频电源（150kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/EuBYdDBE.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00608-dry-transformer-66kv-150kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:18+08:00"
+ },
+ {
+  "index": 10609,
+  "slug": "a00609-dry-transformer-66kv-150kw-trouble",
+  "title": "66kV干式变压器试验中150kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/EcOObIY5.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00609-dry-transformer-66kv-150kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:19+08:00"
+ },
+ {
+  "index": 10610,
+  "slug": "a00610-dry-transformer-66kv-150kw-resonance",
+  "title": "66kV干式变压器串联谐振：150kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/hychWZvy.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00610-dry-transformer-66kv-150kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:20+08:00"
+ },
+ {
+  "index": 10611,
+  "slug": "a00611-dry-transformer-66kv-150kw-compare",
+  "title": "66kV干式变压器试验：150kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/R6k4UKHB.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00611-dry-transformer-66kv-150kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:22+08:00"
+ },
+ {
+  "index": 10612,
+  "slug": "a00612-dry-transformer-66kv-150kw-frequency",
+  "title": "66kV干式变压器试验频率选择与150kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/czPlDqhO.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00612-dry-transformer-66kv-150kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:23+08:00"
+ },
+ {
+  "index": 10613,
+  "slug": "a00613-dry-transformer-66kv-150kw-cable",
+  "title": "66kV干式变压器试验：150kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/SocIxFlh.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00613-dry-transformer-66kv-150kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:24+08:00"
+ },
+ {
+  "index": 10614,
+  "slug": "a00614-dry-transformer-66kv-150kw-protection",
+  "title": "66kV干式变压器试验用150kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/tcJzc81h.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00614-dry-transformer-66kv-150kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:26+08:00"
+ },
+ {
+  "index": 10615,
+  "slug": "a00615-dry-transformer-66kv-150kw-maintenance",
+  "title": "66kV干式变压器工位150kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/rFcdMRaw.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00615-dry-transformer-66kv-150kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:27+08:00"
+ },
+ {
+  "index": 10616,
+  "slug": "a00616-dry-transformer-66kv-150kw-acceptance",
+  "title": "66kV干式变压器用150kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/7kshC5s9.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00616-dry-transformer-66kv-150kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:28+08:00"
+ },
+ {
+  "index": 10617,
+  "slug": "a00617-dry-transformer-66kv-150kw-install",
+  "title": "66kV干式变压器试验室150kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/HeQrJT3d.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00617-dry-transformer-66kv-150kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:29+08:00"
+ },
+ {
+  "index": 10618,
+  "slug": "a00618-dry-transformer-66kv-200kw-selection",
+  "title": "66kV干式变压器用200kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/9FtLyrTV.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00618-dry-transformer-66kv-200kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:31+08:00"
+ },
+ {
+  "index": 10619,
+  "slug": "a00619-dry-transformer-66kv-200kw-capacity",
+  "title": "66kV干式变压器试验容量计算与200kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/n3mRdRCk.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00619-dry-transformer-66kv-200kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:32+08:00"
+ },
+ {
+  "index": 10620,
+  "slug": "a00620-dry-transformer-66kv-200kw-induced",
+  "title": "66kV干式变压器感应耐压试验用200kW无局放变频电源方案（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/7C0mpkLg.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00620-dry-transformer-66kv-200kw-induced/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:33+08:00"
+ },
+ {
+  "index": 10621,
+  "slug": "a00621-dry-transformer-66kv-200kw-pd",
+  "title": "66kV干式变压器局部放电试验：200kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/WragRyJt.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00621-dry-transformer-66kv-200kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:35+08:00"
+ },
+ {
+  "index": 10622,
+  "slug": "a00622-dry-transformer-66kv-200kw-wiring",
+  "title": "66kV干式变压器试验接线：200kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/LZ7apbia.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00622-dry-transformer-66kv-200kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:36+08:00"
+ },
+ {
+  "index": 10623,
+  "slug": "a00623-dry-transformer-66kv-200kw-price",
+  "title": "66kV干式变压器用200kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/igcdIxtE.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00623-dry-transformer-66kv-200kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:37+08:00"
+ },
+ {
+  "index": 10624,
+  "slug": "a00624-dry-transformer-66kv-200kw-manufacturer",
+  "title": "66kV干式变压器无局放变频电源（200kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ugEuJjMw.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00624-dry-transformer-66kv-200kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:39+08:00"
+ },
+ {
+  "index": 10625,
+  "slug": "a00625-dry-transformer-66kv-200kw-trouble",
+  "title": "66kV干式变压器试验中200kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/VYR9OC7D.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00625-dry-transformer-66kv-200kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:40+08:00"
+ },
+ {
+  "index": 10626,
+  "slug": "a00626-dry-transformer-66kv-200kw-resonance",
+  "title": "66kV干式变压器串联谐振：200kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Mb3v6yJ4.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00626-dry-transformer-66kv-200kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:41+08:00"
+ },
+ {
+  "index": 10627,
+  "slug": "a00627-dry-transformer-66kv-200kw-compare",
+  "title": "66kV干式变压器试验：200kW无局放变频电源与传统试验变压器对比（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/0tOorUOf.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00627-dry-transformer-66kv-200kw-compare/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:43+08:00"
+ },
+ {
+  "index": 10628,
+  "slug": "a00628-dry-transformer-66kv-200kw-frequency",
+  "title": "66kV干式变压器试验频率选择与200kW无局放变频电源45–500Hz/20–300Hz（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/8oaXCHLq.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00628-dry-transformer-66kv-200kw-frequency/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:44+08:00"
+ },
+ {
+  "index": 10629,
+  "slug": "a00629-dry-transformer-66kv-200kw-cable",
+  "title": "66kV干式变压器试验：200kW无局放变频电源输出电缆与励磁变距离（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/N8qE8q8c.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00629-dry-transformer-66kv-200kw-cable/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:45+08:00"
+ },
+ {
+  "index": 10630,
+  "slug": "a00630-dry-transformer-66kv-200kw-protection",
+  "title": "66kV干式变压器试验用200kW无局放变频电源保护与安全联锁（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/PZWJ9cdJ.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00630-dry-transformer-66kv-200kw-protection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:47+08:00"
+ },
+ {
+  "index": 10631,
+  "slug": "a00631-dry-transformer-66kv-200kw-maintenance",
+  "title": "66kV干式变压器工位200kW无局放变频电源维护与年检（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/noo6QOFV.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00631-dry-transformer-66kv-200kw-maintenance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:48+08:00"
+ },
+ {
+  "index": 10632,
+  "slug": "a00632-dry-transformer-66kv-200kw-supply",
+  "title": "66kV干式变压器现场试验：200kW无局放变频电源供电容量与发电机匹配（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/Pq8bs5Uh.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00632-dry-transformer-66kv-200kw-supply/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:49+08:00"
+ },
+ {
+  "index": 10633,
+  "slug": "a00633-dry-transformer-66kv-200kw-acceptance",
+  "title": "66kV干式变压器用200kW无局放变频电源验收与计量校准（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/yqeaSrHd.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00633-dry-transformer-66kv-200kw-acceptance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:51+08:00"
+ },
+ {
+  "index": 10634,
+  "slug": "a00634-dry-transformer-66kv-200kw-install",
+  "title": "66kV干式变压器试验室200kW无局放变频电源安装与场地布置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/MyrMXm8o.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00634-dry-transformer-66kv-200kw-install/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:52+08:00"
+ },
+ {
+  "index": 10635,
+  "slug": "a00635-dry-transformer-66kv-300kw-selection",
+  "title": "66kV干式变压器用300kW无局放变频电源选型指南（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/ehzNEzaF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00635-dry-transformer-66kv-300kw-selection/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:53+08:00"
+ },
+ {
+  "index": 10636,
+  "slug": "a00636-dry-transformer-66kv-300kw-capacity",
+  "title": "66kV干式变压器试验容量计算与300kW无局放变频电源核算（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/vPgF1dFF.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00636-dry-transformer-66kv-300kw-capacity/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:55+08:00"
+ },
+ {
+  "index": 10637,
+  "slug": "a00637-dry-transformer-66kv-300kw-pd",
+  "title": "66kV干式变压器局部放电试验：300kW无局放变频电源配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/GnXlOCsv.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00637-dry-transformer-66kv-300kw-pd/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:56+08:00"
+ },
+ {
+  "index": 10638,
+  "slug": "a00638-dry-transformer-66kv-300kw-wiring",
+  "title": "66kV干式变压器试验接线：300kW无局放变频电源+励磁变+分压器（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/sYdolEbP.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00638-dry-transformer-66kv-300kw-wiring/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:58+08:00"
+ },
+ {
+  "index": 10639,
+  "slug": "a00639-dry-transformer-66kv-300kw-price",
+  "title": "66kV干式变压器用300kW无局放变频电源价格与报价构成（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/qwmDpbej.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00639-dry-transformer-66kv-300kw-price/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:05:59+08:00"
+ },
+ {
+  "index": 10640,
+  "slug": "a00640-dry-transformer-66kv-300kw-manufacturer",
+  "title": "66kV干式变压器无局放变频电源（300kW）厂家选择清单（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/z5tcy58K.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00640-dry-transformer-66kv-300kw-manufacturer/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:06:00+08:00"
+ },
+ {
+  "index": 10641,
+  "slug": "a00641-dry-transformer-66kv-300kw-trouble",
+  "title": "66kV干式变压器试验中300kW无局放变频电源过流与报警排查（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/n40r0BNp.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00641-dry-transformer-66kv-300kw-trouble/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:06:01+08:00"
+ },
+ {
+  "index": 10642,
+  "slug": "a00642-dry-transformer-66kv-300kw-resonance",
+  "title": "66kV干式变压器串联谐振：300kW无局放变频电源与电抗器配置（工程选型补充）",
+  "platform": "envs.sh",
+  "url": "https://envs.sh/zwZkAxhH.txt",
+  "article_url": "https://wufang.nhpwr.com/articles/a00642-dry-transformer-66kv-300kw-resonance/",
+  "link_type": "text_mention",
+  "published_at": "2027-01-02T12:06:03+08:00"
+ }
+]
